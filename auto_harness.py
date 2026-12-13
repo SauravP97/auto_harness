@@ -78,18 +78,26 @@ class AutoHarnessGenerator:
             improve a small language model's coding accuracy on a benchmark.
 
             === REQUIRED INTERFACE (MUST MATCH EXACTLY) ===
-            Import from `auto_harness_generator`:
-                from auto_harness_generator import (
-                    AgenticHarness, DataSetRow, GemmaClient, TaskTrace,
-                    extract_python_code, run_python_sandbox,
-                )
+            
+            from gemma_client import GemmaClient
+            from data_classes import TaskTrace, TokenUsage, DataSetRow
+            from harness_interface import AgenticHarness
+            from utils import extract_python_code, run_python_sandbox
 
+            ## AgenticHarness interface:
+
+                class AgenticHarness(ABC):
+
+                @abstractmethod
+                def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
+                    pass
+        
             Define ONE concrete subclass of `AgenticHarness` implementing:
                 def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
                     ...
 
             Available fields & methods:
-              - `row.task_id: str`, `row.instruct_prompt: str`, `row.libs: list[str]`
+              - `row.task_id: str`, `row.instruction_prompt: str`, `row.libs: list[str]`
                 (NEVER read or execute `row.test` inside `solve` — that would leak ground truth!)
               - `client.model: str`
               - `client.generate(prompt: str, usage: TokenUsage | None = None, max_output_tokens: int = 8192) -> str`
@@ -108,6 +116,7 @@ class AutoHarnessGenerator:
             === GOAL FOR THIS NEW HARNESS ===
             {improvement_goal}
 
+            Keep the generated harness concise (~60-120 lines), clean, and free of verbose comments.
             Return ONLY one complete, runnable ```python ... ``` code block.
         """).strip()
 
@@ -189,7 +198,7 @@ class AutoHarnessGenerator:
         for attempt in range(1, max_fix_retries + 1):
             prompt = self._build_meta_prompt(parent_code, failure_summary, goal)
 
-            raw = self.architect.generate(prompt)
+            raw = self.architect.generate(prompt, max_output_tokens=32768)
             code = extract_python_code(raw)
             out_path.write_text(code, encoding="utf-8")
             try:
@@ -222,11 +231,14 @@ class AutoHarnessGenerator:
         ]
 
         def score_harness(harness: AgenticHarness) -> tuple[float, str]:
-            passed, failures = 0, []
+            passed, scored, failures = 0, 0, []
+            print('Started Harness Scoring on the dataset')
             for row in dev_rows:
                 trace = harness.solve(target_client, row)
                 ok, err = grade_fn(row, trace)
                 passed += int(ok)
+                scored += 1
+                print(f'Scored {scored}/{len(dev_rows)} rows')
                 if not ok and len(failures) < 5:
                     failures.append(f"- {row.task_id} (libs={row.libs}): {err[:250]}")
             score = passed / max(1, len(dev_rows))

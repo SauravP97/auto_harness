@@ -44,6 +44,7 @@ class GemmaClient:
             try:
                 if self.rpm_delay > 0:
                     time.sleep(self.rpm_delay)
+                print(f'Calling {self.model} | Prompt: {prompt[:min(50, len(prompt) - 1)]}...')
                 resp = self.client.models.generate_content(
                     model=self.model,
                     contents=prompt,
@@ -54,6 +55,13 @@ class GemmaClient:
                     pt = int(getattr(um, "prompt_token_count", 0) or 0)
                     ot = int(getattr(um, "candidates_token_count", 0) or 0)
                     usage.add(pt, ot)
+
+                fr = getattr(resp.candidates[0], "finish_reason", None) if resp.candidates else None
+                if fr is not None and "MAX_TOKENS" in str(fr):
+                    tt = int(getattr(um, "thoughts_token_count", 0) or 0) if um else 0
+                    ot = int(getattr(um, "candidates_token_count", 0) or 0) if um else 0
+                    print(f"  [warn] Truncated by MAX_TOKENS (model={self.model}, thought_tok={tt}, out_tok={ot}, cap={max_output_tokens})")
+
                 return resp.text or ""
             except Exception as exc:
                 last_err = exc
@@ -61,7 +69,6 @@ class GemmaClient:
                 print(
                     f"  [retry {attempt+1}/{self.max_retries}] (model: {self.model}) {type(exc).__name__}: {exc} (sleep {backoff:.1f}s)"
                 )
-                print(f"Prompt: {prompt[:min(50, len(prompt) - 1)]}")
                 time.sleep(backoff)
         raise RuntimeError(
             f"API call failed after {self.max_retries} retries: {last_err}"
