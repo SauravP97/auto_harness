@@ -18,27 +18,7 @@ from datasets import load_dataset
 from gemma_client import GemmaClient
 from data_classes import TaskTrace
 from dotenv import load_dotenv
-
-
-def extract_python_code(text: str) -> str:
-    """Extract the best Python code block from a model completion."""
-    if not text:
-        return ""
-    blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, flags=re.DOTALL | re.IGNORECASE)
-    if blocks:
-        # Prefer the longest syntactically valid block, else the last block
-        valid = []
-        for b in blocks:
-            try:
-                ast.parse(b)
-                valid.append(b.strip())
-            except SyntaxError:
-                pass
-        if valid:
-            return max(valid, key=len)
-        return blocks[-1].strip()
-    return text.strip()
-
+from utils import extract_python_code
 
 # ---------------------------------------------------------------------------
 # Prompt builders & harness strategies
@@ -46,7 +26,11 @@ def extract_python_code(text: str) -> str:
 
 
 def build_solve_prompt(instruct_prompt: str, api_context: str = "") -> str:
-    api_block = f"\n\nVerified local library signatures:\n```text\n{api_context}\n```\n" if api_context else ""
+    api_block = (
+        f"\n\nVerified local library signatures:\n```text\n{api_context}\n```\n"
+        if api_context
+        else ""
+    )
     return (
         "You are an expert Python software engineer.\n"
         "Write a complete, self-contained Python solution (including all required imports) "
@@ -73,7 +57,9 @@ def solve_task(
 
     trace = TaskTrace(task_id=task_id, model=client.model)
 
-    raw = client.generate(build_solve_prompt(instruct_prompt), trace.usage, temperature=1.0)
+    raw = client.generate(
+        build_solve_prompt(instruct_prompt), trace.usage, temperature=1.0
+    )
     trace.final_solution = extract_python_code(raw)
     trace.turns_used = 1
     trace.latency_sec = round(time.time() - t0, 2)
@@ -88,15 +74,33 @@ def solve_task(
 def main() -> None:
     load_dotenv()
 
-    parser = argparse.ArgumentParser(description="Gemma + BigCodeBench-Hard Agentic Evaluation Harness")
-    parser.add_argument("--model", default="gemma-4-26b-a4b-it", help="Gemma model ID in google-genai API")
-    parser.add_argument("--split", default="v0.1.4", help="bigcode/bigcodebench-hard dataset split")
-    parser.add_argument("--limit", type=int, default=0, help="Optional limit for smoke runs (0 = all 148 tasks)")
-    parser.add_argument("--rpm-delay", type=float, default=1.0, help="Seconds to sleep before each API call")
+    parser = argparse.ArgumentParser(
+        description="Gemma + BigCodeBench-Hard Agentic Evaluation Harness"
+    )
+    parser.add_argument(
+        "--model",
+        default="gemma-4-26b-a4b-it",
+        help="Gemma model ID in google-genai API",
+    )
+    parser.add_argument(
+        "--split", default="v0.1.4", help="bigcode/bigcodebench-hard dataset split"
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=0,
+        help="Optional limit for smoke runs (0 = all 148 tasks)",
+    )
+    parser.add_argument(
+        "--rpm-delay",
+        type=float,
+        default=1.0,
+        help="Seconds to sleep before each API call",
+    )
     args = parser.parse_args()
 
     out_dir = Path.cwd()
-    print(f'Current Working directory: {out_dir}')
+    print(f"Current Working directory: {out_dir}")
 
     out_dir.mkdir(parents=True, exist_ok=True)
     safe_model = args.model.replace("/", "--")
@@ -116,7 +120,7 @@ def main() -> None:
 
     ds = load_dataset("bigcode/bigcodebench-hard", split=args.split)
     if args.limit > 0:
-        print(f'Limited Dataset to be evaluated to: {args.limit}')
+        print(f"Limited Dataset to be evaluated to: {args.limit}")
         ds = ds.select(range(min(args.limit, len(ds))))
 
     client = GemmaClient(model=args.model, rpm_delay=args.rpm_delay)
@@ -128,7 +132,9 @@ def main() -> None:
             continue
         trace = solve_task(client, row)
         with samples_path.open("a", encoding="utf-8") as sf:
-            sf.write(json.dumps({"task_id": tid, "solution": trace.final_solution}) + "\n")
+            sf.write(
+                json.dumps({"task_id": tid, "solution": trace.final_solution}) + "\n"
+            )
         with traces_path.open("a", encoding="utf-8") as tf:
             tf.write(json.dumps(asdict(trace)) + "\n")
         print(
@@ -137,14 +143,22 @@ def main() -> None:
         )
 
     # Aggregate run summary (essential for equal-compute Accuracy vs. Token plots)
-    traces = [json.loads(ln) for ln in traces_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    traces = [
+        json.loads(ln)
+        for ln in traces_path.read_text(encoding="utf-8").splitlines()
+        if ln.strip()
+    ]
     n = max(1, len(traces))
     summary = {
         "run_name": run_name,
         "model": args.model,
         "tasks_completed": len(traces),
-        "avg_prompt_tokens": round(sum(t["usage"]["prompt_tokens"] for t in traces) / n, 1),
-        "avg_output_tokens": round(sum(t["usage"]["output_tokens"] for t in traces) / n, 1),
+        "avg_prompt_tokens": round(
+            sum(t["usage"]["prompt_tokens"] for t in traces) / n, 1
+        ),
+        "avg_output_tokens": round(
+            sum(t["usage"]["output_tokens"] for t in traces) / n, 1
+        ),
         "avg_api_calls": round(sum(t["usage"]["api_calls"] for t in traces) / n, 2),
         "avg_latency_sec": round(sum(t["latency_sec"] for t in traces) / n, 2),
         "smoke_pass_rate": round(sum(int(t["final_smoke_ok"]) for t in traces) / n, 4),
@@ -156,4 +170,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-  main()
+    main()

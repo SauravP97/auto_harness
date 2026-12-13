@@ -4,6 +4,7 @@
 
 from dataclasses import dataclass, field
 
+
 @dataclass
 class TokenUsage:
     prompt_tokens: int = 0
@@ -33,6 +34,7 @@ class ExecResult:
 class TaskTrace:
     task_id: str
     model: str
+    harness_name: str = ""
     usage: TokenUsage = field(default_factory=TokenUsage)
     latency_sec: float = 0.0
     turns_used: int = 0
@@ -46,3 +48,4 @@ class DataSetRow:
     task_id: str
     instruction_prompt: str
     libs: str
+    test: str

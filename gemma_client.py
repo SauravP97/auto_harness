@@ -14,16 +14,15 @@ from data_classes import TokenUsage
 
 class GemmaClient:
     def __init__(self, model: str, rpm_delay: float = 0.5, max_retries: int = 5):
-        api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")     
+        api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
         if not api_key:
             raise EnvironmentError(
                 "Missing API key. Set GEMINI_API_KEY (or GOOGLE_API_KEY) in your environment."
             )
 
-        print(f'Used API Key: {api_key[:7]}...{api_key[-5:]}')
+        print(f"Used API Key: {api_key[:7]}...{api_key[-5:]}")
         self.client = genai.Client(
-            api_key=api_key,
-            http_options=types.HttpOptions(api_version="v1beta")
+            api_key=api_key, http_options=types.HttpOptions(api_version="v1beta")
         )
         self.model = model
         self.rpm_delay = rpm_delay
@@ -32,7 +31,7 @@ class GemmaClient:
     def generate(
         self,
         prompt: str,
-        usage: TokenUsage,
+        usage: TokenUsage | None = None,
         temperature: float = 1.0,
         max_output_tokens: int = 8192,
     ) -> str:
@@ -50,14 +49,20 @@ class GemmaClient:
                     contents=prompt,
                     config=config,
                 )
-                um = getattr(resp, "usage_metadata", None)
-                pt = int(getattr(um, "prompt_token_count", 0) or 0)
-                ot = int(getattr(um, "candidates_token_count", 0) or 0)
-                usage.add(pt, ot)
+                if usage:
+                    um = getattr(resp, "usage_metadata", None)
+                    pt = int(getattr(um, "prompt_token_count", 0) or 0)
+                    ot = int(getattr(um, "candidates_token_count", 0) or 0)
+                    usage.add(pt, ot)
                 return resp.text or ""
             except Exception as exc:
                 last_err = exc
                 backoff = min(60.0, 2.0 ** (attempt + 1))
-                print(f"  [retry {attempt+1}/{self.max_retries}] {type(exc).__name__}: {exc} (sleep {backoff:.1f}s)")
+                print(
+                    f"  [retry {attempt+1}/{self.max_retries}] (model: {self.model}) {type(exc).__name__}: {exc} (sleep {backoff:.1f}s)"
+                )
+                print(f"Prompt: {prompt[:min(50, len(prompt) - 1)]}")
                 time.sleep(backoff)
-        raise RuntimeError(f"API call failed after {self.max_retries} retries: {last_err}")
+        raise RuntimeError(
+            f"API call failed after {self.max_retries} retries: {last_err}"
+        )
