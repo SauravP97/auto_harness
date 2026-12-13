@@ -49,3 +49,18 @@ class DataSetRow:
     instruction_prompt: str
     libs: str
     test: str
+
+
+@dataclass
+class HarnessScoreRecord:
+    class_name: str
+    target_model: str
+    goal: str
+    passed: int
+    total: int
+    score: float
+    avg_api_calls: float
+    avg_output_tokens: float
+    avg_latency_sec: float
+    failed_tasks: list[dict[str, str]] = field(default_factory=list)
+    timestamp_utc: str = ""

@@ -4,15 +4,19 @@ from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
 import time
 
+
 class ValidationHarness(AgenticHarness):
     """
     An agentic harness that generates two candidate solutions with self-tests,
     validates them in a sandbox, and performs a repair step if both fail.
     """
+
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="ValidationHarness")
-        
+        trace = TaskTrace(
+            task_id=row.task_id, model=client.model, harness_name="ValidationHarness"
+        )
+
         # Step 1: Generate 2 candidate solutions with internal unit tests
         candidates = []
         for i in range(2):
@@ -26,7 +30,7 @@ class ValidationHarness(AgenticHarness):
             )
             raw = client.generate(prompt, usage=trace.usage)
             candidates.append(extract_python_code(raw))
-        
+
         trace.turns_used = 2
         best_solution = candidates[0]
         logs = []

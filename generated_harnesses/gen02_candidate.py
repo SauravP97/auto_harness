@@ -4,6 +4,7 @@ from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
 import time
 
+
 class VerifiedPlanningHarness(AgenticHarness):
     """
     A harness that implements a plan-execute-verify-repair cycle.
@@ -12,10 +13,15 @@ class VerifiedPlanningHarness(AgenticHarness):
     3. Verification: Runs the code in a sandbox.
     4. Repair/Cleanup: Fixes errors or strips test code for the final solution.
     """
+
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="VerifiedPlanningHarness")
-        
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name="VerifiedPlanningHarness",
+        )
+
         # Turn 1: Planning and Analysis
         # Focusing on "EXACT strings" to address failures like BigCodeBench/13
         plan_prompt = (
@@ -28,7 +34,7 @@ class VerifiedPlanningHarness(AgenticHarness):
             "Provide a concise implementation plan."
         )
         plan = client.generate(plan_prompt, usage=trace.usage)
-        
+
         # Turn 2: Implementation with Self-Testing
         coding_prompt = (
             f"Plan: {plan}\n\nTask: {row.instruction_prompt}\n"
@@ -39,11 +45,11 @@ class VerifiedPlanningHarness(AgenticHarness):
         )
         raw_initial = client.generate(coding_prompt, usage=trace.usage)
         initial_code = extract_python_code(raw_initial)
-        
+
         # Sandbox execution to catch runtime errors or assertion failures
         success, sandbox_output = run_python_sandbox(initial_code)
         trace.turns_used = 2
-        
+
         # Turn 3: Repair or Cleanup
         if not success:
             # If the sandbox failed (assertion error or crash), ask for a fix

@@ -12,15 +12,18 @@ existing definitions of `GemmaClient`, `DataSetRow`, and `TaskTrace`).
 
 from __future__ import annotations
 
+import json
 import ast
 import importlib.util
 import inspect
 import textwrap
 from pathlib import Path
 from typing import Callable
+from datetime import datetime, timezone
+from dataclasses import asdict
 
 from gemma_client import GemmaClient
-from data_classes import TaskTrace, TokenUsage, DataSetRow
+from data_classes import TaskTrace, TokenUsage, DataSetRow, HarnessScoreRecord
 from harness_interface import AgenticHarness
 from utils import extract_python_code
 
@@ -69,6 +72,34 @@ class AutoHarnessGenerator:
         self.architect = architect_client
         self.work_dir = Path(work_dir)
         self.work_dir.mkdir(parents=True, exist_ok=True)
+        self.scores_path = self.work_dir / "scores.jsonl"
+        self.leaderboard_path = self.work_dir / "leaderboard.json"
+
+    def save_score(self, record: HarnessScoreRecord) -> None:
+        """Append record to scores.jsonl and refresh sorted leaderboard.json."""
+        if not record.timestamp_utc:
+            record.timestamp_utc = datetime.now(timezone.utc).isoformat()
+        with self.scores_path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(asdict(record)) + "\n")
+
+        all_records = [
+            json.loads(line)
+            for line in self.scores_path.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        ranked = sorted(
+            all_records,
+            key=lambda r: (r["score"], -r["avg_output_tokens"]),
+            reverse=True,
+        )
+        leaderboard = {
+            "best": ranked[0] if ranked else None,
+            "total_evaluated": len(ranked),
+            "ranked_candidates": ranked,
+        }
+        self.leaderboard_path.write_text(
+            json.dumps(leaderboard, indent=2), encoding="utf-8"
+        )
 
     def _build_meta_prompt(
         self, parent_code: str, failure_summary: str, improvement_goal: str
@@ -232,16 +263,40 @@ class AutoHarnessGenerator:
 
         def score_harness(harness: AgenticHarness) -> tuple[float, str]:
             passed, scored, failures = 0, 0, []
-            print('Started Harness Scoring on the dataset')
+            print("Started Harness Scoring on the dataset")
+            traces = []
+            failed_tasks = []
             for row in dev_rows:
                 trace = harness.solve(target_client, row)
+                traces.append(trace)
                 ok, err = grade_fn(row, trace)
                 passed += int(ok)
                 scored += 1
-                print(f'Scored {scored}/{len(dev_rows)} rows')
+                print(f"Scored {scored}/{len(dev_rows)} rows")
                 if not ok and len(failures) < 5:
+                    failed_tasks.append({"task_id": row.task_id, "error": err[:250]})
                     failures.append(f"- {row.task_id} (libs={row.libs}): {err[:250]}")
             score = passed / max(1, len(dev_rows))
+
+            n = max(1, len(dev_rows))
+            score = round(passed / n, 4)
+
+            record = HarnessScoreRecord(
+                class_name=harness.__class__.__name__,
+                target_model=getattr(target_client, "model", "unknown"),
+                goal=goal,
+                passed=passed,
+                total=len(dev_rows),
+                score=score,
+                avg_api_calls=round(sum(t.usage.api_calls for t in traces) / n, 2),
+                avg_output_tokens=round(
+                    sum(t.usage.output_tokens for t in traces) / n, 1
+                ),
+                avg_latency_sec=round(sum(t.latency_sec for t in traces) / n, 2),
+                failed_tasks=failed_tasks,
+            )
+            self.save_score(record)
+
             return score, "\n".join(failures)
 
         # Generation 0: Seed baseline

@@ -44,8 +44,10 @@ class GemmaClient:
             try:
                 if self.rpm_delay > 0:
                     time.sleep(self.rpm_delay)
-                print(f'Calling {self.model} | Prompt: {prompt[:min(50, len(prompt) - 1)]}...')
-                print(f'Output Token limit: {max_output_tokens}')
+                print(
+                    f"Calling {self.model} | Prompt: {prompt[:min(50, len(prompt) - 1)]}..."
+                )
+                print(f"Output Token limit: {max_output_tokens}")
                 resp = self.client.models.generate_content(
                     model=self.model,
                     contents=prompt,
@@ -57,11 +59,17 @@ class GemmaClient:
                     ot = int(getattr(um, "candidates_token_count", 0) or 0)
                     usage.add(pt, ot)
 
-                fr = getattr(resp.candidates[0], "finish_reason", None) if resp.candidates else None
+                fr = (
+                    getattr(resp.candidates[0], "finish_reason", None)
+                    if resp.candidates
+                    else None
+                )
                 if fr is not None and "MAX_TOKENS" in str(fr):
                     tt = int(getattr(um, "thoughts_token_count", 0) or 0) if um else 0
                     ot = int(getattr(um, "candidates_token_count", 0) or 0) if um else 0
-                    print(f"  [warn] Truncated by MAX_TOKENS (model={self.model}, thought_tok={tt}, out_tok={ot}, cap={max_output_tokens})")
+                    print(
+                        f"  [warn] Truncated by MAX_TOKENS (model={self.model}, thought_tok={tt}, out_tok={ot}, cap={max_output_tokens})"
+                    )
 
                 return resp.text or ""
             except Exception as exc:

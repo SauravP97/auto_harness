@@ -16,7 +16,8 @@ def extract_python_code(text: str) -> str:
         return ""
     lines = text.splitlines()
     open_idxs = [
-        i for i, ln in enumerate(lines)
+        i
+        for i, ln in enumerate(lines)
         if re.match(r"^\s*`{3,}(?:python|py)?\s*$", ln, flags=re.IGNORECASE)
     ]
     close_idxs = [i for i, ln in enumerate(lines) if re.match(r"^\s*`{3,}\s*$", ln)]
