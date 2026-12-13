@@ -1,0 +1,12 @@
+{
+  "run_name": "gemma-4-26b-a4b-it__greedy__t3_n4",
+  "model": "gemma-4-26b-a4b-it",
+  "mode": "greedy",
+  "tasks_completed": 2,
+  "avg_prompt_tokens": 320.0,
+  "avg_output_tokens": 667.5,
+  "avg_api_calls": 1.0,
+  "avg_latency_sec": 154.41,
+  "smoke_pass_rate": 0.0,
+  "samples_file": "/Users/sauravprateek/Documents/Post Training - Knowledge Base/BigCodeBenach_Evaluate/auto_harness/runs/gemma-4-26b-a4b-it__greedy__t3_n4_samples.jsonl"
+}
