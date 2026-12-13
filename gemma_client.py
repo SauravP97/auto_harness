@@ -51,10 +51,6 @@ class GemmaClient:
                     contents=prompt,
                     config=config,
                 )
-                if max_output_tokens > 10000:
-                    print(prompt)
-                    print('================')
-                    print(resp)
                 if usage:
                     um = getattr(resp, "usage_metadata", None)
                     pt = int(getattr(um, "prompt_token_count", 0) or 0)
