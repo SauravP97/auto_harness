@@ -11,25 +11,36 @@ import sys
 
 
 def extract_python_code(text: str) -> str:
-    """Extract the best Python code block from a model completion."""
+    """Extract Python code safely even when the code itself contains embedded ```python strings."""
     if not text:
         return ""
-    blocks = re.findall(
-        r"```(?:python|py)?\s*\n(.*?)```", text, flags=re.DOTALL | re.IGNORECASE
-    )
-    if blocks:
-        # Prefer the longest syntactically valid block, else the last block
-        valid = []
-        for b in blocks:
-            try:
-                ast.parse(b)
-                valid.append(b.strip())
-            except SyntaxError:
-                pass
-        if valid:
-            return max(valid, key=len)
-        return blocks[-1].strip()
-    return text.strip()
+    lines = text.splitlines()
+    open_idxs = [
+        i for i, ln in enumerate(lines)
+        if re.match(r"^\s*`{3,}(?:python|py)?\s*$", ln, flags=re.IGNORECASE)
+    ]
+    close_idxs = [i for i, ln in enumerate(lines) if re.match(r"^\s*`{3,}\s*$", ln)]
+
+    candidates: list[str] = []
+    if open_idxs and close_idxs:
+        for oi in open_idxs:
+            for ci in reversed(close_idxs):
+                if ci > oi:
+                    candidates.append("\n".join(lines[oi + 1 : ci]).strip())
+    candidates.append(text.strip())
+
+    valid = []
+    for cand in candidates:
+        if not cand:
+            continue
+        try:
+            ast.parse(cand)
+            valid.append(cand)
+        except SyntaxError:
+            pass
+    if valid:
+        return max(valid, key=len)
+    return candidates[0] if candidates else text.strip()
 
 
 def run_python_sandbox(code: str, timeout_sec: int = 10) -> tuple[bool, str]:

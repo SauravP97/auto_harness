@@ -45,11 +45,16 @@ class GemmaClient:
                 if self.rpm_delay > 0:
                     time.sleep(self.rpm_delay)
                 print(f'Calling {self.model} | Prompt: {prompt[:min(50, len(prompt) - 1)]}...')
+                print(f'Output Token limit: {max_output_tokens}')
                 resp = self.client.models.generate_content(
                     model=self.model,
                     contents=prompt,
                     config=config,
                 )
+                if max_output_tokens > 10000:
+                    print(prompt)
+                    print('================')
+                    print(resp)
                 if usage:
                     um = getattr(resp, "usage_metadata", None)
                     pt = int(getattr(um, "prompt_token_count", 0) or 0)
