@@ -1,7 +1,7 @@
 import time
-from data_classes import DataSetRow, TaskTrace, TokenUsage
-from gemma_client import GemmaClient
 from harness_interface import AgenticHarness
+from gemma_client import GemmaClient
+from data_classes import TaskTrace, DataSetRow
 from utils import extract_python_code, run_python_sandbox
 
 
@@ -9,50 +9,49 @@ class SelfTestRepairHarness(AgenticHarness):
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
         trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="SelfTestRepairHarness")
+        turns = 0
 
-        # Step 1: Generate initial implementation
+        # Step 1: Generate initial solution
         sol_prompt = (
-            "Write a complete, self-contained Python solution (with all imports) for the task below.\n"
-            "Follow the function signature and instructions precisely.\n"
+            "Write a complete, self-contained Python solution (with all imports) defining `task_func` for the task below.\n"
             "Return ONLY one ```python ... ``` block.\n\n"
             f"{row.instruction_prompt}\n"
         )
-        raw_sol = client.generate(sol_prompt, usage=trace.usage)
-        sol = extract_python_code(raw_sol)
-        turns = 1
-
-        # Step 2: Generate 3 concise self-tests for task_func
-        test_prompt = (
-            f"Task:\n{row.instruction_prompt}\n\n"
-            "Write exactly 3 concise self-tests using `assert` to verify `task_func`. "
-            "Focus on sanity checks: calling `task_func` with representative inputs and checking return types/shapes. "
-            "Avoid overly rigid assertions that may flake. Do not redefine `task_func`. "
-            "Return ONLY one ```python ... ``` block containing the test code."
-        )
-        raw_tests = client.generate(test_prompt, usage=trace.usage)
-        tests = extract_python_code(raw_tests)
+        sol_raw = client.generate(sol_prompt, usage=trace.usage)
         turns += 1
+        solution = extract_python_code(sol_raw)
+
+        # Step 2: Generate 3 concise self-tests
+        test_prompt = (
+            "Based on the following task specification, write exactly 3 concise self-tests/assertions to verify `task_func`.\n"
+            "Do NOT redefine `task_func`. Return ONLY the test assertions inside one ```python ... ``` block.\n\n"
+            f"{row.instruction_prompt}\n"
+        )
+        test_raw = client.generate(test_prompt, usage=trace.usage)
+        turns += 1
+        tests = extract_python_code(test_raw)
 
         # Step 3: Run solution with self-tests in sandbox
-        script = f"{sol}\n\n{tests}" if tests.strip() else sol
-        success, output = run_python_sandbox(script, timeout_sec=10)
+        test_script = f"{solution}\n\n{tests}"
+        ok, output = run_python_sandbox(test_script, timeout_sec=10)
 
-        # Step 4: 1 error-guided repair if execution fails
-        if not success:
+        # Step 4: Perform 1 error-guided repair if execution fails
+        if not ok:
             repair_prompt = (
-                f"Task:\n{row.instruction_prompt}\n\n"
-                f"Current Solution:\n```python\n{sol}\n```\n\n"
-                f"Execution failed with the following error:\n{output}\n\n"
-                "Fix the solution to resolve the error. Ensure all required imports are included and logic is correct. "
-                "Return ONLY one ```python ... ``` block with the fixed solution."
+                "The following Python solution for `task_func` failed self-tests or raised an error during execution:\n\n"
+                f"```python\n{solution}\n```\n\n"
+                f"Execution Output / Traceback:\n{output}\n\n"
+                f"Original Task Specification:\n{row.instruction_prompt}\n\n"
+                "Fix the bug(s) and provide the complete, corrected Python solution with all imports.\n"
+                "Return ONLY one ```python ... ``` block.\n"
             )
-            raw_repair = client.generate(repair_prompt, usage=trace.usage)
-            repaired_sol = extract_python_code(raw_repair)
+            repair_raw = client.generate(repair_prompt, usage=trace.usage)
             turns += 1
-            if repaired_sol.strip():
-                sol = repaired_sol
+            repaired_solution = extract_python_code(repair_raw)
+            if repaired_solution.strip():
+                solution = repaired_solution
 
-        trace.final_solution = sol
+        trace.final_solution = solution
         trace.turns_used = turns
         trace.latency_sec = round(time.time() - t0, 2)
         return trace

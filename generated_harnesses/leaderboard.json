@@ -21,7 +21,7 @@
     ],
     "timestamp_utc": "2026-12-14T09:23:46.375058+00:00"
   },
-  "total_evaluated": 8,
+  "total_evaluated": 12,
   "ranked_candidates": [
     {
       "class_name": "OneShotHarness",
@@ -88,6 +88,174 @@
         }
       ],
       "timestamp_utc": "2026-12-14T09:32:30.316050+00:00"
+    },
+    {
+      "class_name": "OneShotHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 4,
+      "total": 10,
+      "score": 0.4,
+      "avg_api_calls": 1.0,
+      "avg_output_tokens": 522.0,
+      "avg_latency_sec": 2.61,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/1077",
+          "error": "                                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/_strptime.py\", line 455, in _strptime\n    raise ValueError(\"time data %r does "
+        },
+        {
+          "task_id": "BigCodeBench/560",
+          "error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpn5l5moo0/check.py\", line 16, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n-----------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/914",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        },
+        {
+          "task_id": "BigCodeBench/1039",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'File not found' != 'cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0'\n- File not found\n+ cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0\n\n\n-----------------"
+        },
+        {
+          "task_id": "BigCodeBench/590",
+          "error": "Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpw87_adm5/check.py\"\u001b[0m, line \u001b[35m3\u001b[0m, in \u001b[35m<module>\u001b[0m\n    from pyquery import PyQuery as pq\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module nam"
+        },
+        {
+          "task_id": "BigCodeBench/409",
+          "error": "        engine_kwargs=engine_kwargs,\n    )\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_openpyxl.py\", line 54, in __init__\n    from openpyxl.workbook import Workbook\nMo"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T12:01:40.111335+00:00"
+    },
+    {
+      "class_name": "SelfTestRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 4,
+      "total": 10,
+      "score": 0.4,
+      "avg_api_calls": 2.3,
+      "avg_output_tokens": 899.1,
+      "avg_latency_sec": 6.18,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/1077",
+          "error": "    self.assertAlmostEqual(task_func(time_strings, \"Asia/Tokyo\"), 91.5)\n                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdnxpfx13/check.py\", line 26, in task_func\n    dt = da"
+        },
+        {
+          "task_id": "BigCodeBench/560",
+          "error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmps2w6dcri/check.py\", line 23, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n-----------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/914",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        },
+        {
+          "task_id": "BigCodeBench/1039",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'File not found' != 'cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0'\n- File not found\n+ cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0\n\n\n-----------------"
+        },
+        {
+          "task_id": "BigCodeBench/590",
+          "error": "Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6owwae0j/check.py\"\u001b[0m, line \u001b[35m3\u001b[0m, in \u001b[35m<module>\u001b[0m\n    from pyquery import PyQuery as pq\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module nam"
+        },
+        {
+          "task_id": "BigCodeBench/409",
+          "error": "        engine_kwargs=engine_kwargs,\n    )\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_openpyxl.py\", line 54, in __init__\n    from openpyxl.workbook import Workbook\nMo"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T12:12:06.261187+00:00"
+    },
+    {
+      "class_name": "SpecVerifiedHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 4,
+      "total": 10,
+      "score": 0.4,
+      "avg_api_calls": 2.2,
+      "avg_output_tokens": 1462.0,
+      "avg_latency_sec": 7.1,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/1077",
+          "error": "    self.assertAlmostEqual(task_func(time_strings, \"Asia/Tokyo\"), 91.5)\n                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv4_vvqgg/check.py\", line 30, in task_func\n    dt = da"
+        },
+        {
+          "task_id": "BigCodeBench/560",
+          "error": "    df = pd.DataFrame(data).copy()\n         ~~~~~~~~~~~~^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 635, in __init__\n    raise ValueError(\"DataFrame "
+        },
+        {
+          "task_id": "BigCodeBench/914",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp7y3ii9qk/check.py\", line 25, in task_func\n    df = df.dropna(subset=['Close'])\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/p"
+        },
+        {
+          "task_id": "BigCodeBench/1039",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'File not found' != 'cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0'\n- File not found\n+ cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0\n\n\n-----------------"
+        },
+        {
+          "task_id": "BigCodeBench/590",
+          "error": "Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpex5ikycl/check.py\"\u001b[0m, line \u001b[35m3\u001b[0m, in \u001b[35m<module>\u001b[0m\n    from pyquery import PyQuery as pq\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module nam"
+        },
+        {
+          "task_id": "BigCodeBench/409",
+          "error": "        engine_kwargs=engine_kwargs,\n    )\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_openpyxl.py\", line 54, in __init__\n    from openpyxl.workbook import Workbook\nMo"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T12:15:54.041285+00:00"
+    },
+    {
+      "class_name": "BestOfTwoWithVerificationHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 4,
+      "total": 10,
+      "score": 0.4,
+      "avg_api_calls": 3.5,
+      "avg_output_tokens": 2092.1,
+      "avg_latency_sec": 10.01,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/1077",
+          "error": "    self.assertAlmostEqual(task_func(time_strings, \"Asia/Tokyo\"), 91.5)\n                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp257wdsd_/check.py\", line 32, in task_func\n    dt = da"
+        },
+        {
+          "task_id": "BigCodeBench/560",
+          "error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/common.py\", line 954, in get_handle\n    handle = open(handle, ioargs.mode)\nFileNotFoundError: [Errno 2] No such file o"
+        },
+        {
+          "task_id": "BigCodeBench/914",
+          "error": "    pred_prices, ax = task_func(df)\n                      ~~~~~~~~~^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpb5tf8sbu/check.py\", line 27, in task_func\n    raise ValueError(\"DataFrame must contain 'Date' and 'Close' columns.\")\nV"
+        },
+        {
+          "task_id": "BigCodeBench/1039",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'File not found' != 'cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0'\n- File not found\n+ cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0\n\n\n-----------------"
+        },
+        {
+          "task_id": "BigCodeBench/590",
+          "error": "Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdg3bm6bn/check.py\"\u001b[0m, line \u001b[35m4\u001b[0m, in \u001b[35m<module>\u001b[0m\n    from bs4 import BeautifulSoup\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module named '"
+        },
+        {
+          "task_id": "BigCodeBench/409",
+          "error": "        engine_kwargs=engine_kwargs,\n    )\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_openpyxl.py\", line 54, in __init__\n    from openpyxl.workbook import Workbook\nMo"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T12:17:14.058352+00:00"
     },
     {
       "class_name": "SelfTestRepairHarness",

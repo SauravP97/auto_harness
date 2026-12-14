@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Callable
 from datetime import datetime, timezone
 from dataclasses import asdict
+from concurrent.futures import ThreadPoolExecutor
 
 from gemma_client import GemmaClient
 from data_classes import TaskTrace, TokenUsage, DataSetRow, HarnessScoreRecord
@@ -253,6 +254,7 @@ class AutoHarnessGenerator:
         grade_fn: Callable[[DataSetRow, TaskTrace], tuple[bool, str]],
         generations: int = 3,
         goals: list[str] | None = None,
+        batch_size: int = 3,
     ) -> tuple[AgenticHarness, Path, float]:
         """Minimal hill-climbing loop: evaluate seed -> generate challenger -> keep best."""
         goals = goals or [
@@ -261,22 +263,45 @@ class AutoHarnessGenerator:
             "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes.",
         ]
 
+        def _eval_single_row(harness: AgenticHarness, row: DataSetRow) -> tuple[DataSetRow, TaskTrace, bool, str]:
+            try:
+                trace = harness.solve(target_client, row)
+                ok, err = grade_fn(row, trace)
+                return row, trace, ok, err
+            except Exception as exc:
+                fallback = TaskTrace(
+                    task_id=row.task_id,
+                    model=getattr(target_client, "model", "unknown"),
+                    harness_name=harness.__class__.__name__,
+                    error_history=[f"{type(exc).__name__}: {exc}"],
+                )
+                return row, fallback, False, f"HarnessCrash: {type(exc).__name__}: {exc}"
+
         def score_harness(harness: AgenticHarness) -> tuple[float, str]:
-            passed, scored, failures = 0, 0, []
+            passed, failures = 0, []
             print("Started Harness Scoring on the dataset")
             traces = []
             failed_tasks = []
-            for row in dev_rows:
-                trace = harness.solve(target_client, row)
-                traces.append(trace)
-                ok, err = grade_fn(row, trace)
-                passed += int(ok)
-                scored += 1
-                print(f"Scored {scored}/{len(dev_rows)} rows")
-                if not ok and len(failures) < 5:
-                    failed_tasks.append({"task_id": row.task_id, "error": err[:250]})
-                    failures.append(f"- {row.task_id} (libs={row.libs}): {err[:250]}")
-            score = passed / max(1, len(dev_rows))
+            workers = max(1, batch_size)
+
+            # Evaluate in parallel batches of `batch_size` (preserves deterministic order per batch)
+            for start in range(0, len(dev_rows), workers):
+                batch = dev_rows[start : start + workers]
+                with ThreadPoolExecutor(max_workers=len(batch)) as pool:
+                    futures = [pool.submit(_eval_single_row, harness, row) for row in batch]
+                    batch_results = [fut.result() for fut in futures]
+
+                for row, trace, ok, err in batch_results:
+                    traces.append(trace)
+                    passed += int(ok)
+                    if not ok:
+                        failed_tasks.append({"task_id": row.task_id, "error": err[:250]})
+                        if len(failures) < 5:
+                            failures.append(f"- {row.task_id} (libs={row.libs}): {err[:250]}")
+                print(
+                    f"batch {start + len(batch)}/{len(dev_rows)} done "
+                    f"| running pass={passed}/{start + len(batch)}"
+                )
 
             n = max(1, len(dev_rows))
             score = round(passed / n, 4)
