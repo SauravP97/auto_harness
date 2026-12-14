@@ -1,22 +1,11 @@
 import time
-from data_classes import DataSetRow, TaskTrace
+from data_classes import DataSetRow, TaskTrace, TokenUsage
 from gemma_client import GemmaClient
 from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
 
 
 class DualCandidateVerifyHarness(AgenticHarness):
-    def _strip_main(self, code: str) -> str:
-        lines = []
-        for line in code.splitlines():
-            if line.strip().startswith(
-                ("if __name__ == '__main__':", 'if __name__ == "__main__":')
-            ):
-                break
-            lines.append(line)
-        cleaned = "\n".join(lines).strip()
-        return cleaned if ("def " in cleaned or "class " in cleaned) else code
-
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
         trace = TaskTrace(
@@ -25,78 +14,92 @@ class DualCandidateVerifyHarness(AgenticHarness):
             harness_name="DualCandidateVerifyHarness",
         )
 
-        libs_info = f"Libraries: {', '.join(row.libs)}" if row.libs else ""
+        libs_str = ", ".join(row.libs) if row.libs else "standard library"
 
-        # 1. Candidate A
-        p1 = (
-            f"Task:\n{row.instruction_prompt}\n\n{libs_info}\n\n"
-            "Write a complete, self-contained Python solution.\n"
-            "Ensure correct function signature, all required imports, and exact return types.\n"
-            "Return ONLY the solution in a ```python ... ``` block."
-        )
-        cand1 = self._strip_main(extract_python_code(client.generate(p1, usage=trace.usage)))
-        trace.turns_used = 1
-
-        # 2. Candidate B (alternative approach focusing on edge cases & formatting)
-        p2 = (
-            f"Task:\n{row.instruction_prompt}\n\n{libs_info}\n\n"
-            "Provide an alternative, robust Python solution.\n"
-            "Pay close attention to edge cases, exceptions, and exact output data structures.\n"
-            "Return ONLY the solution in a ```python ... ``` block."
-        )
-        cand2 = self._strip_main(extract_python_code(client.generate(p2, usage=trace.usage)))
-        trace.turns_used += 1
-
-        # 3. Generate edge-case test assertions
-        p_tests = (
+        prompt1 = (
             f"Task:\n{row.instruction_prompt}\n\n"
-            "Write 3-4 concise validation assertions testing the function on standard and edge cases.\n"
-            "Assume the solution function is already defined in the namespace.\n"
-            "Import any necessary standard/mocking modules. Do not re-define the function.\n"
-            "Return ONLY executable assert statements inside a ```python ... ``` block."
+            f"Allowed Libraries: {libs_str}\n\n"
+            "Write a complete, self-contained Python solution (including all imports).\n"
+            "- Strictly match all function/class signatures, return types, and exact string literals.\n"
+            "- Only provide definitions; do not run example calls.\n"
+            "Return ONLY one ```python ... ``` block."
         )
-        tests = extract_python_code(client.generate(p_tests, usage=trace.usage))
-        trace.turns_used += 1
+        raw1 = client.generate(prompt1, usage=trace.usage)
+        code1 = extract_python_code(raw1) or raw1
+        turns = 1
+
+        prompt2 = (
+            f"Task:\n{row.instruction_prompt}\n\n"
+            f"Allowed Libraries: {libs_str}\n\n"
+            "Write an alternative, highly robust Python implementation for this task.\n"
+            "- Handle edge cases (empty inputs, out-of-bound values) and raise ValueError/TypeError where appropriate.\n"
+            "- Match exact strings, dictionary keys, column names, and plot titles/labels.\n"
+            "- Clean up any created temporary files/resources.\n"
+            "Return ONLY one ```python ... ``` block."
+        )
+        raw2 = client.generate(prompt2, usage=trace.usage)
+        code2 = extract_python_code(raw2) or raw2
+        turns += 1
+
+        test_prompt = (
+            f"Task:\n{row.instruction_prompt}\n\n"
+            "Write concise Python test assertions to verify any implementation of this task.\n"
+            "- Assume task functions/classes are already defined and in scope.\n"
+            "- Include basic test cases, boundary/edge conditions, and invalid inputs raising expected exceptions.\n"
+            "- Use simple `assert` statements and `try...except` blocks.\n"
+            "- Do not re-implement the task logic. Do not make external network requests.\n"
+            "Return ONLY a ```python ... ``` block with test execution code."
+        )
+        raw_test = client.generate(test_prompt, usage=trace.usage)
+        test_code = extract_python_code(raw_test) or ""
+        turns += 1
+
+        if test_code:
+            try:
+                compile(test_code, "<test>", "exec")
+            except Exception:
+                test_code = ""
 
         def evaluate(code: str) -> tuple[int, str]:
             if not code.strip():
-                return 0, "Empty code"
-            ok_base, out_base = run_python_sandbox(code, timeout_sec=5)
-            if not ok_base:
-                return 0, out_base
-            if not tests.strip():
-                return 3, ""
-            ok_test, out_test = run_python_sandbox(f"{code}\n\n{tests}", timeout_sec=6)
-            if ok_test:
-                return 3, ""
-            return 1, out_test
+                return -1, "Empty code"
+            ok, err = run_python_sandbox(code)
+            if not ok:
+                return 0, err
+            if not test_code:
+                return 50, ""
+            tok, terr = run_python_sandbox(code + "\n\n" + test_code)
+            if tok:
+                return 100, ""
+            return (40 if "AssertionError" in terr else 25), terr
 
-        score1, err1 = evaluate(cand1)
-        score2, err2 = evaluate(cand2)
+        score1, err1 = evaluate(code1)
+        score2, err2 = evaluate(code2)
 
-        if score1 == 3:
-            chosen = cand1
-        elif score2 == 3:
-            chosen = cand2
+        if score1 == 100:
+            best_code = code1
+        elif score2 == 100:
+            best_code = code2
         else:
-            # Pick stronger candidate (prefer cand2 if it scored higher, else cand1)
-            stronger, err = (cand2, err2) if score2 > score1 else (cand1, err1)
-            p_repair = (
-                f"Task:\n{row.instruction_prompt}\n\n"
-                f"Candidate Solution:\n```python\n{stronger}\n```\n\n"
-                f"Validation Tests:\n```python\n{tests}\n```\n\n"
-                f"Execution Output / Failure:\n{err}\n\n"
-                "Fix all issues and return the complete, corrected Python solution.\n"
-                "Return ONLY the code block in ```python ... ```."
-            )
-            repaired = self._strip_main(
-                extract_python_code(client.generate(p_repair, usage=trace.usage))
-            )
-            trace.turns_used += 1
+            best_code, best_err = (code1, err1) if score1 >= score2 else (code2, err2)
+            if turns < 4 and best_err:
+                repair_prompt = (
+                    f"Task:\n{row.instruction_prompt}\n\n"
+                    f"Candidate Solution:\n```python\n{best_code}\n```\n\n"
+                    f"Execution Error / Test Failure:\n```\n{best_err[:1500]}\n```\n\n"
+                    "Fix the implementation to resolve the failure.\n"
+                    "- Preserve exact function/class names, signatures, string literals, and return types.\n"
+                    "- Ensure appropriate exceptions (e.g. ValueError) are raised for invalid inputs.\n"
+                    "Return ONLY the complete updated Python code in a single ```python ... ``` block."
+                )
+                repaired_raw = client.generate(repair_prompt, usage=trace.usage)
+                turns += 1
+                repaired_code = extract_python_code(repaired_raw) or repaired_raw
+                rep_score, _ = evaluate(repaired_code)
+                if rep_score >= max(score1, score2):
+                    best_code = repaired_code
 
-            ok_rep, _ = run_python_sandbox(repaired, timeout_sec=5)
-            chosen = repaired if (ok_rep or not stronger.strip()) else stronger
-
-        trace.final_solution = chosen
+        trace.final_solution = best_code or code1 or code2
+        trace.turns_used = turns
         trace.latency_sec = round(time.time() - t0, 2)
         return trace

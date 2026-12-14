@@ -1,5 +1,5 @@
 import time
-from data_classes import DataSetRow, TaskTrace
+from data_classes import DataSetRow, TaskTrace, TokenUsage
 from gemma_client import GemmaClient
 from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
@@ -8,53 +8,54 @@ from utils import extract_python_code, run_python_sandbox
 class SelfTestRepairHarness(AgenticHarness):
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(
-            task_id=row.task_id,
-            model=client.model,
-            harness_name="SelfTestRepairHarness",
-        )
+        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="SelfTestRepairHarness")
         turns = 0
 
-        # Step 1: Generate initial solution
-        prompt_sol = (
+        libs_info = f"\nExpected libraries: {', '.join(row.libs)}" if row.libs else ""
+
+        # 1. Generate initial solution
+        solution_prompt = (
             "Write a complete, self-contained Python solution (with all imports) for the task below.\n"
-            "Define `task_func` exactly as specified.\n"
-            "Return ONLY one ```python ... ``` block.\n\n"
+            "Implement `task_func` accurately, matching the signature, return types, and specified exceptions.\n"
+            f"{libs_info}\n"
+            "Return ONLY the executable code inside a single ```python ... ``` block.\n\n"
             f"{row.instruction_prompt}\n"
         )
-        raw_sol = client.generate(prompt_sol, usage=trace.usage)
+        sol_resp = client.generate(solution_prompt, usage=trace.usage)
+        solution = extract_python_code(sol_resp)
         turns += 1
-        solution = extract_python_code(raw_sol)
 
-        # Step 2: Generate 3 concise self-tests
-        prompt_tests = (
-            f"Task description:\n{row.instruction_prompt}\n\n"
-            "Write 3 concise self-tests using assert statements to verify `task_func`.\n"
-            "Include any minimal sample inputs and necessary imports. Do NOT redefine `task_func`.\n"
-            "Return ONLY one ```python ... ``` block containing the test assertions.\n"
+        # 2. Generate 3 concise self-tests
+        test_prompt = (
+            "Based on the following task description, write 3 concise self-tests for `task_func`.\n"
+            "Focus on typical input, edge cases, and expected return types/values.\n"
+            "Use plain top-level `assert` statements (or invoke your test functions at module level) "
+            "so they execute immediately when run.\n"
+            "Return ONLY the test code inside a single ```python ... ``` block.\n\n"
+            f"{row.instruction_prompt}\n"
         )
-        raw_tests = client.generate(prompt_tests, usage=trace.usage)
+        test_resp = client.generate(test_prompt, usage=trace.usage)
+        tests = extract_python_code(test_resp)
         turns += 1
-        tests = extract_python_code(raw_tests)
 
-        # Step 3: Run solution + tests in sandbox
-        test_script = f"{solution}\n\n{tests}\n"
-        success, output = run_python_sandbox(test_script, timeout_sec=10)
+        # 3. Validate solution with self-tests in sandbox
+        combined_code = f"{solution}\n\n{tests}" if tests.strip() else solution
+        success, output = run_python_sandbox(combined_code, timeout_sec=10)
 
-        # Step 4: Repair if tests failed
+        # 4. Error-guided repair if validation fails
         if not success:
-            prompt_repair = (
-                f"Task description:\n{row.instruction_prompt}\n\n"
+            repair_prompt = (
+                "The solution failed self-testing in a sandbox environment.\n\n"
+                f"Task specification:\n{row.instruction_prompt}\n\n"
                 f"Current solution:\n```python\n{solution}\n```\n\n"
-                f"Tests:\n```python\n{tests}\n```\n\n"
-                f"Execution error:\n{output}\n\n"
-                "Fix any bugs in `task_func` to satisfy the task description and pass the tests.\n"
-                "If a test contradicted the task specification, prioritize the task specification.\n"
-                "Return ONLY one ```python ... ``` block with the complete, self-contained corrected solution."
+                f"Error traceback:\n{output[-1500:]}\n\n"
+                "Fix all issues and provide the complete, working Python solution with all imports.\n"
+                "Return ONLY the corrected code inside a single ```python ... ``` block.\n"
             )
-            raw_repaired = client.generate(prompt_repair, usage=trace.usage)
+            repair_resp = client.generate(repair_prompt, usage=trace.usage)
+            repaired_solution = extract_python_code(repair_resp)
             turns += 1
-            repaired_solution = extract_python_code(raw_repaired)
+
             if repaired_solution.strip():
                 solution = repaired_solution
 

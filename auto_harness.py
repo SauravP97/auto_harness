@@ -91,7 +91,6 @@ class AutoHarnessGenerator:
         ]
         progress = [
             {
-                "generation": r["generation"],
                 "class_name": r["class_name"],
                 "score": r["score"],
             }
