@@ -1,3 +1,4 @@
+
 from gemma_client import GemmaClient
 from data_classes import TaskTrace, TokenUsage, DataSetRow
 from harness_interface import AgenticHarness
@@ -8,9 +9,7 @@ import time
 class OneShotHarness(AgenticHarness):
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(
-            task_id=row.task_id, model=client.model, harness_name="OneShotHarness"
-        )
+        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="OneShotHarness")
         prompt = (
             "Write a complete, self-contained Python solution (with all imports) for the task below.\n"
             "Return ONLY one ```python ... ``` block.\n\n"

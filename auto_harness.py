@@ -284,7 +284,7 @@ class AutoHarnessGenerator:
             record = HarnessScoreRecord(
                 class_name=harness.__class__.__name__,
                 target_model=getattr(target_client, "model", "unknown"),
-                goal=goal,
+                goals=goals,
                 passed=passed,
                 total=len(dev_rows),
                 score=score,

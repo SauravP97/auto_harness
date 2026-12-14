@@ -55,7 +55,7 @@ class DataSetRow:
 class HarnessScoreRecord:
     class_name: str
     target_model: str
-    goal: str
+    goals: list[str]
     passed: int
     total: int
     score: float

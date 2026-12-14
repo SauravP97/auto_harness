@@ -5,75 +5,49 @@ from utils import extract_python_code, run_python_sandbox
 import time
 
 
-class VerifiedPlanningHarness(AgenticHarness):
+class VerifiedAgentHarness(AgenticHarness):
     """
-    A harness that implements a plan-execute-verify-repair cycle.
-    1. Planning: Identifies imports, edge cases, and exact return/error formats.
-    2. Implementation: Generates solution with internal self-tests.
-    3. Verification: Runs the code in a sandbox.
-    4. Repair/Cleanup: Fixes errors or strips test code for the final solution.
+    An agentic harness that uses planning, initial generation, and sandbox-based 
+    verification to ensure imports and syntax are correct before final submission.
     """
 
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(
-            task_id=row.task_id,
-            model=client.model,
-            harness_name="VerifiedPlanningHarness",
-        )
-
-        # Turn 1: Planning and Analysis
-        # Focusing on "EXACT strings" to address failures like BigCodeBench/13
+        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="VerifiedAgentHarness")
+        
+        # 1. Planning Step: Focus on imports, edge cases, and types
         plan_prompt = (
-            f"Task: {row.instruction_prompt}\n"
-            f"Required Libraries: {row.libs}\n\n"
-            "Analyze the requirements. Identify:\n"
-            "1. All necessary imports.\n"
-            "2. Specific logic for edge cases (e.g., empty inputs, connection failures).\n"
-            "3. Precise requirements for exception messages or return types.\n"
-            "Provide a concise implementation plan."
+            f"Task: {row.instruction_prompt}\n\n"
+            f"Pre-installed Libraries: {row.libs}\n"
+            "Analyze the task. List required imports (ensuring they match pre-installed libraries), "
+            "identify edge cases (e.g., empty inputs, specific data types), and define the expected return type."
         )
         plan = client.generate(plan_prompt, usage=trace.usage)
 
-        # Turn 2: Implementation with Self-Testing
-        coding_prompt = (
-            f"Plan: {plan}\n\nTask: {row.instruction_prompt}\n"
-            "Write the complete Python solution. At the end of the code, include a "
-            "simple `verify_internal()` function with `assert` statements checking "
-            "edge cases and specific error strings identified in the plan. "
-            "Call `verify_internal()` at the bottom. Return ONLY one ```python ... ``` block."
+        # 2. Generation Step: Produce the solution
+        gen_prompt = (
+            f"Plan: {plan}\n\n"
+            "Write a complete, self-contained Python solution (with all imports) for the task.\n"
+            "Ensure the code is robust and handles the edge cases mentioned in the plan.\n"
+            "Return ONLY one ```python ... ``` block."
         )
-        raw_initial = client.generate(coding_prompt, usage=trace.usage)
-        initial_code = extract_python_code(raw_initial)
-
-        # Sandbox execution to catch runtime errors or assertion failures
-        success, sandbox_output = run_python_sandbox(initial_code)
+        raw_code = client.generate(gen_prompt, usage=trace.usage)
+        solution = extract_python_code(raw_code)
         trace.turns_used = 2
 
-        # Turn 3: Repair or Cleanup
+        # 3. Verification & Repair Step: Use sandbox to check for syntax and import errors
+        # If the code defines a function but doesn't call it, the sandbox checks imports/syntax.
+        success, logs = run_python_sandbox(solution)
         if not success:
-            # If the sandbox failed (assertion error or crash), ask for a fix
             repair_prompt = (
-                f"The following code failed verification:\n{initial_code}\n"
-                f"Error details:\n{sandbox_output}\n"
-                "Fix the code. Ensure all imports are included and exception messages match "
-                "the task requirements EXACTLY. Return ONLY the fixed ```python ... ``` block (without tests)."
+                f"The following code failed execution/import check:\n\n```python\n{solution}\n```\n\n"
+                f"Error details:\n{logs}\n\n"
+                "Fix the code and return the complete, corrected ```python ... ``` block."
             )
-            raw_final = client.generate(repair_prompt, usage=trace.usage)
-            trace.final_solution = extract_python_code(raw_final)
-            trace.turns_used += 1
-        else:
-            # If successful, strip the internal test logic to keep the solution clean
-            cleanup_prompt = (
-                f"The code is correct:\n{initial_code}\n"
-                "Remove the `verify_internal()` function and any test calls. "
-                "Return ONLY the clean solution in a ```python ... ``` block."
-            )
-            raw_final = client.generate(cleanup_prompt, usage=trace.usage)
-            extracted = extract_python_code(raw_final)
-            # Fallback to initial_code if extraction fails
-            trace.final_solution = extracted if extracted else initial_code
+            raw_code = client.generate(repair_prompt, usage=trace.usage)
+            solution = extract_python_code(raw_code)
             trace.turns_used += 1
 
+        trace.final_solution = solution
         trace.latency_sec = round(time.time() - t0, 2)
         return trace
