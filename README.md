@@ -183,7 +183,25 @@ It must not read or execute `row.test`. The generator rejects generated source c
 
 ## Evaluation Entry Point
 
-`model_evaluation.py` evaluates a plain one-shot solution on BigCodeBench-Hard and writes resumable JSONL/JSON artifacts.
+Start the evaluation by running [auto_harness_runner.ipynb](auto_harness_runner.ipynb). The notebook is the primary end-to-end entry point:
+
+- loads and shuffles the `bigcode/bigcodebench-hard` dataset;
+- identifies tasks that are runnable with the libraries installed in the active environment;
+- converts dataset rows into `DataSetRow` objects;
+- defines a benchmark grader using `run_python_sandbox`;
+- creates target and architect `GemmaClient` instances; and
+- runs `AutoHarnessGenerator.evolve()` and records the best harness.
+
+Open the notebook from this package directory:
+
+```bash
+cd "BigCodeBenach_Evaluate/auto_harness"
+jupyter lab auto_harness_runner.ipynb
+```
+
+The example run uses a shuffled 20-task development slice and three generations. Adjust `runnable_rows[:20]` and `generations=3` in the evolution cell to change the evaluation scope.
+
+For a plain, one-shot BigCodeBench-Hard evaluation without harness evolution, run `model_evaluation.py`. It writes resumable JSONL/JSON artifacts under `runs/`.
 
 ```bash
 python model_evaluation.py \
