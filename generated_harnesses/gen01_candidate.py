@@ -1,59 +1,58 @@
+import time
+from data_classes import DataSetRow, TaskTrace, TokenUsage
 from gemma_client import GemmaClient
-from data_classes import TaskTrace, TokenUsage, DataSetRow
 from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
-import time
 
-class SelfCorrectingHarness(AgenticHarness):
-    """
-    An improved harness that uses self-generated test cases and sandbox feedback 
-    to perform an error-guided repair on the model's output.
-    """
+
+class SelfTestRepairHarness(AgenticHarness):
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
-        start_time = time.time()
-        trace = TaskTrace(
-            task_id=row.task_id, 
-            model=client.model, 
-            harness_name="SelfCorrectingHarness"
+        t0 = time.time()
+        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="SelfTestRepairHarness")
+
+        # Step 1: Generate initial implementation
+        sol_prompt = (
+            "Write a complete, self-contained Python solution (with all imports) for the task below.\n"
+            "Follow the function signature and instructions precisely.\n"
+            "Return ONLY one ```python ... ``` block.\n\n"
+            f"{row.instruction_prompt}\n"
         )
-        
-        # Turn 1: Initial Generation with 3 concise self-tests
-        # We explicitly mention the expected libraries to minimize import errors.
-        prompt = (
-            f"Task: {row.instruction_prompt}\n\n"
-            f"Allowed Libraries: {', '.join(row.libs) if row.libs else 'Standard library'}\n"
-            "Requirements:\n"
-            "1. Write a complete, self-contained Python solution including all imports.\n"
-            "2. At the end of your code, include exactly 3 concise 'assert' statements that verify the logic.\n"
-            "3. Provide ONLY one ```python ... ``` code block.\n"
+        raw_sol = client.generate(sol_prompt, usage=trace.usage)
+        sol = extract_python_code(raw_sol)
+        turns = 1
+
+        # Step 2: Generate 3 concise self-tests for task_func
+        test_prompt = (
+            f"Task:\n{row.instruction_prompt}\n\n"
+            "Write exactly 3 concise self-tests using `assert` to verify `task_func`. "
+            "Focus on sanity checks: calling `task_func` with representative inputs and checking return types/shapes. "
+            "Avoid overly rigid assertions that may flake. Do not redefine `task_func`. "
+            "Return ONLY one ```python ... ``` block containing the test code."
         )
-        
-        raw_output = client.generate(prompt, usage=trace.usage)
-        current_code = extract_python_code(raw_output)
-        trace.turns_used = 1
-        
-        # Validation Step: Execute in sandbox
-        success, logs = run_python_sandbox(current_code)
-        
-        # Turn 2: Error-guided Repair
-        # If the sandbox execution fails (either syntax error, logic error, or import error), 
-        # we provide the feedback to the model for a single correction.
+        raw_tests = client.generate(test_prompt, usage=trace.usage)
+        tests = extract_python_code(raw_tests)
+        turns += 1
+
+        # Step 3: Run solution with self-tests in sandbox
+        script = f"{sol}\n\n{tests}" if tests.strip() else sol
+        success, output = run_python_sandbox(script, timeout_sec=10)
+
+        # Step 4: 1 error-guided repair if execution fails
         if not success:
             repair_prompt = (
-                f"The following code failed verification:\n\n```python\n{current_code}\n```\n\n"
-                f"Execution Error:\n{logs}\n\n"
-                "Instructions:\n"
-                "1. Fix the error while ensuring all required libraries are correctly imported.\n"
-                "2. Ensure the code still contains the logic to pass the internal tests.\n"
-                "3. Return ONLY the corrected ```python ... ``` code block."
+                f"Task:\n{row.instruction_prompt}\n\n"
+                f"Current Solution:\n```python\n{sol}\n```\n\n"
+                f"Execution failed with the following error:\n{output}\n\n"
+                "Fix the solution to resolve the error. Ensure all required imports are included and logic is correct. "
+                "Return ONLY one ```python ... ``` block with the fixed solution."
             )
-            
-            repair_output = client.generate(repair_prompt, usage=trace.usage)
-            current_code = extract_python_code(repair_output)
-            trace.turns_used += 1
-            
-        # Record final solution and performance metrics
-        trace.final_solution = current_code
-        trace.latency_sec = round(time.time() - start_time, 2)
-        
+            raw_repair = client.generate(repair_prompt, usage=trace.usage)
+            repaired_sol = extract_python_code(raw_repair)
+            turns += 1
+            if repaired_sol.strip():
+                sol = repaired_sol
+
+        trace.final_solution = sol
+        trace.turns_used = turns
+        trace.latency_sec = round(time.time() - t0, 2)
         return trace

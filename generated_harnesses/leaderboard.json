@@ -1,71 +1,231 @@
 {
   "best": {
     "class_name": "OneShotHarness",
-    "target_model": "gemma-4-26b-a4b-it",
+    "target_model": "gemini-3.5-flash-lite",
     "goals": [
       "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
       "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
       "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
     ],
-    "passed": 0,
-    "total": 1,
-    "score": 0.0,
+    "passed": 2,
+    "total": 3,
+    "score": 0.6667,
     "avg_api_calls": 1.0,
-    "avg_output_tokens": 422.0,
-    "avg_latency_sec": 123.96,
+    "avg_output_tokens": 609.3,
+    "avg_latency_sec": 2.73,
     "failed_tasks": [
       {
-        "task_id": "BigCodeBench/560",
-        "error": "Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6e6m_eo3/check.py\"\u001b[0m, line \u001b[35m2\u001b[0m, in \u001b[35m<module>\u001b[0m\n    import matplotlib.pyplot as plt\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module named"
+        "task_id": "BigCodeBench/914",
+        "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
       }
     ],
-    "timestamp_utc": "2026-12-13T16:57:49.558758+00:00"
+    "timestamp_utc": "2026-12-14T09:23:46.375058+00:00"
   },
-  "total_evaluated": 2,
+  "total_evaluated": 8,
   "ranked_candidates": [
     {
       "class_name": "OneShotHarness",
-      "target_model": "gemma-4-26b-a4b-it",
+      "target_model": "gemini-3.5-flash-lite",
       "goals": [
         "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
         "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
         "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
       ],
-      "passed": 0,
-      "total": 1,
-      "score": 0.0,
+      "passed": 2,
+      "total": 3,
+      "score": 0.6667,
       "avg_api_calls": 1.0,
-      "avg_output_tokens": 422.0,
-      "avg_latency_sec": 123.96,
+      "avg_output_tokens": 609.3,
+      "avg_latency_sec": 2.73,
       "failed_tasks": [
         {
-          "task_id": "BigCodeBench/560",
-          "error": "Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6e6m_eo3/check.py\"\u001b[0m, line \u001b[35m2\u001b[0m, in \u001b[35m<module>\u001b[0m\n    import matplotlib.pyplot as plt\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module named"
+          "task_id": "BigCodeBench/914",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
         }
       ],
-      "timestamp_utc": "2026-12-13T16:57:49.558758+00:00"
+      "timestamp_utc": "2026-12-14T09:23:46.375058+00:00"
     },
     {
-      "class_name": "SelfCorrectingHarness",
-      "target_model": "gemma-4-26b-a4b-it",
+      "class_name": "SelfTestRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 2,
+      "total": 3,
+      "score": 0.6667,
+      "avg_api_calls": 2.67,
+      "avg_output_tokens": 1544.0,
+      "avg_latency_sec": 14.8,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/914",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T09:26:57.247458+00:00"
+    },
+    {
+      "class_name": "DualCandidateRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 2,
+      "total": 3,
+      "score": 0.6667,
+      "avg_api_calls": 3.33,
+      "avg_output_tokens": 2013.7,
+      "avg_latency_sec": 11.52,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/914",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T09:32:30.316050+00:00"
+    },
+    {
+      "class_name": "SelfTestRepairHarness",
+      "target_model": "gemini-3.8-flash",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 1,
+      "total": 3,
+      "score": 0.3333,
+      "avg_api_calls": 2.67,
+      "avg_output_tokens": 1187.3,
+      "avg_latency_sec": 156.31,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpqy784_84/check.py\", line 85, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "task_id": "BigCodeBench/424",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8bdjtsvu/check.py\", line 23, in tearDown\n    os.remove('test_image.jpg')\n    ^^\nNameError: name 'os' is not defined. Did you forget to import 'os'?\n\n------"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T07:48:13.747966+00:00"
+    },
+    {
+      "class_name": "PlanVerifyRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 1,
+      "total": 3,
+      "score": 0.3333,
+      "avg_api_calls": 2.33,
+      "avg_output_tokens": 1409.7,
+      "avg_latency_sec": 12.01,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmplp_zl3vp/check.py\", line 119, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "task_id": "BigCodeBench/914",
+          "error": "    pred_prices, ax = task_func(df)\n                      ~~~~~~~~~^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpom3le275/check.py\", line 37, in task_func\n    raise ValueError(\"DataFrame must contain a 'Close' column.\")\nValueError:"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T09:29:58.128611+00:00"
+    },
+    {
+      "class_name": "SpecVerifyRepairHarness",
+      "target_model": "gemini-3.8-flash",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 1,
+      "total": 3,
+      "score": 0.3333,
+      "avg_api_calls": 3.33,
+      "avg_output_tokens": 1699.3,
+      "avg_latency_sec": 136.7,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmplr4lh2im/check.py\", line 96, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "task_id": "BigCodeBench/424",
+          "error": "SyntaxError (line 1): invalid syntax"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T07:55:55.595242+00:00"
+    },
+    {
+      "class_name": "OneShotHarness",
+      "target_model": "gemini-3.8-flash",
       "goals": [
         "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
         "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
         "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
       ],
       "passed": 0,
-      "total": 1,
+      "total": 3,
       "score": 0.0,
-      "avg_api_calls": 2.0,
-      "avg_output_tokens": 959.0,
-      "avg_latency_sec": 265.34,
+      "avg_api_calls": 1.0,
+      "avg_output_tokens": 294.0,
+      "avg_latency_sec": 76.25,
       "failed_tasks": [
         {
-          "task_id": "BigCodeBench/560",
-          "error": "Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_kgy6j0q/check.py\"\u001b[0m, line \u001b[35m1\u001b[0m, in \u001b[35m<module>\u001b[0m\n    import matplotlib.pyplot as plt\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module named"
+          "task_id": "BigCodeBench/1019",
+          "error": "           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "SyntaxError (line 1): invalid syntax"
+        },
+        {
+          "task_id": "BigCodeBench/418",
+          "error": "TimeoutError: exceeded 20s"
         }
       ],
-      "timestamp_utc": "2026-12-13T17:02:34.918604+00:00"
+      "timestamp_utc": "2026-12-14T03:54:11.160344+00:00"
+    },
+    {
+      "class_name": "OneShotHarness",
+      "target_model": "gemini-3.8-flash",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 0,
+      "total": 3,
+      "score": 0.0,
+      "avg_api_calls": 1.0,
+      "avg_output_tokens": 351.7,
+      "avg_latency_sec": 60.81,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "SyntaxError (line 50): unterminated string literal (detected at line 50)"
+        },
+        {
+          "task_id": "BigCodeBench/999",
+          "error": "    os.makedirs(dirname, exist_ok=True)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 217, in makedirs\n  File \"<frozen os>\", line 227, in makedirs\nOSError: [Errno 30] Read-only file system: '/mock'\n\n------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/424",
+          "error": "SyntaxError (line 1): invalid syntax"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T07:39:23.633114+00:00"
     }
   ]
 }

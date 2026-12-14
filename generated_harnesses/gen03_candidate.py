@@ -1,63 +1,97 @@
+import time
+from data_classes import DataSetRow, TaskTrace, TokenUsage
 from gemma_client import GemmaClient
-from data_classes import TaskTrace, TokenUsage, DataSetRow
 from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
-import time
 
 
-class ValidationHarness(AgenticHarness):
-    """
-    An agentic harness that generates two candidate solutions with self-tests,
-    validates them in a sandbox, and performs a repair step if both fail.
-    """
-
+class DualCandidateRepairHarness(AgenticHarness):
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
         trace = TaskTrace(
-            task_id=row.task_id, model=client.model, harness_name="ValidationHarness"
+            task_id=row.task_id,
+            model=client.model,
+            harness_name="DualCandidateRepairHarness",
         )
+        turns = 0
 
-        # Step 1: Generate 2 candidate solutions with internal unit tests
-        candidates = []
-        for i in range(2):
-            prompt = (
-                f"Task: {row.instruction_prompt}\n"
-                f"Required Libraries: {row.libs}\n\n"
-                "Write a complete, self-contained Python solution (with all imports). "
-                "Include 3-5 unit tests using `assert` inside a `if __name__ == '__main__':` block. "
-                "Ensure error messages and exception handling are exact. "
-                f"Variant Attempt {i+1}:"
-            )
-            raw = client.generate(prompt, usage=trace.usage)
-            candidates.append(extract_python_code(raw))
+        # 1. Generate candidate 1
+        p1 = (
+            "Write a complete, self-contained Python solution (with all imports) for the task below.\n"
+            "Return ONLY one ```python ... ``` block.\n\n"
+            f"{row.instruction_prompt}\n"
+        )
+        c1 = extract_python_code(client.generate(p1, usage=trace.usage))
+        turns += 1
 
-        trace.turns_used = 2
-        best_solution = candidates[0]
-        logs = []
-        passed_any = False
+        # 2. Generate candidate 2 with focus on defensive typing & edge cases
+        p2 = (
+            "Write an alternative, self-contained Python solution (with all imports) for the task below.\n"
+            "Ensure defensive handling of edge cases, column names, index alignments, and input types.\n"
+            "Return ONLY one ```python ... ``` block.\n\n"
+            f"{row.instruction_prompt}\n"
+        )
+        c2 = extract_python_code(client.generate(p2, usage=trace.usage))
+        turns += 1
 
-        # Step 2: Validate candidates in the sandbox
-        for code in candidates:
-            success, output = run_python_sandbox(code)
-            logs.append(output)
-            if success:
-                best_solution = code
-                passed_any = True
-                break
+        # 3. Generate edge-case assertions
+        p_tests = (
+            "Write concise Python unit test assertions (using `assert`) to verify the implementation "
+            "for the task below. Include typical inputs and boundary edge cases.\n"
+            "Do NOT implement the solution function, only call it and test it.\n"
+            "Return ONLY one ```python ... ``` block.\n\n"
+            f"{row.instruction_prompt}\n"
+        )
+        tests = extract_python_code(client.generate(p_tests, usage=trace.usage))
+        turns += 1
 
-        # Step 3: If both failed self-tests, attempt a repair on the first candidate
-        if not passed_any:
+        # Sandbox verification against generated assertions
+        ok1, out1 = run_python_sandbox(f"{c1}\n\n{tests}", timeout_sec=6)
+        ok2, out2 = run_python_sandbox(f"{c2}\n\n{tests}", timeout_sec=6)
+
+        if ok1:
+            trace.final_solution = c1
+        elif ok2:
+            trace.final_solution = c2
+        else:
+            # Rank candidates: prioritize code that executes cleanly or reaches assertion logic
+            def score(cand: str, out: str) -> int:
+                pts = 0
+                if "AssertionError" in out:
+                    pts += 3
+                elif "Traceback" not in out:
+                    pts += 2
+                standalone_ok, _ = run_python_sandbox(cand, timeout_sec=4)
+                if standalone_ok:
+                    pts += 2
+                return pts
+
+            best_cand, best_out = (c1, out1) if score(c1, out1) >= score(c2, out2) else (c2, out2)
+
+            # 4. Repair the stronger candidate using failure feedback
             repair_prompt = (
-                f"Instruction: {row.instruction_prompt}\n"
-                f"The following code failed its self-tests:\n\n```python\n{candidates[0]}\n```\n\n"
-                f"Error Log:\n{logs[0]}\n\n"
-                "Fix the code. Pay extremely close attention to the exact string format of error messages "
-                "and ensure all edge cases mentioned in the instruction are handled. Return ONLY the code."
+                f"Task:\n{row.instruction_prompt}\n\n"
+                f"A candidate solution failed validation.\n"
+                f"Candidate code:\n```python\n{best_cand}\n```\n\n"
+                f"Error trace:\n{best_out[-1000:]}\n\n"
+                "Fix all bugs and return ONLY the complete corrected Python code in one ```python ... ``` block."
             )
-            repair_raw = client.generate(repair_prompt, usage=trace.usage)
-            best_solution = extract_python_code(repair_raw)
-            trace.turns_used += 1
+            repaired = extract_python_code(client.generate(repair_prompt, usage=trace.usage))
+            turns += 1
 
-        trace.final_solution = best_solution
+            rep_ok, _ = run_python_sandbox(f"{repaired}\n\n{tests}", timeout_sec=6)
+            if rep_ok:
+                trace.final_solution = repaired
+            else:
+                rep_valid, _ = run_python_sandbox(repaired, timeout_sec=4)
+                best_valid, _ = run_python_sandbox(best_cand, timeout_sec=4)
+                if rep_valid:
+                    trace.final_solution = repaired
+                elif best_valid:
+                    trace.final_solution = best_cand
+                else:
+                    trace.final_solution = repaired or best_cand
+
+        trace.turns_used = turns
         trace.latency_sec = round(time.time() - t0, 2)
         return trace
