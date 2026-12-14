@@ -1,80 +1,280 @@
 {
   "best": {
-    "class_name": "OneShotHarness",
+    "class_name": "SelfTestRepairHarness",
     "target_model": "gemini-3.5-flash-lite",
     "goals": [
       "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
       "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
       "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
     ],
-    "passed": 6,
-    "total": 20,
-    "score": 0.3,
-    "avg_api_calls": 1.0,
-    "avg_output_tokens": 615.7,
-    "avg_latency_sec": 3.4,
+    "passed": 7,
+    "total": 15,
+    "score": 0.4667,
+    "avg_api_calls": 2.07,
+    "avg_output_tokens": 805.4,
+    "avg_latency_sec": 7.26,
     "failed_tasks": [
       {
-        "task_id": "BigCodeBench/15",
-        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpuqo5b60i/check.py\", line 142, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^"
-      },
-      {
-        "task_id": "BigCodeBench/326",
-        "error": "First extra element 0:\n('file1.bat', 0)\n\n- []\n+ [('file1.bat', 0)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (failures=4)"
-      },
-      {
-        "task_id": "BigCodeBench/409",
-        "error": "        engine_kwargs=engine_kwargs,\n    )\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_openpyxl.py\", line 54, in __init__\n    from openpyxl.workbook import Workbook\nMo"
-      },
-      {
-        "task_id": "BigCodeBench/826",
-        "error": "Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpq2kecnyg/check.py\"\u001b[0m, line \u001b[35m44\u001b[0m, in \u001b[35m<module>\u001b[0m\n    from faker import Faker\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module named 'faker"
-      },
-      {
-        "task_id": "BigCodeBench/443",
-        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpduir4l78/check.py\", line 136, in test_case_3\n    self.assertEqual(num_data_points, self.P.shape[0] * 3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
-      },
-      {
-        "task_id": "BigCodeBench/916",
+        "task_id": "BigCodeBench/915",
         "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
       },
       {
-        "task_id": "BigCodeBench/177",
-        "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpuzm08u5m/check.py\", line 102, in test_empty_dataframe\n    result = task_func(df_empty)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpuzm08u5m/check.py\", line 24, in task_func\n "
+        "task_id": "BigCodeBench/326",
+        "error": "First extra element 0:\n('file1.bat', 0)\n\n- []\n+ [('file1.bat', 0)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (failures=4)"
       },
       {
-        "task_id": "BigCodeBench/945",
-        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpq56zye9y/check.py\", line 74, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(le"
+        "task_id": "BigCodeBench/636",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfxu_tym6/check.py\", line 48, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n-----"
       },
       {
-        "task_id": "BigCodeBench/655",
-        "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/feature_extraction/text.py\", line 1293, in _count_vocab\n    raise ValueError(\n        \"empty vocabulary; perhaps the documents only "
+        "task_id": "BigCodeBench/100",
+        "error": "First differing element 0:\n81\n67.54841186120953\n\nDiff is 871 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 test"
       },
       {
-        "task_id": "BigCodeBench/211",
-        "error": "    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 217, in makedirs\n  File \"<frozen os>\", line 217, in makedirs\n  File \"<frozen os>\", line 227, in makedirs\nOSError: [Errno 30] Read-only file system: '/path'\n\n------------"
+        "task_id": "BigCodeBench/985",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpr1_crk10/check.py\", line 118, in test_case_3\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not "
+      },
+      {
+        "task_id": "BigCodeBench/93",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpl5svqjx9/check.py\", line 91, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected"
+      },
+      {
+        "task_id": "BigCodeBench/1042",
+        "error": "TimeoutError: exceeded 20s"
       },
       {
         "task_id": "BigCodeBench/208",
-        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpnidi1u2n/check.py\", line 106, in test_case_5\n    self.assertEqual(len(ax.lines[0].get_ydata()), 100)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
-      },
-      {
-        "task_id": "BigCodeBench/123",
-        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpci1v_7j3/check.py\", line 98, in test_list_modification\n    self.assertIn(12, my_list)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^\nAssertionError: 12 not found in [1, 2,"
-      },
-      {
-        "task_id": "BigCodeBench/637",
-        "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/matplotlib/colors.py\", line 277, in _check_color_like\n    raise ValueError(\n    ...<6 lines>...\n        f\"and pairs combining one of the abo"
-      },
-      {
-        "task_id": "BigCodeBench/579",
-        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmptgl3_c4n/check.py\", line 123, in test_normalized_text\n    self.assertIn(('Cafe', 2), most_common_words)  # Directly check most_common_words\n    ~~~~~~~~~~~"
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpno5jqek5/check.py\", line 84, in test_case_1\n    self.assertAlmostEqual(stats[key], expected_stats[key], places=5)\n                           ~~~~~^^^^^\nKey"
       }
     ],
-    "timestamp_utc": "2026-12-14T13:04:32.262550+00:00"
+    "timestamp_utc": "2026-12-14T14:23:07.024214+00:00"
   },
-  "total_evaluated": 6,
+  "total_evaluated": 13,
   "ranked_candidates": [
+    {
+      "class_name": "SelfTestRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 7,
+      "total": 15,
+      "score": 0.4667,
+      "avg_api_calls": 2.07,
+      "avg_output_tokens": 805.4,
+      "avg_latency_sec": 7.26,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/915",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        },
+        {
+          "task_id": "BigCodeBench/326",
+          "error": "First extra element 0:\n('file1.bat', 0)\n\n- []\n+ [('file1.bat', 0)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (failures=4)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfxu_tym6/check.py\", line 48, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n-----"
+        },
+        {
+          "task_id": "BigCodeBench/100",
+          "error": "First differing element 0:\n81\n67.54841186120953\n\nDiff is 871 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 test"
+        },
+        {
+          "task_id": "BigCodeBench/985",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpr1_crk10/check.py\", line 118, in test_case_3\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not "
+        },
+        {
+          "task_id": "BigCodeBench/93",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpl5svqjx9/check.py\", line 91, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected"
+        },
+        {
+          "task_id": "BigCodeBench/1042",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/208",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpno5jqek5/check.py\", line 84, in test_case_1\n    self.assertAlmostEqual(stats[key], expected_stats[key], places=5)\n                           ~~~~~^^^^^\nKey"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T14:23:07.024214+00:00"
+    },
+    {
+      "class_name": "OneShotHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 5,
+      "total": 15,
+      "score": 0.3333,
+      "avg_api_calls": 1.0,
+      "avg_output_tokens": 545.7,
+      "avg_latency_sec": 2.78,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/915",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        },
+        {
+          "task_id": "BigCodeBench/326",
+          "error": "First extra element 0:\n('file1.bat', 0)\n\n- []\n+ [('file1.bat', 0)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (failures=4)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpn91smvg1/check.py\", line 49, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n-----"
+        },
+        {
+          "task_id": "BigCodeBench/100",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpm9zgozau/check.py\", line 93, in test_value_range\n    self.assertTrue(all_values_in_range, \"All values should be within the range 0 to 100.\")\n    ~~~~~~~~~~"
+        },
+        {
+          "task_id": "BigCodeBench/985",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmprg6w6oal/check.py\", line 150, in test_case_3\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not "
+        },
+        {
+          "task_id": "BigCodeBench/93",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp07l3v2kd/check.py\", line 90, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected"
+        },
+        {
+          "task_id": "BigCodeBench/760",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5_92ivl_/check.py\", line 108, in test_invalid_year_range\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: Val"
+        },
+        {
+          "task_id": "BigCodeBench/1042",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261214_194933.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261214_194933.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n--------------------------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/208",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Random Walk of 100 Steps' != 'Random Walk'\n- Random Walk of 100 Steps\n+ Random Walk\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.024s\n\nF"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T14:19:53.363847+00:00"
+    },
+    {
+      "class_name": "PreCheckTestRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 5,
+      "total": 15,
+      "score": 0.3333,
+      "avg_api_calls": 3.13,
+      "avg_output_tokens": 1498.9,
+      "avg_latency_sec": 40.84,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/532",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbd4513bz/check.py\", line 82, in test_case_4\n    self.assertEqual(counter, Counter({5: 4, 1: 4, 2: 3, 3: 2}))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "task_id": "BigCodeBench/915",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        },
+        {
+          "task_id": "BigCodeBench/326",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpltnaupou/check.py\", line 64, in test_single_bat_file_success\n    result = task_func(\"path/to/directory\")\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpltnaupou/check.py\", line "
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "    df, ax = task_func(-5)\n             ~~~~~~~~~^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5buvdzbe/check.py\", line 24, in task_func\n    raise ValueError(\"The 'rows' parameter must be greater than 0.\")\nValueError: The 'rows' pa"
+        },
+        {
+          "task_id": "BigCodeBench/100",
+          "error": "First differing element 0:\n81\n67.54841186120953\n\nDiff is 871 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 test"
+        },
+        {
+          "task_id": "BigCodeBench/985",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpsi61jj3w/check.py\", line 119, in test_case_3\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not "
+        },
+        {
+          "task_id": "BigCodeBench/93",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8t7aps6f/check.py\", line 100, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expecte"
+        },
+        {
+          "task_id": "BigCodeBench/1042",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261214_200021.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261214_200021.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n--------------------------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/208",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpeelafobg/check.py\", line 105, in test_case_5\n    self.assertEqual(len(ax.lines[0].get_ydata()), 100)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T14:32:13.385786+00:00"
+    },
+    {
+      "class_name": "DualCandidateRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 5,
+      "total": 15,
+      "score": 0.3333,
+      "avg_api_calls": 3.2,
+      "avg_output_tokens": 1845.5,
+      "avg_latency_sec": 24.41,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/915",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        },
+        {
+          "task_id": "BigCodeBench/308",
+          "error": "First list contains 94 additional elements.\nFirst extra element 7:\n'Student_8'\n\nDiff is 1795 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 6 tests in 0.083s\n\nFAILED (f"
+        },
+        {
+          "task_id": "BigCodeBench/326",
+          "error": "?                ^^^^\n\n+ [('file1.bat', 0)]\n?                ^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpl19jmqw5/check.py\", line 57, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n-----"
+        },
+        {
+          "task_id": "BigCodeBench/100",
+          "error": "First differing element 0:\n81\n67.54841186120953\n\nDiff is 871 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 test"
+        },
+        {
+          "task_id": "BigCodeBench/985",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3py45w1s/check.py\", line 122, in test_case_3\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not "
+        },
+        {
+          "task_id": "BigCodeBench/93",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0rd8b9_m/check.py\", line 98, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected"
+        },
+        {
+          "task_id": "BigCodeBench/760",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpqq2gou73/check.py\", line 108, in test_randomness_and_encoding\n    self.assertTrue(all(name in ['M\u00e9ndez', 'G\u00f3mez', 'Smith', 'Doe'] for name in df['Name']))\n"
+        },
+        {
+          "task_id": "BigCodeBench/1042",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/208",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Random Walk (100 steps)' != 'Random Walk'\n- Random Walk (100 steps)\n+ Random Walk\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.023s\n\nFAI"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T14:57:06.263481+00:00"
+    },
     {
       "class_name": "OneShotHarness",
       "target_model": "gemini-3.5-flash-lite",
@@ -148,6 +348,68 @@
         }
       ],
       "timestamp_utc": "2026-12-14T13:04:32.262550+00:00"
+    },
+    {
+      "class_name": "SpecGuidedRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 4,
+      "total": 15,
+      "score": 0.2667,
+      "avg_api_calls": 3.0,
+      "avg_output_tokens": 1212.9,
+      "avg_latency_sec": 25.88,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/532",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpz1c_u_1l/check.py\", line 87, in test_case_4\n    self.assertEqual(counter, Counter({5: 4, 1: 4, 2: 3, 3: 2}))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "task_id": "BigCodeBench/915",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        },
+        {
+          "task_id": "BigCodeBench/308",
+          "error": "First list contains 94 additional elements.\nFirst extra element 7:\n'Student_8'\n\nDiff is 1795 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 6 tests in 0.085s\n\nFAILED (f"
+        },
+        {
+          "task_id": "BigCodeBench/326",
+          "error": "First extra element 0:\n('file1.bat', 0)\n\n- []\n+ [('file1.bat', 0)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (failures=4)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpcrjvoeqy/check.py\", line 47, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n-----"
+        },
+        {
+          "task_id": "BigCodeBench/100",
+          "error": "First differing element 0:\n81\n67.54841186120953\n\nDiff is 871 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 test"
+        },
+        {
+          "task_id": "BigCodeBench/985",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpjbcv_5p_/check.py\", line 137, in test_case_3\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not "
+        },
+        {
+          "task_id": "BigCodeBench/93",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8hr7cegg/check.py\", line 90, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected"
+        },
+        {
+          "task_id": "BigCodeBench/1042",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261214_202022.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261214_202022.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n--------------------------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/208",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpgb3u9hx5/check.py\", line 85, in test_case_1\n    self.assertAlmostEqual(stats[key], expected_stats[key], places=5)\n                           ~~~~~^^^^^\nKey"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T14:51:17.838122+00:00"
     },
     {
       "class_name": "OneShotHarness",
@@ -312,6 +574,72 @@
         }
       ],
       "timestamp_utc": "2026-12-14T13:17:05.684243+00:00"
+    },
+    {
+      "class_name": "DualCandidateRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 3,
+      "total": 15,
+      "score": 0.2,
+      "avg_api_calls": 3.13,
+      "avg_output_tokens": 1677.3,
+      "avg_latency_sec": 10.56,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/532",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpp44gs_bp/check.py\", line 92, in test_case_4\n    self.assertEqual(counter, Counter({5: 4, 1: 4, 2: 3, 3: 2}))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "task_id": "BigCodeBench/915",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        },
+        {
+          "task_id": "BigCodeBench/308",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp22umjcsl/check.py\", line 86, in test_subject_average\n    self.assertAlmostEqual(subject_avg[column], df[column].mean())\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^"
+        },
+        {
+          "task_id": "BigCodeBench/326",
+          "error": "?                ^^^^\n\n+ [('file1.bat', 0)]\n?                ^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9al5go5a/check.py\", line 48, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n-----"
+        },
+        {
+          "task_id": "BigCodeBench/100",
+          "error": "First differing element 0:\n81\n67.54841186120953\n\nDiff is 871 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 test"
+        },
+        {
+          "task_id": "BigCodeBench/985",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpvtv4km48/check.py\", line 108, in test_case_3\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not "
+        },
+        {
+          "task_id": "BigCodeBench/93",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp4c9f05_h/check.py\", line 94, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected"
+        },
+        {
+          "task_id": "BigCodeBench/760",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpltwodgtz/check.py\", line 102, in test_invalid_year_range\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: Val"
+        },
+        {
+          "task_id": "BigCodeBench/1042",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '/private/var/folders/q7/3g65n_191jxgh71z8[62 chars].csv' != './output/sensor_data.csv'\n- /private/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpvdhi2fp7/output/sensor_data_20261214_2008"
+        },
+        {
+          "task_id": "BigCodeBench/208",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Random Walk (100 steps)' != 'Random Walk'\n- Random Walk (100 steps)\n+ Random Walk\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAI"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T14:38:36.373968+00:00"
     },
     {
       "class_name": "DualCandidateVerifyHarness",
@@ -566,6 +894,76 @@
         }
       ],
       "timestamp_utc": "2026-12-14T13:14:57.649572+00:00"
+    },
+    {
+      "class_name": "SelfTestRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Generate 3 concise self-tests for `task_func`, run the solution in `run_python_sandbox`, and do 1 error-guided repair if it fails.",
+        "Add a pre-coding step that checks required imports, edge cases, and exact return types before generating code, then verify & repair in `run_python_sandbox`.",
+        "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes."
+      ],
+      "passed": 2,
+      "total": 15,
+      "score": 0.1333,
+      "avg_api_calls": 2.33,
+      "avg_output_tokens": 1004.1,
+      "avg_latency_sec": 9.65,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/532",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmps7d90oaf/check.py\", line 92, in test_case_4\n    self.assertEqual(counter, Counter({5: 4, 1: 4, 2: 3, 3: 2}))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^"
+        },
+        {
+          "task_id": "BigCodeBench/915",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Trainin"
+        },
+        {
+          "task_id": "BigCodeBench/308",
+          "error": "First list contains 94 additional elements.\nFirst extra element 7:\n'Student_8'\n\nDiff is 1795 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 6 tests in 0.081s\n\nFAILED (f"
+        },
+        {
+          "task_id": "BigCodeBench/162",
+          "error": "    bin_edges, uniform_bins = _get_bin_edges(a, bins, range, weights)\n                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/"
+        },
+        {
+          "task_id": "BigCodeBench/326",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp2jx2701c/check.py\", line 66, in test_single_bat_file_success\n    result = task_func(\"path/to/directory\")\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp2jx2701c/check.py\", line "
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "    df, ax = task_func(-5)\n             ~~~~~~~~~^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmplb32mmzn/check.py\", line 28, in task_func\n    raise ValueError(\"The number of rows must be greater than 0.\")\nValueError: The number of r"
+        },
+        {
+          "task_id": "BigCodeBench/100",
+          "error": "First differing element 0:\n81\n67.54841186120953\n\nDiff is 871 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 test"
+        },
+        {
+          "task_id": "BigCodeBench/985",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_4p4erou/check.py\", line 111, in test_case_3\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not "
+        },
+        {
+          "task_id": "BigCodeBench/93",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpy5sntcqv/check.py\", line 98, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected"
+        },
+        {
+          "task_id": "BigCodeBench/760",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpxdyu18m_/check.py\", line 117, in test_invalid_year_range\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: Val"
+        },
+        {
+          "task_id": "BigCodeBench/1042",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261214_201504.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261214_201504.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n--------------------------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/208",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmplcxltsc_/check.py\", line 84, in test_case_1\n    self.assertAlmostEqual(stats[key], expected_stats[key], places=5)\n                           ~~~~~^^^^^\nKey"
+        }
+      ],
+      "timestamp_utc": "2026-12-14T14:45:37.575406+00:00"
     }
   ]
 }

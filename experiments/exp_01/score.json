@@ -1,0 +1,30 @@
+[
+  {
+    "class_name": "OneShotHarness",
+    "score": 0.3333
+  },
+  {
+    "class_name": "SelfTestRepairHarness",
+    "score": 0.4667
+  },
+  {
+    "class_name": "PreCheckTestRepairHarness",
+    "score": 0.3333
+  },
+  {
+    "class_name": "DualCandidateRepairHarness",
+    "score": 0.2
+  },
+  {
+    "class_name": "SelfTestRepairHarness",
+    "score": 0.1333
+  },
+  {
+    "class_name": "SpecGuidedRepairHarness",
+    "score": 0.2667
+  },
+  {
+    "class_name": "DualCandidateRepairHarness",
+    "score": 0.3333
+  }
+]
