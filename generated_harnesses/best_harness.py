@@ -1,62 +1,80 @@
 import time
+from data_classes import DataSetRow, TaskTrace
 from gemma_client import GemmaClient
-from data_classes import TaskTrace, DataSetRow
 from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
 
 
-class SelfTestRepairHarness(AgenticHarness):
+class PreCodeVerifyHarness(AgenticHarness):
+    def _strip_main(self, code: str) -> str:
+        lines = []
+        for line in code.splitlines():
+            if line.strip().startswith(
+                ("if __name__ == '__main__':", 'if __name__ == "__main__":')
+            ):
+                break
+            lines.append(line)
+        cleaned = "\n".join(lines).strip()
+        return cleaned if "def " in cleaned else code
+
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="SelfTestRepairHarness")
-        turns = 0
-
-        # Step 1: Generate initial solution
-        prompt_sol = (
-            "Write a complete, self-contained Python solution (with all imports) for the task below.\n"
-            "Return ONLY one ```python ... ``` block.\n\n"
-            f"{row.instruction_prompt}\n"
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name="PreCodeVerifyHarness",
         )
-        raw_sol = client.generate(prompt_sol, usage=trace.usage)
-        solution = extract_python_code(raw_sol)
-        turns += 1
 
-        # Step 2: Generate 3 concise self-tests
-        prompt_tests = (
-            f"Task description:\n{row.instruction_prompt}\n\n"
-            f"Candidate solution:\n```python\n{solution}\n```\n\n"
-            "Generate 3 concise assert-based self-tests for `task_func` (or the main function).\n"
-            "Use only valid inputs and avoid non-standard or read-only file paths.\n"
-            "Return ONLY one ```python ... ``` block containing the tests."
+        libs_info = (
+            f"Relevant libraries: {', '.join(row.libs)}" if row.libs else ""
         )
-        raw_tests = client.generate(prompt_tests, usage=trace.usage)
-        tests = extract_python_code(raw_tests)
-        turns += 1
+        plan_prompt = (
+            "Analyze the coding task below before writing code:\n\n"
+            f"Task:\n{row.instruction_prompt}\n\n"
+            f"{libs_info}\n\n"
+            "Carefully specify:\n"
+            "1. Required imports (standard library and external packages).\n"
+            "2. Exact function name, parameter types, and return type/data structure.\n"
+            "3. Edge cases, potential pitfalls, and execution constraints.\n"
+            "Provide a concise specification."
+        )
+        spec = client.generate(plan_prompt, usage=trace.usage)
+        trace.turns_used = 1
 
-        # Step 3: Run solution and tests in sandbox
-        test_script = f"{solution}\n\n{tests}"
-        success, output = run_python_sandbox(test_script, timeout_sec=10)
+        code_prompt = (
+            f"Task:\n{row.instruction_prompt}\n\n"
+            f"Specification & Analysis:\n{spec}\n\n"
+            "Write a complete, self-contained Python solution (with all imports).\n"
+            "Ensure the function signature and exact return format match the requirements.\n"
+            "Under `if __name__ == '__main__':`, include a minimal smoke check verifying basic execution without blocking (avoid plt.show() or heavy loops).\n"
+            "Return ONLY one ```python ... ``` block."
+        )
+        raw_code = client.generate(code_prompt, usage=trace.usage)
+        trace.turns_used += 1
+        code = extract_python_code(raw_code)
 
-        # Step 4: 1 error-guided repair if failed
-        if not success:
-            prompt_repair = (
+        for _ in range(2):
+            if trace.turns_used >= 4:
+                break
+
+            success, output = run_python_sandbox(code, timeout_sec=8)
+            if success:
+                break
+
+            repair_prompt = (
+                f"The following Python code failed execution in sandbox:\n\n"
+                f"```python\n{code}\n```\n\n"
+                f"Error output:\n{output}\n\n"
                 f"Task:\n{row.instruction_prompt}\n\n"
-                f"Candidate code and tests:\n```python\n{test_script}\n```\n\n"
-                f"Execution failed with error:\n{output}\n\n"
-                "Fix the solution. Ensure proper syntax, all required imports, and correct logic.\n"
-                "Return ONLY one ```python ... ``` block containing the complete fixed solution."
+                "Fix all issues and provide the complete, corrected Python solution.\n"
+                "Return ONLY one ```python ... ``` block."
             )
-            raw_repair = client.generate(prompt_repair, usage=trace.usage)
-            repaired_solution = extract_python_code(raw_repair)
-            turns += 1
+            repaired_raw = client.generate(repair_prompt, usage=trace.usage)
+            trace.turns_used += 1
+            repaired_code = extract_python_code(repaired_raw)
+            if repaired_code.strip():
+                code = repaired_code
 
-            if repaired_solution.strip():
-                rep_success, _ = run_python_sandbox(f"{repaired_solution}\n\n{tests}", timeout_sec=10)
-                orig_self_success, _ = run_python_sandbox(solution, timeout_sec=10)
-                if rep_success or not orig_self_success:
-                    solution = repaired_solution
-
-        trace.final_solution = solution
-        trace.turns_used = turns
+        trace.final_solution = self._strip_main(code)
         trace.latency_sec = round(time.time() - t0, 2)
         return trace

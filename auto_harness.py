@@ -75,6 +75,7 @@ class AutoHarnessGenerator:
         self.work_dir.mkdir(parents=True, exist_ok=True)
         self.scores_path = self.work_dir / "scores.jsonl"
         self.leaderboard_path = self.work_dir / "leaderboard.json"
+        self.progress_path = self.work_dir / "progress.json"
 
     def save_score(self, record: HarnessScoreRecord) -> None:
         """Append record to scores.jsonl and refresh sorted leaderboard.json."""
@@ -88,6 +89,15 @@ class AutoHarnessGenerator:
             for line in self.scores_path.read_text(encoding="utf-8").splitlines()
             if line.strip()
         ]
+        progress = [
+            {
+                "generation": r["generation"],
+                "class_name": r["class_name"],
+                "score": r["score"],
+            }
+            for r in all_records
+        ]
+        self.progress_path.write_text(json.dumps(progress, indent=2), encoding="utf-8")
         ranked = sorted(
             all_records,
             key=lambda r: (r["score"], -r["avg_output_tokens"]),
@@ -329,7 +339,7 @@ class AutoHarnessGenerator:
         best_path.write_text(SEED_HARNESS_CODE, encoding="utf-8")
         best_harness = self.load_and_validate(best_path)
         best_score, best_failures = score_harness(best_harness)
-        print(f"[gen00_seed] score={100*best_score:.1f}% ({best_path.name})")
+        print(f"[gen00_seed] score={100*best_score:.1f}% ({best_path.name}) ==========================")
 
         # Generations 1..N: Propose -> Validate -> Evaluate -> Keep Best
         for gen in range(1, generations + 1):
@@ -344,7 +354,7 @@ class AutoHarnessGenerator:
             )
             cand_score, cand_failures = score_harness(cand_harness)
             print(
-                f"[{cand_name}] score={100*cand_score:.1f}% (best={100*best_score:.1f}%)"
+                f"[{cand_name}] score={100*cand_score:.1f}% (best={100*best_score:.1f}%) =========================="
             )
 
             if cand_score > best_score:
