@@ -5,10 +5,22 @@
   },
   {
     "class_name": "SelfTestRepairHarness",
-    "score": 0.4667
+    "score": 0.2667
   },
   {
-    "class_name": "PreCheckTestRepairHarness",
+    "class_name": "VerifiedAgenticHarness",
+    "score": 0.2667
+  },
+  {
+    "class_name": "SelfRefiningHarness",
+    "score": 0.3333
+  },
+  {
+    "class_name": "SelfTestRepairHarness",
+    "score": 0.3333
+  },
+  {
+    "class_name": "SpecVerifiedHarness",
     "score": 0.3333
   },
   {
@@ -17,14 +29,14 @@
   },
   {
     "class_name": "SelfTestRepairHarness",
-    "score": 0.1333
+    "score": 0.4
   },
   {
     "class_name": "SpecGuidedRepairHarness",
-    "score": 0.2667
+    "score": 0.2
   },
   {
     "class_name": "DualCandidateRepairHarness",
-    "score": 0.3333
+    "score": 0.2667
   }
 ]

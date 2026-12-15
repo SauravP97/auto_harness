@@ -1,6 +1,6 @@
 import time
-from data_classes import DataSetRow, TaskTrace
 from gemma_client import GemmaClient
+from data_classes import TaskTrace, TokenUsage, DataSetRow
 from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
 
@@ -8,77 +8,85 @@ from utils import extract_python_code, run_python_sandbox
 class DualCandidateRepairHarness(AgenticHarness):
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(
-            task_id=row.task_id,
-            model=client.model,
-            harness_name="DualCandidateRepairHarness",
-        )
+        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="DualCandidateRepairHarness")
+        turns = 0
 
-        libs_hint = f"\nRelevant libraries: {', '.join(row.libs)}" if row.libs else ""
-
-        prompt_c1 = (
+        # 1. Generate primary candidate solution
+        prompt1 = (
             "Write a complete, self-contained Python solution (with all imports) for the task below.\n"
-            "Implement `task_func` adhering strictly to specifications, expected return types, and shapes.\n"
-            f"{libs_hint}\n"
-            "Return ONLY one ```python ... ``` block containing the code.\n\n"
+            "Ensure the function signature and behavior strictly match the description.\n"
+            "Return ONLY one ```python ... ``` block.\n\n"
             f"{row.instruction_prompt}\n"
         )
-        cand1 = extract_python_code(client.generate(prompt_c1, usage=trace.usage))
-        turns = 1
+        raw1 = client.generate(prompt1, usage=trace.usage)
+        cand1 = extract_python_code(raw1)
+        turns += 1
 
-        prompt_c2 = (
-            "Write an alternative, robust Python solution for the task below.\n"
-            "Handle edge cases, input validation, and exact output format carefully.\n"
-            f"{libs_hint}\n"
-            "Implement `task_func` with all necessary imports.\n"
-            "Return ONLY one ```python ... ``` block containing the code.\n\n"
+        # 2. Generate alternative candidate solution focusing on edge cases
+        prompt2 = (
+            "Write an alternative complete, self-contained Python solution (with all imports) for the task below.\n"
+            "Pay special attention to edge cases, precise return types, exception handling, and side effects.\n"
+            "Return ONLY one ```python ... ``` block.\n\n"
             f"{row.instruction_prompt}\n"
         )
-        cand2 = extract_python_code(client.generate(prompt_c2, usage=trace.usage))
+        raw2 = client.generate(prompt2, usage=trace.usage)
+        cand2 = extract_python_code(raw2)
         turns += 1
 
-        prompt_tests = (
-            f"Task:\n{row.instruction_prompt}\n\n"
-            "Write 3-4 concise assert-based tests for `task_func` covering standard inputs and edge cases.\n"
-            "Do not redefine `task_func`. Return ONLY one ```python ... ``` block with test assertions."
+        # 3. Generate self-contained verification assertions
+        test_prompt = (
+            f"Task description:\n{row.instruction_prompt}\n\n"
+            "Write 2-4 concise unit tests using `assert` statements to verify the solution function.\n"
+            "Wrap assertions inside a `def run_tests():` function and call `run_tests()` at the end.\n"
+            "Do not reimplement the solution. Return ONLY one ```python ... ``` block."
         )
-        tests = extract_python_code(client.generate(prompt_tests, usage=trace.usage))
+        test_raw = client.generate(test_prompt, usage=trace.usage)
+        test_code = extract_python_code(test_raw)
         turns += 1
 
-        s1, out1 = run_python_sandbox(f"{cand1}\n\n{tests}", timeout_sec=8)
-        s2, out2 = run_python_sandbox(f"{cand2}\n\n{tests}", timeout_sec=8)
+        if "run_tests()" not in test_code and "def run_tests" in test_code:
+            test_code += "\nrun_tests()\n"
 
-        if s1:
-            final_code = cand1
-        elif s2:
-            final_code = cand2
+        # Evaluate candidates against generated assertions
+        ok1, out1 = run_python_sandbox(f"{cand1}\n\n{test_code}", timeout_sec=8) if test_code else run_python_sandbox(cand1, timeout_sec=5)
+        ok2, out2 = run_python_sandbox(f"{cand2}\n\n{test_code}", timeout_sec=8) if test_code else run_python_sandbox(cand2, timeout_sec=5)
+
+        if ok1:
+            trace.final_solution = cand1
+        elif ok2:
+            trace.final_solution = cand2
         else:
-            c1_ok, _ = run_python_sandbox(cand1, timeout_sec=5)
-            c2_ok, _ = run_python_sandbox(cand2, timeout_sec=5)
+            # Check baseline syntax and runtime validity
+            ok1_base, _ = run_python_sandbox(cand1, timeout_sec=5)
+            ok2_base, _ = run_python_sandbox(cand2, timeout_sec=5)
 
-            if not c1_ok and c2_ok:
-                best_cand, best_err = cand2, out2
+            if ok2_base and not ok1_base:
+                stronger_cand, err = cand2, out2
+                base_ok = ok2_base
             else:
-                best_cand, best_err = cand1, out1
+                stronger_cand, err = cand1, out1
+                base_ok = ok1_base
 
-            prompt_repair = (
-                f"Task:\n{row.instruction_prompt}\n\n"
-                f"Current Implementation:\n```python\n{best_cand}\n```\n\n"
-                f"Self-tests:\n```python\n{tests}\n```\n\n"
-                f"Execution failed with:\n{best_err}\n\n"
-                "Fix all issues and provide the complete, corrected solution.\n"
-                "Return ONLY one ```python ... ``` block containing the code."
+            # 4. Repair the stronger candidate using the test failure trace
+            repair_prompt = (
+                f"Task description:\n{row.instruction_prompt}\n\n"
+                f"Candidate code:\n```python\n{stronger_cand}\n```\n\n"
+                f"Error encountered during test run:\n{err[:1500]}\n\n"
+                "Fix the bugs and write the complete, self-contained Python solution (with all imports).\n"
+                "Return ONLY one ```python ... ``` block."
             )
-            repaired = extract_python_code(client.generate(prompt_repair, usage=trace.usage))
+            repair_raw = client.generate(repair_prompt, usage=trace.usage)
+            repaired_cand = extract_python_code(repair_raw)
             turns += 1
 
-            if repaired.strip():
-                rep_s, _ = run_python_sandbox(repaired, timeout_sec=5)
-                final_code = repaired if rep_s or not run_python_sandbox(best_cand, timeout_sec=5)[0] else best_cand
-            else:
-                final_code = best_cand
+            ok_rep, _ = run_python_sandbox(f"{repaired_cand}\n\n{test_code}", timeout_sec=8) if test_code else (False, "")
+            ok_rep_base, _ = run_python_sandbox(repaired_cand, timeout_sec=5)
 
-        trace.final_solution = final_code
+            if ok_rep or ok_rep_base or not base_ok:
+                trace.final_solution = repaired_cand or stronger_cand
+            else:
+                trace.final_solution = stronger_cand
+
         trace.turns_used = turns
         trace.latency_sec = round(time.time() - t0, 2)
         return trace

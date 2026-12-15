@@ -1,80 +1,60 @@
-import time
-from data_classes import DataSetRow, TaskTrace
 from gemma_client import GemmaClient
+from data_classes import TaskTrace, TokenUsage, DataSetRow
 from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
+import time
 
 
-class SpecGuidedRepairHarness(AgenticHarness):
+class SpecVerifiedHarness(AgenticHarness):
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(
-            task_id=row.task_id,
-            model=client.model,
-            harness_name="SpecGuidedRepairHarness",
-        )
+        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="SpecVerifiedHarness")
+        turns = 0
 
-        libs_hint = f"\nRelevant libraries: {', '.join(row.libs)}" if row.libs else ""
-
-        # Turn 1: Pre-coding analysis of imports, return types, and edge cases
-        prompt_spec = (
-            f"Task:\n{row.instruction_prompt}\n{libs_hint}\n\n"
-            "Analyze the requirements before writing code:\n"
-            "1. Required imports and library functions.\n"
-            "2. Exact return type, format, columns, or structure.\n"
-            "3. Critical edge cases (empty inputs, missing keys/columns, boundary conditions, "
-            "and exceptions like ValueError to raise).\n"
-            "Provide a concise, direct analysis."
-        )
-        spec = client.generate(prompt_spec, usage=trace.usage)
-        turns = 1
-
-        # Turn 2: Generate solution adhering to specification
-        prompt_sol = (
-            f"Task:\n{row.instruction_prompt}\n{libs_hint}\n\n"
-            f"Requirements Analysis:\n{spec}\n\n"
-            "Write a complete, self-contained Python solution implementing `task_func`.\n"
-            "Include all required imports and carefully handle the edge cases and return types identified.\n"
-            "Return ONLY one ```python ... ``` block containing the code."
-        )
-        raw_sol = client.generate(prompt_sol, usage=trace.usage)
-        sol_code = extract_python_code(raw_sol)
-        turns += 1
-
-        # Turn 3: Generate concise self-tests covering normal and edge cases
-        prompt_tests = (
+        libs_hint = f"Required / available libraries: {', '.join(row.libs)}\n" if row.libs else ""
+        analysis_prompt = (
+            "Analyze the following coding task before implementation.\n"
+            f"{libs_hint}"
             f"Task:\n{row.instruction_prompt}\n\n"
-            f"Solution:\n```python\n{sol_code}\n```\n\n"
-            "Write 3 concise assert statements to test `task_func`.\n"
-            "Verify return types, valid executions, and edge cases specified in the task.\n"
-            "Return ONLY one ```python ... ``` block containing the test assertions."
+            "List concisely:\n"
+            "1. All necessary module imports.\n"
+            "2. Exact function/class name, parameter types, and expected return type/format.\n"
+            "3. Precise requirements (exact return values, messages on failure/exceptions, files/plots created).\n"
+            "4. Edge cases (empty inputs, missing files/keys, invalid values) and how to handle them."
         )
-        raw_tests = client.generate(prompt_tests, usage=trace.usage)
-        test_code = extract_python_code(raw_tests)
+        analysis = client.generate(analysis_prompt, usage=trace.usage)
         turns += 1
 
-        # Run verification in sandbox
-        combined_code = f"{sol_code}\n\n{test_code}" if test_code.strip() else sol_code
-        success, output = run_python_sandbox(combined_code, timeout_sec=10)
+        code_prompt = (
+            f"Task:\n{row.instruction_prompt}\n\n"
+            f"Analysis & Edge Cases:\n{analysis}\n\n"
+            "Write a complete, self-contained Python solution (with all imports) adhering to the specification above.\n"
+            "Ensure exact function names, return types, error messages, and edge cases are handled precisely.\n"
+            "Return ONLY one ```python ... ``` block."
+        )
+        raw_code = client.generate(code_prompt, usage=trace.usage)
+        turns += 1
+        code = extract_python_code(raw_code) or raw_code.strip()
 
-        # Turn 4: Repair if execution or assertions fail
-        if not success:
-            prompt_repair = (
-                f"Task:\n{row.instruction_prompt}\n\n"
-                f"Current Solution:\n```python\n{sol_code}\n```\n\n"
-                f"Execution Output / Error:\n{output}\n\n"
-                "Fix the bug in `task_func`. Ensure all required imports, return types, and "
-                "edge case behaviors (e.g. raising expected exceptions) are correctly implemented.\n"
-                "Return ONLY one ```python ... ``` block containing the complete, corrected Python solution."
-            )
-            raw_repair = client.generate(prompt_repair, usage=trace.usage)
-            repaired_code = extract_python_code(raw_repair)
+        success, output = run_python_sandbox(code, timeout_sec=8)
+
+        while not success and turns < 4:
             turns += 1
+            repair_prompt = (
+                f"Task:\n{row.instruction_prompt}\n\n"
+                f"The following Python code failed execution:\n"
+                f"```python\n{code}\n```\n\n"
+                f"Execution error:\n{output}\n\n"
+                "Fix the errors while preserving all required functionality and imports.\n"
+                "Return ONLY the complete corrected Python code in one ```python ... ``` block."
+            )
+            raw_repair = client.generate(repair_prompt, usage=trace.usage)
+            repaired_code = extract_python_code(raw_repair) or raw_repair.strip()
+            if repaired_code:
+                code = repaired_code
+            success, output = run_python_sandbox(code, timeout_sec=8)
 
-            if repaired_code.strip():
-                sol_code = repaired_code
-
-        trace.final_solution = sol_code
+        trace.final_solution = code
         trace.turns_used = turns
         trace.latency_sec = round(time.time() - t0, 2)
         return trace
