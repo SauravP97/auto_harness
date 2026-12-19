@@ -1,23 +1,32 @@
 {
-  "total_tasks": 148,
-  "passed_tasks": 137,
-  "pass_at_1": 0.9257,
-  "runnable_tasks_excluding_missing_libs": 148,
-  "runnable_pass_at_1": 0.9257,
-  "avg_unit_test_score": 0.9651,
+  "total_tasks": 137,
+  "passed_tasks": 44,
+  "pass_at_1": 0.3212,
+  "runnable_tasks_excluding_missing_libs": 137,
+  "runnable_pass_at_1": 0.3212,
+  "avg_unit_test_score": 0.6014,
   "missing_lib_count": 0,
   "error_breakdown": {
-    "TypeError": 3,
-    "AssertionError": 2,
-    "AttributeError": 2,
-    "Exception": 1,
-    "HTTPError": 1,
-    "ValueError": 1,
-    "TimeoutError": 1
+    "AssertionError": 49,
+    "ValueError": 9,
+    "KeyError": 7,
+    "TypeError": 6,
+    "AttributeError": 4,
+    "FileNotFoundError": 4,
+    "TimeoutError": 2,
+    "SyntaxError": 2,
+    "IndexError": 2,
+    "OSError": 2,
+    "RuntimeError": 1,
+    "TemplateNotFound": 1,
+    "UnicodeDecodeError": 1,
+    "TimeoutExpired": 1,
+    "CalledProcessError": 1,
+    "InvalidSchema": 1
   },
   "per_task": [
     {
-      "task_id": "BigCodeBench/13",
+      "task_id": "BigCodeBench/1013",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -26,358 +35,97 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/15",
-      "all_passed": true,
+      "task_id": "BigCodeBench/1012",
+      "all_passed": false,
       "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/17",
-      "all_passed": true,
-      "tests_run": 3,
       "tests_passed": 3,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/19",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/34",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/37",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/82",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/89",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/92",
-      "all_passed": true,
-      "tests_run": 7,
-      "tests_passed": 7,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/93",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/99",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/100",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/101",
-      "all_passed": false,
-      "tests_run": 4,
-      "tests_passed": 2,
       "unit_test_score": 0.5,
-      "error_type": "AssertionError",
-      "error_detail": "AssertionError: Tuples differ: (13, 13) != (169,)\n\nFirst differing element 0:\n13\n169\n\nFirst tuple contains 1 additional elements.\nFirst extra element 1:\n13\n\n- (13, 13)\n+ (169,)"
+      "error_type": "TypeError",
+      "error_detail": "TypeError: a bytes-like object is required, not 'MagicMock'"
     },
     {
-      "task_id": "BigCodeBench/108",
-      "all_passed": false,
-      "tests_run": 11,
-      "tests_passed": 9,
-      "unit_test_score": 0.8182,
-      "error_type": "TypeError",
-      "error_detail": "TypeError: sequence item 0: expected str instance, float found"
+      "task_id": "BigCodeBench/678",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
     },
     {
       "task_id": "BigCodeBench/120",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/123",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/124",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/129",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/139",
-      "all_passed": true,
-      "tests_run": 7,
-      "tests_passed": 7,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/147",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/161",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/162",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/177",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/184",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/187",
       "all_passed": false,
-      "tests_run": 5,
+      "tests_run": 6,
       "tests_passed": 4,
-      "unit_test_score": 0.8,
+      "unit_test_score": 0.6667,
       "error_type": "AssertionError",
-      "error_detail": "AssertionError: Lists differ: ['New[96 chars]5466588)', 'Beijing,POINT (-123.83328944072285[125 chars]19)'] != ['New[96 chars]5466595)', 'Beijing,POINT (-123.83328944072285[125 chars]19)']\n\nFirst differing element 1:\n'London,POINT (83.51781905210584 17.758527155466588)'\n'London,POINT (83.51781905210"
-    },
-    {
-      "task_id": "BigCodeBench/199",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/208",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/211",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/214",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/227",
-      "all_passed": false,
-      "tests_run": 5,
-      "tests_passed": 4,
-      "unit_test_score": 0.8,
-      "error_type": "AttributeError",
-      "error_detail": "AttributeError: 'TestCases' object has no attribute 'assertAlmostEquals'"
-    },
-    {
-      "task_id": "BigCodeBench/239",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/241",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/267",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/273",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/274",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/287",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/302",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/308",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/310",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/313",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "error_detail": "AssertionError: Lists differ: ['202[5056 chars]11-26', '2020-06-02', '2020-08-22', '2020-06-10', '2020-02-07'] != ['202[5056 chars]11-26', '2020-06-02', '2020-08-22', '2020-06-10']\n\nFirst list contains 1 additional elements.\nFirst extra element 365:\n'2020-02-07'\n\nDiff is 6275 characters long. Set se"
     },
     {
       "task_id": "BigCodeBench/324",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [-1, -1, -1] != [0, 1, None]\n\nFirst differing element 0:\n-1\n0\n\n- [-1, -1, -1]\n+ [0, 1, None]"
+    },
+    {
+      "task_id": "BigCodeBench/1042",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TimeoutError",
+      "error_detail": "Exceeded 60s timeout"
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'Duplicate Rows Frequency' != 'Duplicate Entries'\n- Duplicate Rows Frequency\n+ Duplicate Entries\n"
+    },
+    {
+      "task_id": "BigCodeBench/417",
+      "all_passed": false,
+      "tests_run": 9,
+      "tests_passed": 8,
+      "unit_test_score": 0.8889,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 4 != 2"
+    },
+    {
+      "task_id": "BigCodeBench/129",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 79): expected 'except' or 'finally' block"
+    },
+    {
+      "task_id": "BigCodeBench/567",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: could not convert string to float: '1-2-3-4-5'"
+    },
+    {
+      "task_id": "BigCodeBench/492",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 1,
+      "unit_test_score": 0.1429,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Timestamp('2021-09-10 00:00:00+0000', tz='UTC') != datetime.datetime(2021, 9, 10, 21, 30)"
+    },
+    {
+      "task_id": "BigCodeBench/897",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -386,40 +134,13 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/326",
-      "all_passed": true,
+      "task_id": "BigCodeBench/409",
+      "all_passed": false,
       "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/341",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/346",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/360",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: TypeError not raised"
     },
     {
       "task_id": "BigCodeBench/367",
@@ -431,70 +152,88 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/368",
+      "task_id": "BigCodeBench/657",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "RuntimeError",
+      "error_detail": "RuntimeError: you must first build vocabulary before training the model"
+    },
+    {
+      "task_id": "BigCodeBench/15",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'Error executing command' not found in \"Command failed with exit code 1.\\nError: Command 'exit 1' returned non-zero exit status 1.\""
+    },
+    {
+      "task_id": "BigCodeBench/184",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
       "unit_test_score": 1.0,
       "error_type": "",
       "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/124",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 4,
+      "unit_test_score": 0.6667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [np.float64(0.0), np.float64(0.0), np.floa[1653 chars]0.0)] != [2.0, 2.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0[53 chars] 2.0]\n\nFirst differing element 0:\nnp.float64(0.0)\n2.0\n\nFirst list contains 80 additional elements.\nFirst extra element 20:\nnp.float64(0.0)\n\nDiff is 2160 ch"
+    },
+    {
+      "task_id": "BigCodeBench/655",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: empty vocabulary; perhaps the documents only contain stop words"
+    },
+    {
+      "task_id": "BigCodeBench/1022",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
     },
     {
       "task_id": "BigCodeBench/374",
-      "all_passed": true,
+      "all_passed": false,
       "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/399",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/401",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/409",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/417",
-      "all_passed": true,
-      "tests_run": 9,
-      "tests_passed": 9,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/418",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: FileNotFoundError not raised"
     },
     {
       "task_id": "BigCodeBench/424",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true : The arrays should be equal"
+    },
+    {
+      "task_id": "BigCodeBench/513",
+      "all_passed": false,
+      "tests_run": 12,
+      "tests_passed": 2,
+      "unit_test_score": 0.1667,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: \"The specified column 'Steps' is not valid.\""
+    },
+    {
+      "task_id": "BigCodeBench/34",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -503,49 +242,13 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/443",
-      "all_passed": true,
-      "tests_run": 7,
-      "tests_passed": 7,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/445",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/454",
-      "all_passed": true,
+      "task_id": "BigCodeBench/800",
+      "all_passed": false,
       "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/458",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/461",
-      "all_passed": true,
-      "tests_run": 10,
-      "tests_passed": 10,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: int() argument must be a string, a bytes-like object or a real number, not 'dict'"
     },
     {
       "task_id": "BigCodeBench/477",
@@ -557,169 +260,70 @@
       "error_detail": ""
     },
     {
+      "task_id": "BigCodeBench/82",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "TemplateNotFound",
+      "error_detail": "TemplateNotFound: protected.html"
+    },
+    {
+      "task_id": "BigCodeBench/914",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'Close'"
+    },
+    {
+      "task_id": "BigCodeBench/208",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: '5%'"
+    },
+    {
+      "task_id": "BigCodeBench/870",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/13",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TimeoutError",
+      "error_detail": "Exceeded 60s timeout"
+    },
+    {
       "task_id": "BigCodeBench/486",
-      "all_passed": true,
-      "tests_run": 8,
-      "tests_passed": 8,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/492",
-      "all_passed": true,
-      "tests_run": 7,
-      "tests_passed": 7,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/501",
-      "all_passed": false,
-      "tests_run": 6,
-      "tests_passed": 1,
-      "unit_test_score": 0.1667,
-      "error_type": "Exception",
-      "error_detail": "Exception: Error in file writing: [Errno 2] No such file or directory: '[{\"Name\": \"John\", \"Age\": 30}]'"
-    },
-    {
-      "task_id": "BigCodeBench/502",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/503",
       "all_passed": false,
       "tests_run": 8,
-      "tests_passed": 5,
-      "unit_test_score": 0.625,
-      "error_type": "AttributeError",
-      "error_detail": "AttributeError: 'DataFrame' object has no attribute 'applymap'"
-    },
-    {
-      "task_id": "BigCodeBench/509",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/511",
-      "all_passed": false,
-      "tests_run": 7,
-      "tests_passed": 6,
-      "unit_test_score": 0.8571,
+      "tests_passed": 2,
+      "unit_test_score": 0.25,
       "error_type": "TypeError",
-      "error_detail": "TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''"
+      "error_detail": "TypeError: Argument 'freq' has incorrect type (expected str, got int)"
     },
     {
-      "task_id": "BigCodeBench/513",
-      "all_passed": true,
-      "tests_run": 12,
-      "tests_passed": 12,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/526",
-      "all_passed": true,
-      "tests_run": 9,
-      "tests_passed": 9,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/528",
-      "all_passed": true,
+      "task_id": "BigCodeBench/771",
+      "all_passed": false,
       "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: OSError not raised"
     },
     {
-      "task_id": "BigCodeBench/530",
-      "all_passed": true,
-      "tests_run": 7,
-      "tests_passed": 7,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/532",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/553",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/560",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/567",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/574",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/579",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/582",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/583",
+      "task_id": "BigCodeBench/1124",
       "all_passed": true,
       "tests_run": 6,
       "tests_passed": 6,
@@ -737,421 +341,16 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/590",
+      "task_id": "BigCodeBench/267",
       "all_passed": false,
-      "tests_run": 6,
-      "tests_passed": 3,
-      "unit_test_score": 0.5,
-      "error_type": "HTTPError",
-      "error_detail": "HTTPError: HTTP Error 403: Forbidden"
-    },
-    {
-      "task_id": "BigCodeBench/592",
-      "all_passed": true,
       "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/593",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/594",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/618",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/636",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/637",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/654",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/655",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/657",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/678",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/720",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/723",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/752",
-      "all_passed": true,
-      "tests_run": 10,
-      "tests_passed": 10,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/760",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/763",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/765",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/771",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/777",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/785",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/800",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/826",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/845",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'a' not found in {'key1': 1, 'key2': 2, 'key3': 3}"
     },
     {
       "task_id": "BigCodeBench/854",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/857",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/865",
-      "all_passed": true,
-      "tests_run": 7,
-      "tests_passed": 7,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/870",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/879",
-      "all_passed": false,
-      "tests_run": 8,
-      "tests_passed": 3,
-      "unit_test_score": 0.375,
-      "error_type": "TypeError",
-      "error_detail": "TypeError: Cannot interpret '<StringDtype(na_value=nan)>' as a data type"
-    },
-    {
-      "task_id": "BigCodeBench/897",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/906",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/914",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/915",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/916",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/917",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/928",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/942",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/945",
-      "all_passed": false,
-      "tests_run": 5,
-      "tests_passed": 2,
-      "unit_test_score": 0.4,
-      "error_type": "ValueError",
-      "error_detail": "ValueError: Invalid frequency: M. Failed to parse with error message: ValueError(\"'M' is no longer supported for offsets. Please use 'ME' instead.\")"
-    },
-    {
-      "task_id": "BigCodeBench/952",
-      "all_passed": true,
-      "tests_run": 10,
-      "tests_passed": 10,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/955",
-      "all_passed": true,
-      "tests_run": 10,
-      "tests_passed": 10,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/963",
-      "all_passed": true,
-      "tests_run": 7,
-      "tests_passed": 7,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/964",
-      "all_passed": true,
-      "tests_run": 9,
-      "tests_passed": 9,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/969",
-      "all_passed": true,
-      "tests_run": 7,
-      "tests_passed": 7,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/971",
-      "all_passed": true,
-      "tests_run": 10,
-      "tests_passed": 10,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/985",
-      "all_passed": true,
-      "tests_run": 9,
-      "tests_passed": 9,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/988",
-      "all_passed": true,
-      "tests_run": 12,
-      "tests_passed": 12,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/990",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/998",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -1169,7 +368,151 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1003",
+      "task_id": "BigCodeBench/990",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "UnicodeDecodeError",
+      "error_detail": "UnicodeDecodeError: 'utf-16-le' codec can't decode byte 0x6f in position 4: truncated data"
+    },
+    {
+      "task_id": "BigCodeBench/161",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1085",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/998",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: True is not false"
+    },
+    {
+      "task_id": "BigCodeBench/560",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'str' object has no attribute 'copy'"
+    },
+    {
+      "task_id": "BigCodeBench/401",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/917",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'Close'"
+    },
+    {
+      "task_id": "BigCodeBench/928",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/785",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "FileNotFoundError",
+      "error_detail": "FileNotFoundError: No files matched the pattern: /tmp/archive/*.txt"
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: ['invalid file name.jpg', 'file1.txt', 'file4.jpg', 'file2.csv'] != ['file1.txt', 'file2.csv', 'file3.xlsx', 'file4.jpg']\n\nFirst differing element 0:\n'invalid file name.jpg'\n'file1.txt'\n\n- ['invalid file name.jpg', 'file1.txt', 'file4.jpg', 'file2.csv']\n+ ['file1.txt', "
+    },
+    {
+      "task_id": "BigCodeBench/177",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: {'technological': 1, 'growth': 1, 'is': 1, [85 chars]': 1} != {'Technological': 1, 'growth': 1, 'is': 1, [85 chars]': 1}\n+ {'Technological': 1,\n+  'These': 1,\n- {'advancements': 1,\n? ^\n\n+  'advancements': 1,\n? ^\n\n   'are': 1,\n   'exponential': 1,\n   'growth': 1,\n   'is': 1,\n   'like'"
+    },
+    {
+      "task_id": "BigCodeBench/199",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/760",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 4,
+      "unit_test_score": 0.6667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: ValueError not raised"
+    },
+    {
+      "task_id": "BigCodeBench/360",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 4,
+      "unit_test_score": 0.6667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: {'A': {'mean': np.float64(20.0), 'std': np.float64(14.14[83 chars]51)}} != {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}}\n+ {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}}\n- {'A': {'mean': np.float64(20.0), 'std': np.float64(14.1421356237309"
+    },
+    {
+      "task_id": "BigCodeBench/239",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 27): expected 'except' or 'finally' block"
+    },
+    {
+      "task_id": "BigCodeBench/274",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'EmailRequestHandler' object has no attribute 'request_version'"
+    },
+    {
+      "task_id": "BigCodeBench/826",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -1187,16 +530,61 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1006",
+      "task_id": "BigCodeBench/313",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'example' not found in {'test_file1': ['test_file1.txt']}"
+    },
+    {
+      "task_id": "BigCodeBench/530",
       "all_passed": true,
-      "tests_run": 4,
-      "tests_passed": 4,
+      "tests_run": 7,
+      "tests_passed": 7,
       "unit_test_score": 1.0,
       "error_type": "",
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1008",
+      "task_id": "BigCodeBench/592",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
+    },
+    {
+      "task_id": "BigCodeBench/942",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'Sales Report by Category Over Time' != 'Category-wise Sales Trends'\n- Sales Report by Category Over Time\n+ Category-wise Sales Trends\n"
+    },
+    {
+      "task_id": "BigCodeBench/583",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 4,
+      "unit_test_score": 0.6667,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: No PEM start marker \"b'-----BEGIN RSA PRIVATE KEY-----'\" found"
+    },
+    {
+      "task_id": "BigCodeBench/310",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "IndexError",
+      "error_detail": "IndexError: list index out of range"
+    },
+    {
+      "task_id": "BigCodeBench/368",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -1205,7 +593,25 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1012",
+      "task_id": "BigCodeBench/865",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 5,
+      "unit_test_score": 0.7143,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
+    },
+    {
+      "task_id": "BigCodeBench/326",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [('file1.bat', None), ('file2.bat', None), ('file3.bat', None)] != [('file1.bat', 0), ('file2.bat', 1), ('file3.bat', None)]\n\nFirst differing element 0:\n('file1.bat', None)\n('file1.bat', 0)\n\n- [('file1.bat', None), ('file2.bat', None), ('file3.bat', None)]\n?            "
+    },
+    {
+      "task_id": "BigCodeBench/418",
       "all_passed": true,
       "tests_run": 6,
       "tests_passed": 6,
@@ -1214,7 +620,52 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1013",
+      "task_id": "BigCodeBench/1039",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Expected 'close' to have been called."
+    },
+    {
+      "task_id": "BigCodeBench/579",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: ('Cafe', 2) not found in [('cafe', 2), ('nino', 2)]"
+    },
+    {
+      "task_id": "BigCodeBench/952",
+      "all_passed": false,
+      "tests_run": 10,
+      "tests_passed": 8,
+      "unit_test_score": 0.8,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: Cannot sample tasks from an empty task_list when n_tasks > 0."
+    },
+    {
+      "task_id": "BigCodeBench/89",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: array([], dtype=int64) is not an instance of <class 'tuple'>"
+    },
+    {
+      "task_id": "BigCodeBench/985",
+      "all_passed": false,
+      "tests_run": 9,
+      "tests_passed": 2,
+      "unit_test_score": 0.2222,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: Invalid population for Countries: '{'USA': 331002651, 'UK': 67886011}' is not numeric."
+    },
+    {
+      "task_id": "BigCodeBench/502",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -1223,7 +674,133 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1015",
+      "task_id": "BigCodeBench/582",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 30 != 28 : Number of histogram bins does not match expected"
+    },
+    {
+      "task_id": "BigCodeBench/162",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/93",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: -0.5042977906296913 != 0.36270132751314693 within 7 places (0.8669991181428383 difference) : DataFrame contents should match the expected output"
+    },
+    {
+      "task_id": "BigCodeBench/574",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 1 != 2"
+    },
+    {
+      "task_id": "BigCodeBench/553",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: no numeric data to plot"
+    },
+    {
+      "task_id": "BigCodeBench/1129",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'MockResponse' object has no attribute 'raise_for_status'"
+    },
+    {
+      "task_id": "BigCodeBench/964",
+      "all_passed": false,
+      "tests_run": 9,
+      "tests_passed": 8,
+      "unit_test_score": 0.8889,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 0 != 1"
+    },
+    {
+      "task_id": "BigCodeBench/214",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [[[102, 220, 225], [95, 179, 61], [234, 203,[6230 chars]88]]] != [[[57, 12, 140], [125, 114, 71], [52, 44, 21[6305 chars]45]]]\n\nFirst differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] "
+    },
+    {
+      "task_id": "BigCodeBench/37",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/637",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Tuples differ: (26, 5) != (50, 5)\n\nFirst differing element 0:\n26\n50\n\n- (26, 5)\n+ (50, 5)"
+    },
+    {
+      "task_id": "BigCodeBench/955",
+      "all_passed": false,
+      "tests_run": 10,
+      "tests_passed": 3,
+      "unit_test_score": 0.3,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
+    },
+    {
+      "task_id": "BigCodeBench/1057",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Tuples differ: (0, 0) != (10, 7)\n\nFirst differing element 0:\n0\n10\n\n- (0, 0)\n?     ^\n\n+ (10, 7)\n?  +   ^\n : The shape of the DataFrame with default inputs is not as expected."
+    },
+    {
+      "task_id": "BigCodeBench/443",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 4,
+      "unit_test_score": 0.5714,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: operands could not be broadcast together with shapes (4,) (12,) "
+    },
+    {
+      "task_id": "BigCodeBench/618",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: 'int' object is not iterable"
+    },
+    {
+      "task_id": "BigCodeBench/302",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -1241,6 +818,222 @@
       "error_detail": ""
     },
     {
+      "task_id": "BigCodeBench/454",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "FileNotFoundError",
+      "error_detail": "FileNotFoundError: Source directory does not exist: /fake/source"
+    },
+    {
+      "task_id": "BigCodeBench/654",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "IndexError",
+      "error_detail": "IndexError: index 1 is out of bounds for axis 1 with size 1"
+    },
+    {
+      "task_id": "BigCodeBench/777",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'ZipFile' does not contain all of (call('/fake/test_zip_dir/sample-123.zip', 'r'), call('/fake/test_zip_dir/test_data-456.zip', 'r'), call('/fake/test_zip_dir/data_test-789.zip', 'r')) in its call list, found [] instead"
+    },
+    {
+      "task_id": "BigCodeBench/636",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 5 != 0"
+    },
+    {
+      "task_id": "BigCodeBench/915",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'Z_score'"
+    },
+    {
+      "task_id": "BigCodeBench/1077",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 1,
+      "unit_test_score": 0.1667,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: Invalid isoformat string: '01/04/21 12:00:00.000'"
+    },
+    {
+      "task_id": "BigCodeBench/458",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: DataFrame.iloc[:, 2] (column name=\"c\") are different\n\nDataFrame.iloc[:, 2] (column name=\"c\") values are different (100.0 %)\n[index]: [0, 1, 2]\n[left]:  [10, 10, 10]\n[right]: [10, 10, 10]"
+    },
+    {
+      "task_id": "BigCodeBench/17",
+      "all_passed": false,
+      "tests_run": 3,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'Process not found. Starting notepad.' != 'Process found. Restarting notepad.'\n- Process not found. Starting notepad.\n?         ----       ^\n+ Process found. Restarting notepad.\n?                ^^^\n"
+    },
+    {
+      "task_id": "BigCodeBench/1015",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "OSError",
+      "error_detail": "OSError: Error reading file 'MagicMock/get().text/4545777680': failed to load \"MagicMock/get().text/4545777680\": No such file or directory"
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'Close'"
+    },
+    {
+      "task_id": "BigCodeBench/461",
+      "all_passed": false,
+      "tests_run": 10,
+      "tests_passed": 8,
+      "unit_test_score": 0.8,
+      "error_type": "TimeoutExpired",
+      "error_detail": "TimeoutExpired: Command '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpjwpm2siy/script.sh' timed out after 0 seconds"
+    },
+    {
+      "task_id": "BigCodeBench/752",
+      "all_passed": true,
+      "tests_run": 10,
+      "tests_passed": 10,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/287",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "FileNotFoundError",
+      "error_detail": "FileNotFoundError: [Errno 2] No such file or directory: 'test_output.json'"
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: expected string or bytes-like object, got 'MagicMock'"
+    },
+    {
+      "task_id": "BigCodeBench/211",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "OSError",
+      "error_detail": "OSError: [Errno 30] Read-only file system: '/path'"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "all_passed": false,
+      "tests_run": 12,
+      "tests_passed": 2,
+      "unit_test_score": 0.1667,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: All predicates must be callable."
+    },
+    {
+      "task_id": "BigCodeBench/1006",
+      "all_passed": true,
+      "tests_run": 4,
+      "tests_passed": 4,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/532",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/963",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 5,
+      "unit_test_score": 0.7143,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 0 != 2"
+    },
+    {
+      "task_id": "BigCodeBench/341",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
+    },
+    {
+      "task_id": "BigCodeBench/1003",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/92",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/765",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 0 != 2"
+    },
+    {
+      "task_id": "BigCodeBench/139",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
       "task_id": "BigCodeBench/1020",
       "all_passed": true,
       "tests_run": 6,
@@ -1250,7 +1043,7 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1022",
+      "task_id": "BigCodeBench/99",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -1259,31 +1052,13 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1039",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
-    },
-    {
-      "task_id": "BigCodeBench/1040",
+      "task_id": "BigCodeBench/526",
       "all_passed": false,
-      "tests_run": 0,
-      "tests_passed": 0,
-      "unit_test_score": 0.0,
-      "error_type": "TimeoutError",
-      "error_detail": "Exceeded 60s timeout"
-    },
-    {
-      "task_id": "BigCodeBench/1042",
-      "all_passed": true,
-      "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "tests_run": 9,
+      "tests_passed": 6,
+      "unit_test_score": 0.6667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: ['a'] != ['a', 'b']\n\nSecond list contains 1 additional elements.\nFirst extra element 1:\n'b'\n\n- ['a']\n+ ['a', 'b']"
     },
     {
       "task_id": "BigCodeBench/1053",
@@ -1295,7 +1070,25 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1057",
+      "task_id": "BigCodeBench/763",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'key'"
+    },
+    {
+      "task_id": "BigCodeBench/399",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 4 != 2"
+    },
+    {
+      "task_id": "BigCodeBench/845",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
@@ -1304,7 +1097,25 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1077",
+      "task_id": "BigCodeBench/241",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: could not convert string to float: 'a'"
+    },
+    {
+      "task_id": "BigCodeBench/969",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/19",
       "all_passed": true,
       "tests_run": 6,
       "tests_passed": 6,
@@ -1313,40 +1124,139 @@
       "error_detail": ""
     },
     {
-      "task_id": "BigCodeBench/1085",
-      "all_passed": true,
+      "task_id": "BigCodeBench/594",
+      "all_passed": false,
       "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Expected 'copy' to be called once. Called 0 times."
     },
     {
-      "task_id": "BigCodeBench/1124",
-      "all_passed": true,
-      "tests_run": 6,
-      "tests_passed": 6,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "task_id": "BigCodeBench/720",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "FileNotFoundError",
+      "error_detail": "FileNotFoundError: [Errno 2] No such file or directory: 'task_func_data/Output.txt'"
     },
     {
-      "task_id": "BigCodeBench/1129",
-      "all_passed": true,
+      "task_id": "BigCodeBench/593",
+      "all_passed": false,
       "tests_run": 5,
-      "tests_passed": 5,
-      "unit_test_score": 1.0,
-      "error_type": "",
-      "error_detail": ""
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: './output/traffic_data_20261219_190005.csv' != './output/traffic_data.csv'\n- ./output/traffic_data_20261219_190005.csv\n?                      ----------------\n+ ./output/traffic_data.csv\n"
+    },
+    {
+      "task_id": "BigCodeBench/346",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "CalledProcessError",
+      "error_detail": "CalledProcessError: Command '['/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/bin/python', '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0jk5rsct/test/script2.py']' returned non-zero exit status 1."
     },
     {
       "task_id": "BigCodeBench/1137",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "InvalidSchema",
+      "error_detail": "InvalidSchema: No connection adapters were found for 'file:///var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpet99x8rm/test_page_1.html'"
+    },
+    {
+      "task_id": "BigCodeBench/445",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1008",
       "all_passed": true,
       "tests_run": 5,
       "tests_passed": 5,
       "unit_test_score": 1.0,
       "error_type": "",
       "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/123",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/971",
+      "all_passed": true,
+      "tests_run": 10,
+      "tests_passed": 10,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/100",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [81, 14, 3, 94, 35, 31, 28, 17, 94, 13, 86[69 chars], 69] != [67.54841186120953, 12.250967970040024, 34[528 chars]0202]\n\nFirst differing element 0:\n81\n67.54841186120953\n\nDiff is 871 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match t"
+    },
+    {
+      "task_id": "BigCodeBench/906",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/273",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'JSONRequestHandler' object has no attribute 'requestline'"
+    },
+    {
+      "task_id": "BigCodeBench/308",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 1,
+      "unit_test_score": 0.1667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: ['Student_1', 'Student_2', 'Student_3', 'St[1361 chars]ade'] != ['Physics', 'Math', 'Chemistry', 'Biology',[67 chars]ade']\n\nFirst differing element 0:\n'Student_1'\n'Physics'\n\nFirst list contains 92 additional elements.\nFirst extra element 9:\n'Student_10'\n\nDiff is 1834 ch"
+    },
+    {
+      "task_id": "BigCodeBench/509",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: ['1, ,name,age', '2,-,Alice,30', '3,+,Alic[15 chars],25'] != [\"1, ,('name', 'age')\", \"2,-,('Alice', '30[43 chars]5')\"]\n\nFirst differing element 0:\n'1, ,name,age'\n\"1, ,('name', 'age')\"\n\n- ['1, ,name,age', '2,-,Alice,30', '3,+,Alice,31', '4, ,Bob,25']\n+ [\"1, ,('name', 'ag"
+    },
+    {
+      "task_id": "BigCodeBench/147",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Items in the second set but not the first:\n'192.168.0.0'\n'192.168.0.3' : All IPs in the range should be checked."
     }
   ]
 }

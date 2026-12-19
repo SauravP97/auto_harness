@@ -1,0 +1,1352 @@
+{
+  "total_tasks": 148,
+  "passed_tasks": 137,
+  "pass_at_1": 0.9257,
+  "runnable_tasks_excluding_missing_libs": 148,
+  "runnable_pass_at_1": 0.9257,
+  "avg_unit_test_score": 0.9651,
+  "missing_lib_count": 0,
+  "error_breakdown": {
+    "TypeError": 3,
+    "AssertionError": 2,
+    "AttributeError": 2,
+    "Exception": 1,
+    "HTTPError": 1,
+    "ValueError": 1,
+    "TimeoutError": 1
+  },
+  "per_task": [
+    {
+      "task_id": "BigCodeBench/13",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/15",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/17",
+      "all_passed": true,
+      "tests_run": 3,
+      "tests_passed": 3,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/19",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/34",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/37",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/82",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/89",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/92",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/93",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/99",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/100",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/101",
+      "all_passed": false,
+      "tests_run": 4,
+      "tests_passed": 2,
+      "unit_test_score": 0.5,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Tuples differ: (13, 13) != (169,)\n\nFirst differing element 0:\n13\n169\n\nFirst tuple contains 1 additional elements.\nFirst extra element 1:\n13\n\n- (13, 13)\n+ (169,)"
+    },
+    {
+      "task_id": "BigCodeBench/108",
+      "all_passed": false,
+      "tests_run": 11,
+      "tests_passed": 9,
+      "unit_test_score": 0.8182,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: sequence item 0: expected str instance, float found"
+    },
+    {
+      "task_id": "BigCodeBench/120",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/123",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/124",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/129",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/139",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/147",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/161",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/162",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/177",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/184",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/187",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: ['New[96 chars]5466588)', 'Beijing,POINT (-123.83328944072285[125 chars]19)'] != ['New[96 chars]5466595)', 'Beijing,POINT (-123.83328944072285[125 chars]19)']\n\nFirst differing element 1:\n'London,POINT (83.51781905210584 17.758527155466588)'\n'London,POINT (83.51781905210"
+    },
+    {
+      "task_id": "BigCodeBench/199",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/208",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/211",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/214",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/227",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'TestCases' object has no attribute 'assertAlmostEquals'"
+    },
+    {
+      "task_id": "BigCodeBench/239",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/267",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/273",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/274",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/287",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/302",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/308",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/310",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/313",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/326",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/341",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/346",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/360",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/367",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/368",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/374",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/399",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/401",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/409",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/417",
+      "all_passed": true,
+      "tests_run": 9,
+      "tests_passed": 9,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/418",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/424",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/443",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/445",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/454",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/458",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/461",
+      "all_passed": true,
+      "tests_run": 10,
+      "tests_passed": 10,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/477",
+      "all_passed": true,
+      "tests_run": 9,
+      "tests_passed": 9,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/486",
+      "all_passed": true,
+      "tests_run": 8,
+      "tests_passed": 8,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/492",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/501",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 1,
+      "unit_test_score": 0.1667,
+      "error_type": "Exception",
+      "error_detail": "Exception: Error in file writing: [Errno 2] No such file or directory: '[{\"Name\": \"John\", \"Age\": 30}]'"
+    },
+    {
+      "task_id": "BigCodeBench/502",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/503",
+      "all_passed": false,
+      "tests_run": 8,
+      "tests_passed": 5,
+      "unit_test_score": 0.625,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'DataFrame' object has no attribute 'applymap'"
+    },
+    {
+      "task_id": "BigCodeBench/509",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/511",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 6,
+      "unit_test_score": 0.8571,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''"
+    },
+    {
+      "task_id": "BigCodeBench/513",
+      "all_passed": true,
+      "tests_run": 12,
+      "tests_passed": 12,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/526",
+      "all_passed": true,
+      "tests_run": 9,
+      "tests_passed": 9,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/530",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/532",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/553",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/560",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/567",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/574",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/579",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/582",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/583",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/587",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/590",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 3,
+      "unit_test_score": 0.5,
+      "error_type": "HTTPError",
+      "error_detail": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "task_id": "BigCodeBench/592",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/593",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/594",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/618",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/636",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/637",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/654",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/655",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/657",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/678",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/720",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/752",
+      "all_passed": true,
+      "tests_run": 10,
+      "tests_passed": 10,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/760",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/763",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/765",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/771",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/777",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/785",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/800",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/826",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/845",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/854",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/870",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/879",
+      "all_passed": false,
+      "tests_run": 8,
+      "tests_passed": 3,
+      "unit_test_score": 0.375,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: Cannot interpret '<StringDtype(na_value=nan)>' as a data type"
+    },
+    {
+      "task_id": "BigCodeBench/897",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/906",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/914",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/915",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/917",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/928",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/942",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/945",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: Invalid frequency: M. Failed to parse with error message: ValueError(\"'M' is no longer supported for offsets. Please use 'ME' instead.\")"
+    },
+    {
+      "task_id": "BigCodeBench/952",
+      "all_passed": true,
+      "tests_run": 10,
+      "tests_passed": 10,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/955",
+      "all_passed": true,
+      "tests_run": 10,
+      "tests_passed": 10,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/963",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/964",
+      "all_passed": true,
+      "tests_run": 9,
+      "tests_passed": 9,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/969",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/971",
+      "all_passed": true,
+      "tests_run": 10,
+      "tests_passed": 10,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/985",
+      "all_passed": true,
+      "tests_run": 9,
+      "tests_passed": 9,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "all_passed": true,
+      "tests_run": 12,
+      "tests_passed": 12,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/990",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/998",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/999",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1003",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1004",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1006",
+      "all_passed": true,
+      "tests_run": 4,
+      "tests_passed": 4,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1008",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1012",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1013",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1015",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1019",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1020",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1022",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1039",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TimeoutError",
+      "error_detail": "Exceeded 60s timeout"
+    },
+    {
+      "task_id": "BigCodeBench/1042",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1053",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1057",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1077",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1085",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1129",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1137",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    }
+  ]
+}
