@@ -1,0 +1,66 @@
+{
+  "class_name": "OneShotHarness",
+  "target_model": "gemma-4-26b-a4b-it",
+  "goals": [
+    "Seed baseline (1-shot)"
+  ],
+  "passed": 3,
+  "total": 15,
+  "score": 0.2,
+  "avg_api_calls": 1.0,
+  "avg_output_tokens": 540.9,
+  "avg_latency_sec": 108.95,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/108",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpn1kn2dg0/check.py\", line 86, in test_return_type\n    self.fail(f\"Unexpected ValueError raised: {e}\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Unexpected ValueError raised: 'D' is not a valid frequency string.\n\n----------------------------------------------------------------------\nRan 11 tests in 0.010s\n\nFAILED (failures=1, errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/100",
+      "error": "First differing element 0:\n81\n63.942679845788376\n\nDiff is 874 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 tests in 0.050s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/101",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/583",
+      "error": "                         ~~~~~~~~~^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpj7k5v8j8/check.py\", line 25, in task_func\n    priv_data_str = f\"{priv.n}|{priv.e}|{priv.d}|{priv.p}|{priv.q}\"\n                                         ^^^^^^\nAttributeError: 'PublicKey' object has no attribute 'd'\n\n----------------------------------------------------------------------\nRan 6 tests in 2.409s\n\nFAILED (errors=6)"
+    },
+    {
+      "task_id": "BigCodeBench/945",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpifnp7f6h/check.py\", line 82, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().wait()' id='4426084240'>,\n-  <MagicMock name='Popen().wait()' id='4426084240'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/399",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpo4x9xse7/check.py\", line 54, in test_case_1\n    self.assertTrue(all(label in [line.get_label() for line in ax.lines] for label in ['sin', 'cos']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.017s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/942",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Sales Report by Category Over Time' != 'Category-wise Sales Trends'\n- Sales Report by Category Over Time\n+ Category-wise Sales Trends\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.107s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "error": "    mock_file_open.assert_called_once_with(CSV_FILE_PATH, 'w')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 988, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'open' to be called once. Called 0 times.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=5)"
+    },
+    {
+      "task_id": "BigCodeBench/952",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpyqyd1sbi/check.py\", line 70, in test_case_1\n    self.assertTrue(all(df[\"Due Date\"] == self.today_str))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nFAILED (failures=1, errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/501",
+      "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpw3g7x2rz/check.py\", line 62, in test_valid_json\n    file_path = task_func(json_str, 'test_valid.xls')\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpw3g7x2rz/check.py\", line 51, in task_func\n    raise Exception(f\"Error writing Excel file: {str(e)}\")\nException: Error writing Excel file: No engine for filetype: 'xls'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.009s\n\nFAILED (errors="
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "error": "    content, columns = _finalize_columns_and_data(arr, columns, dtype)\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/internals/construction.py\", line 969, in _finalize_columns_and_data\n    raise ValueError(err) from err\nValueError: 3 columns passed, passed data had 4 columns\n\n----------------------------------------------------------------------\nRan 7"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T14:51:57.138504+00:00",
+  "generation": 0,
+  "candidate_name": "gen00_seed"
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/916",
+  "libs": [
+    "pandas",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Visualize the distribution of stock closing prices using both a box plot and a histogram within a single figure. This function is designed to help understand the spread, central tendency, and the distribution shape of stock closing prices.\nNote that: The tile of the box plot is set to 'Box Plot of Closing Prices' and the title of the histogram is set to 'Histogram of Closing Prices'.\nThe function should output with:\n    tuple: A tuple containing two matplotlib.axes._axes.Axes objects: the first for the boxplot\n    and the second for the histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndef task_func(df: pd.DataFrame) -> tuple:\n```",
+  "passed": false,
+  "grader_error": "    boxplot_ax, histplot_ax = task_func(df)\n                              ~~~~~~~~~^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfrfmq4ec/check.py\", line 12, in task_func\n    raise KeyError(\"No closing price column found in DataFrame.\")\nKeyError: 'No closing price column found in DataFrame.'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (errors=4)",
+  "final_solution": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\ndef task_func(df: pd.DataFrame) -> tuple:\n    col = None\n    for c in df.columns:\n        if 'close' in str(c).lower():\n            col = c\n            break\n    if col is None:\n        raise KeyError(\"No closing price column found in DataFrame.\")\n\n    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\n\n    sns.boxplot(y=df[col], ax=ax1, fill=True)\n    ax1.set_title('Box Plot of Closing Prices')\n    ax1.set_ylabel('Price')\n\n    sns.histplot(df[col], ax=ax2, kde=True)\n    ax2.set_title('Histogram of Closing Prices')\n    ax2.set_xlabel('Price')\n    ax2.set_ylabel('Frequency')\n\n    plt.tight_layout()\n    plt.show()\n\n    return ax1, ax2",
+  "turns_used": 2,
+  "latency_sec": 7.77,
+  "api_calls": 2,
+  "prompt_tokens": 1536,
+  "output_tokens": 598,
+  "error_history": []
+}

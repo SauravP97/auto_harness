@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 977, in assert_called_with\n    raise AssertionError(_error_message()) from cause\nAssertionError: expected call not found.\nExpected: open('scraped_data.csv', 'w')\n  Actual: open('scraped_data.csv', 'w', newline='', encoding='utf-8')\n\n----------------------------------------------------------------------\nRan 5 tests in 0.008s\n\nFAILED (failures=2)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrapes data from a given URL and saves the scraped data to a CSV file.\n    The function attempts to find tabular data (tables), then lists, then paragraphs, \n    and finally falls back to all text content.\n    \"\"\"\n    # Fetch HTML content from the URL\n    html_content = urllib.request.urlopen(url).read()\n    soup = BeautifulSoup(html_content, 'html.parser')\n    \n    rows = []\n    \n    # 1. Attempt to extract data from table rows (tr)\n    tr_elements = soup.find_all('tr')\n    if tr_elements:\n        for tr in tr_elements:\n            cells = tr.find_all(['td', 'th'])\n            if cells:\n                # If cells are found, extract text from each cell\n                row_data = [cell.get_text(strip=True) for cell in cells]\n                rows.append(row_data)\n            else:\n                # If no specific cells exist, attempt to extract text from the tr itself\n                tr_text = tr.get_text(strip=True)\n                if tr_text:\n                    rows.append([tr_text])\n    else:\n        # 2. Fallback: Extract data from list items (li)\n        li_elements = soup.find_all('li')\n        if li_elements:\n            for li in li_elements:\n                li_text = li.get_text(strip=True)\n                if li_text:\n                    rows.append([li_text])\n        else:\n            # 3. Fallback: Extract data from paragraphs (p)\n            p_elements = soup.find_all('p')\n            if p_elements:\n                for p in p_elements:\n                    p_text = p.get_text(strip=True)\n                    if p_text:\n                        rows.append([p_text])\n            else:\n                # 4. Final fallback: Extract all text content from the entire soup\n                full_text = soup.get_text(strip=True)\n                if full_text:\n                    rows.append([full_text])\n    \n    # Write the collected rows to the specified CSV file\n    with open(CSV_FILE_PATH, 'w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerows(rows)\n        \n    return CSV_FILE_PATH",
+  "turns_used": 2,
+  "latency_sec": 209.65,
+  "api_calls": 2,
+  "prompt_tokens": 1267,
+  "output_tokens": 1411,
+  "error_history": []
+}

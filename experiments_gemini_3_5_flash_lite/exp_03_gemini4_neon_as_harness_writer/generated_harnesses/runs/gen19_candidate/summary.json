@@ -1,0 +1,26 @@
+{
+  "class_name": "CompactContractVerifyRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Inspect real failures in the archive; add `introspect_libs(row.libs, row.instruction_prompt)` and targeted self-tests + 1 compact traceback repair turn."
+  ],
+  "passed": 13,
+  "total": 15,
+  "score": 0.8667,
+  "avg_api_calls": 2.27,
+  "avg_output_tokens": 932.8,
+  "avg_latency_sec": 8.02,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1122, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by the normalize function.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.029s\n\nFAILED (errors=1)"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T05:22:34.289420+00:00",
+  "generation": 19,
+  "candidate_name": "gen19_candidate"
+}

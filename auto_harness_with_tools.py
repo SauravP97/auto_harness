@@ -370,7 +370,7 @@ class AutoHarnessGenerator:
                 from data_classes import TaskTrace, TokenUsage, DataSetRow
                 from harness_interface import AgenticHarness
                 from utils import extract_python_code, run_python_sandbox
-                from auto_harness import introspect_libs, parse_libs_field
+                from auto_harness_with_tools import introspect_libs, parse_libs_field
 
             Define ONE concrete subclass of `AgenticHarness` implementing:
                 def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:

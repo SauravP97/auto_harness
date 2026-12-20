@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/865",
+  "libs": [
+    "pandas",
+    "numpy",
+    "scipy",
+    "sklearn"
+  ],
+  "instruction_prompt": "This function takes a list of tuples containing elements and their respective counts and weights. It normalizes the counts using z-score normalization and the weights using min-max scaling. Finally, it returns a pandas DataFrame with the items, normalized counts, and normalized weights.\nThe function should output with:\n    DataFrame: A pandas DataFrame with three columns: 'Item', 'Normalized Count', and 'Normalized Weight'.\n    Each row corresponds to an entry from the input data.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom scipy.stats import zscore\nfrom sklearn.preprocessing import MinMaxScaler\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    content, columns = _finalize_columns_and_data(arr, columns, dtype)\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/internals/construction.py\", line 969, in _finalize_columns_and_data\n    raise ValueError(err) from err\nValueError: 3 columns passed, passed data had 4 columns\n\n----------------------------------------------------------------------\nRan 7 tests in 0.119s\n\nFAILED (errors=1)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import zscore\nfrom sklearn.preprocessing import MinMaxScaler\n\ndef task_func(data):\n    \"\"\"\n    Takes a list of tuples containing (item, count, weight), normalizes counts using \n    z-score normalization, and weights using min-max scaling, returning a pandas DataFrame.\n\n    Parameters:\n    data (list of tuples): List of (Item, Count, Weight) tuples.\n\n    Returns:\n    pd.DataFrame: DataFrame with columns 'Item', 'Normalized Count', and 'Normalized Weight'.\n    \"\"\"\n    if not data:\n        return pd.DataFrame(columns=['Item', 'Normalized Count', 'Normalized Weight'])\n\n    # Convert the input list of tuples into a DataFrame\n    df = pd.DataFrame(data, columns=['Item', 'Count', 'Weight'])\n\n    # Z-score normalization for 'Count'\n    # scipy.stats.zscore works on array-like objects including pandas Series\n    df['Normalized Count'] = zscore(df['Count'])\n\n    # Min-max scaling for 'Weight'\n    # sklearn.preprocessing.MinMaxScaler requires a 2D array-like input\n    # df[['Weight']] returns a DataFrame (2D), which satisfies this requirement\n    scaler = MinMaxScaler()\n    df['Normalized Weight'] = scaler.fit_transform(df[['Weight']])\n\n    # Return the DataFrame with only the required columns\n    return df[['Item', 'Normalized Count', 'Normalized Weight']]",
+  "turns_used": 2,
+  "latency_sec": 206.46,
+  "api_calls": 2,
+  "prompt_tokens": 1083,
+  "output_tokens": 1858,
+  "error_history": []
+}

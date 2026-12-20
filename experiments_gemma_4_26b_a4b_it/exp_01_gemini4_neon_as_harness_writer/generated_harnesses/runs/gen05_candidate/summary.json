@@ -1,0 +1,74 @@
+{
+  "class_name": "ContractProbeRepairHarness",
+  "target_model": "gemma-4-26b-a4b-it",
+  "goals": [
+    "Diagnose why self-tests missed real bugs in failed traces; strengthen contract/edge-case/return-type assertions and error-specific repair."
+  ],
+  "passed": 1,
+  "total": 15,
+  "score": 0.0667,
+  "avg_api_calls": 2.6,
+  "avg_output_tokens": 1490.1,
+  "avg_latency_sec": 328.91,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/108",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbindyxt0/check.py\", line 17, in test_return_type\n    result, _ = task_func(self.df)\n                ^^^^^^^^^\nNameError: name 'task_func' is not defined\n\n----------------------------------------------------------------------\nRan 11 tests in 0.009s\n\nFAILED (errors=11)"
+    },
+    {
+      "task_id": "BigCodeBench/100",
+      "error": "First differing element 0:\n81\n0.6394267984578837\n\nDiff is 912 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 tests in 0.025s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/101",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/583",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmptnolxadi/check.py\", line 74, in test_key_size\n    self.assertEqual(pub_key.n.bit_length(), 512)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1024 != 512\n\n----------------------------------------------------------------------\nRan 6 tests in 1.946s\n\nFAILED (failures=1, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/1003",
+      "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdjn5ejs4/check.py\", line 67, in test_valid_xml\n    result_df = task_func(url)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdjn5ejs4/check.py\", line 26, in task_func\n    raise ValueError(\"The XML file has invalid syntax.\")\nValueError: The XML file has invalid syntax.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/945",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfwq71exj/check.py\", line 72, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().returncode' id='4471334496'>,\n-  <MagicMock name='Popen().returncode' id='4471334496'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/399",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmps1drha6w/check.py\", line 53, in test_case_1\n    self.assertTrue(all(label in [line.get_label() for line in ax.lines] for label in ['sin', 'cos']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/942",
+      "error": "    self.assertEqual(ax.get_title(), 'Category-wise Sales Trends')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' != 'Category-wise Sales Trends'\n+ Category-wise Sales Trends\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.027s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpith0mow1/check.py\", line 87, in test_no_table\n    with self.assertRaises(Exception):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nAssertionError: Exception not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.008s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 'Unable to fetch the content of the URL: https://www.google.com' != 'Google'\n- Unable to fetch the content of the URL: https://www.google.com\n+ Google\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (failures=3)"
+    },
+    {
+      "task_id": "BigCodeBench/952",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmptfh830ru/check.py\", line 73, in test_case_1\n    self.assertTrue(all(df[\"Due Date\"] == self.today_str))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nFAILED (failures=1, errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/501",
+      "error": "        engine_kwargs=engine_kwargs,\n    )\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1235, in __new__\n    raise ValueError(f\"No engine for filetype: '{ext}'\") from err\nValueError: No engine for filetype: 'xls'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.008s\n\nFAILED (errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "error": "    content, columns = _finalize_columns_and_data(arr, columns, dtype)\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/internals/construction.py\", line 969, in _finalize_columns_and_data\n    raise ValueError(err) from err\nValueError: 3 columns passed, passed data had 4 columns\n\n----------------------------------------------------------------------\nRan 7"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T16:45:05.701883+00:00",
+  "generation": 5,
+  "candidate_name": "gen05_candidate"
+}

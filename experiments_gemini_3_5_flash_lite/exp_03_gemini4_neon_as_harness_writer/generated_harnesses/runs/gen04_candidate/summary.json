@@ -1,0 +1,42 @@
+{
+  "class_name": "ContractGuidedVerifyRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Inspect real failures in the archive; add `introspect_libs(row.libs, row.instruction_prompt)` and targeted self-tests + 1 compact traceback repair turn."
+  ],
+  "passed": 9,
+  "total": 15,
+  "score": 0.6,
+  "avg_api_calls": 2.87,
+  "avg_output_tokens": 1186.3,
+  "avg_latency_sec": 8.75,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/955",
+      "error": "        \"Hello_World!\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'Hello_World!' not found in ['hello_world!']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.030s\n\nFAILED (failures=2, errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/360",
+      "error": "- {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}}\n+ {'mean_A': np.float64(20.0),\n+  'mean_B': np.float64(30.0),\n+  'std_A': np.float64(10.0),\n+  'std_B': np.float64(10.0)}\n\n----------------------------------------------------------------------\nRan 6 tests in 0.118s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/593",
+      "error": "  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 977, in assert_called_with\n    raise AssertionError(_error_message()) from cause\nAssertionError: expected call not found.\nExpected: makedirs('./output')\n  Actual: makedirs('./output', exist_ok=True)\n\n----------------------------------------------------------------------\nRan 5 tests in 0.035s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "error": "    self.assertEqual(ax.get_title(), \"Original vs. Normalized Data\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' != 'Original vs. Normalized Data'\n+ Original vs. Normalized Data\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (failures=1, errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbhjq5ytz/check.py\", line 133, in test_has_special_char\n    self.assertTrue(result[fn][field], result)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : {'fi!e': {'has_special_chars': True}, 'f.ile.txt': {'has_special_chars': False}, 'fi@': {'has_special_chars': True}}\n\n----------------------------------------------------------------------\nRan 12 tests in 0.012s\n\nFAILED "
+    }
+  ],
+  "timestamp_utc": "2026-12-20T03:40:33.125145+00:00",
+  "generation": 4,
+  "candidate_name": "gen04_candidate"
+}

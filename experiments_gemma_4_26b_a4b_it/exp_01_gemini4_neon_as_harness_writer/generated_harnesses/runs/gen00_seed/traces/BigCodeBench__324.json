@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().wait()' id='4426084240'>,\n-  <MagicMock name='Popen().wait()' id='4426084240'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Runs a list of files (or commands) as subprocesses simultaneously and \n    returns a list of their exit codes.\n\n    Args:\n        file_list (list of str): A list of file paths or shell commands to be executed.\n\n    Returns:\n        list: A list of the exit codes of the subprocesses in the order they were provided.\n    \"\"\"\n    processes = []\n\n    # Start all processes as subprocesses without waiting for them to finish\n    for file_path in file_list:\n        # We use shell=True so that the string can be executed as a command\n        # (handling shebangs in files or simple command strings).\n        # Popen starts the process in the background.\n        p = subprocess.Popen(file_path, shell=True)\n        processes.append(p)\n\n    # Collect the exit codes by waiting for each process to complete.\n    # Since the processes were already started, they are all running in parallel.\n    exit_codes = []\n    for p in processes:\n        # .wait() blocks until the specific process 'p' finishes and returns its exit code.\n        exit_codes.append(p.wait())\n\n    return exit_codes",
+  "turns_used": 1,
+  "latency_sec": 97.52,
+  "api_calls": 1,
+  "prompt_tokens": 99,
+  "output_tokens": 292,
+  "error_history": []
+}

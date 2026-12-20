@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpo1operlu/check.py\", line 53, in test_overwrite_existing_csv\n    task_func('http://example.com')\n    ^^^^^^^^^\nNameError: name 'task_func' is not defined\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (errors=3)",
+  "final_solution": "",
+  "turns_used": 2,
+  "latency_sec": 67.85,
+  "api_calls": 2,
+  "prompt_tokens": 744,
+  "output_tokens": 0,
+  "error_history": []
+}

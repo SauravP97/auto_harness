@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": " [3]: 1.0 (ACTUAL), 0.5 (DESIRED)\nMax absolute difference among violations: 0.5\nMax relative difference among violations: 1.\n ACTUAL: array([1., 1., 1., 1.])\n DESIRED: array([0.5, 0.5, 0.5, 0.5])\n\n----------------------------------------------------------------------\nRan 5 tests in 0.036s\n\nFAILED (failures=3)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    # Unpack 1D numeric sequence if it contains 2-tuples\n    processed_original = [\n        x[1] if isinstance(x, tuple) and len(x) == 2 and isinstance(x[1], (int, float, np.number)) else x \n        for x in original\n    ]\n    \n    orig_array = np.array(processed_original, dtype=float)\n    \n    # Handle empty or 1D/2D scaling safely via sklearn preprocessing\n    if orig_array.size == 0:\n        norm_array = orig_array.copy()\n    else:\n        # Reshape to 2D for sklearn if 1D, normalize, then flatten back if needed\n        reshaped = orig_array.reshape(-1, 1) if orig_array.ndim == 1 else orig_array\n        normalized = preprocessing.normalize(reshaped, norm='l2')\n        norm_array = normalized.ravel() if orig_array.ndim == 1 else normalized\n\n    fig, ax = plt.subplots()\n    \n    # Plot original and normalized arrays\n    ax.plot(orig_array, label='Original')\n    ax.plot(norm_array, label='Normalized')\n    \n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n    plt.show()\n    \n    return orig_array, norm_array, ax",
+  "turns_used": 2,
+  "latency_sec": 8.0,
+  "api_calls": 2,
+  "prompt_tokens": 1188,
+  "output_tokens": 707,
+  "error_history": []
+}

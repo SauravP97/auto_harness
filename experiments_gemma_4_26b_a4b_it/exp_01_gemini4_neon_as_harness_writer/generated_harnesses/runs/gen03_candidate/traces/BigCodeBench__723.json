@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrapes all text content from the provided URL and saves it to a CSV file.\n    \"\"\"\n    # Validate input\n    if not isinstance(url, str) or not (url.startswith('http://') or url.startswith('https://')):\n        raise ValueError(\"The provided URL must be a valid string starting with 'http://' or 'https://'.\")\n\n    # Fetch the HTML content from the URL\n    with urllib.request.urlopen(url) as response:\n        html_content = response.read()\n\n    # Parse the HTML content using BeautifulSoup\n    soup = BeautifulSoup(html_content, 'html.parser')\n\n    # Extract all non-empty text segments using stripped_strings\n    # This provides a clean way to get textual data without excessive whitespace\n    scraped_data = list(soup.stripped_strings)\n\n    # Save the scraped data to the specified CSV file path\n    # We use utf-8 encoding to ensure compatibility with various characters\n    with open(CSV_FILE_PATH, 'w', newline='', encoding='utf-8') as csvfile:\n        writer = csv.writer(csvfile)\n        # Write a header row\n        writer.writerow(['scraped_content'])\n        # Write each text segment as a new row\n        for text in scraped_data:\n            writer.writerow([text])\n\n    return CSV_FILE_PATH",
+  "turns_used": 2,
+  "latency_sec": 170.74,
+  "api_calls": 2,
+  "prompt_tokens": 1188,
+  "output_tokens": 1506,
+  "error_history": []
+}

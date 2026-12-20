@@ -1,0 +1,26 @@
+{
+  "class_name": "CompactContractAuditRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Inspect real failures in the archive; add `introspect_libs(row.libs, row.instruction_prompt)` and targeted self-tests + 1 compact traceback repair turn."
+  ],
+  "passed": 13,
+  "total": 15,
+  "score": 0.8667,
+  "avg_api_calls": 2.27,
+  "avg_output_tokens": 819.9,
+  "avg_latency_sec": 6.82,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp7hxif3ta/check.py\", line 77, in test_case_5\n    self.assertTrue(result['Normalized Count'].isna()[0])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true\n\n----------------------------------------------------------------------\nRan 7 tests in 0.109s\n\nFAILED (failures=1)"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T04:36:32.853756+00:00",
+  "generation": 13,
+  "candidate_name": "gen13_candidate"
+}

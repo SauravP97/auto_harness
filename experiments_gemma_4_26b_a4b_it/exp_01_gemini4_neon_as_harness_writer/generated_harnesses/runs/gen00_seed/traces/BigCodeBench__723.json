@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    mock_file_open.assert_called_once_with(CSV_FILE_PATH, 'w')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 988, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'open' to be called once. Called 0 times.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=5)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrapes text data (headings, paragraphs, and list items) from a given URL \n    and saves the results into a CSV file.\n    \n    Args:\n        url (str): The URL of the webpage to scrape.\n        \n    Returns:\n        str: The path to the generated CSV file, or None if an error occurs.\n    \"\"\"\n    try:\n        # Define headers to simulate a real browser request\n        headers = {\n            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'\n        }\n        \n        # Create the request object\n        req = urllib.request.Request(url, headers=headers)\n        \n        # Open the URL and read the content\n        with urllib.request.urlopen(req) as response:\n            html_content = response.read().decode('utf-8')\n        \n        # Parse the HTML content using BeautifulSoup\n        soup = BeautifulSoup(html_content, 'html.parser')\n        \n        # List to store dictionaries of scraped data\n        scraped_data = []\n        \n        # Define common tags to extract meaningful content\n        # We target headings, paragraphs, and list items\n        target_tags = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li']\n        \n        for tag_name in target_tags:\n            for element in soup.find_all(tag_name):\n                text = element.get_text(strip=True)\n                if text:\n                    scraped_data.append({\n                        'Tag': tag_name,\n                        'Content': text\n                    })\n        \n        # If no text-heavy tags were found, attempt to scrape all links as a fallback\n        if not scraped_data:\n            for link in soup.find_all('a'):\n                text = link.get_text(strip=True)\n                if text:\n                    scraped_data.append({\n                        'Tag': 'a',\n                        'Content': text\n                    })\n\n        # Define CSV column names\n        fieldnames = ['Tag', 'Content']\n        \n        # Write the scraped data to the CSV file\n        with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csvfile:\n            writer = csv.DictWriter(csvfile, fieldnames=fieldnames)\n            writer.writeheader()\n            writer.writerows(scraped_data)\n            \n        return CSV_FILE_PATH\n\n    except Exception as e:\n        print(f\"An error occurred while scraping {url}: {e}\")\n        return None",
+  "turns_used": 1,
+  "latency_sec": 84.84,
+  "api_calls": 1,
+  "prompt_tokens": 137,
+  "output_tokens": 688,
+  "error_history": []
+}

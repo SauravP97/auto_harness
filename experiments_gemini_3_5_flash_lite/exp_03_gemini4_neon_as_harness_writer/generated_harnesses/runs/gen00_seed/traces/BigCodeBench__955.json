@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.037s\n\nFAILED (failures=7)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores, then plots the frequency of each unique word.\n    \n    Parameters:\n    - mystrings (list of str): Words/phrases in which spaces should be replaced with underscores.\n    - text (str): The text in which to search and count the occurrences of the modified words.\n    \n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n    \n    Raises:\n    - ValueError: If the input text is empty (or whitespace only).\n    \"\"\"\n    if not text or not text.strip():\n        raise ValueError(\"The input text is empty.\")\n    \n    # Process the text to be case-insensitive\n    text_lower = text.lower()\n    \n    # Process the target words: case-insensitive, replace spaces with underscores\n    processed_words = []\n    for s in mystrings:\n        modified = s.strip().lower().replace(' ', '_')\n        if modified:\n            processed_words.append(modified)\n            \n    # Count frequencies preserving the order of appearance of unique modified words\n    word_counts = {}\n    for word in processed_words:\n        if word not in word_counts:\n            # Use regex to find whole-word/phrase matches case-insensitively.\n            # Escaping the word to handle any special regex characters.\n            pattern = r'\\b' + re.escape(word) + r'\\b'\n            matches = re.findall(pattern, text_lower)\n            word_counts[word] = len(matches)\n            \n    # Extract unique words and their frequencies in the order they appeared\n    unique_words = list(word_counts.keys())\n    frequencies = list(word_counts.values())\n    \n    # Create the plot\n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    ax.set_xlabel(\"Words\")\n    ax.set_ylabel(\"Frequency\")\n    ax.set_title(\"Word Frequencies\")\n    plt.xticks(rotation=45, ha='right')\n    \n    return ax",
+  "turns_used": 1,
+  "latency_sec": 3.44,
+  "api_calls": 1,
+  "prompt_tokens": 177,
+  "output_tokens": 510,
+  "error_history": []
+}

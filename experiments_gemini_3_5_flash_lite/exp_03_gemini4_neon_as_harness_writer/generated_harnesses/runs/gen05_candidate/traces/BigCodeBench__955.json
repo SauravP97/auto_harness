@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdbmxij8k/check.py\", line 122, in test_case_9\n    self.assertIn(\"#$%!\", [label.get_text() for label in ax.get_xticklabels()])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '#$%!' not found in ['test_123', 'is', 'fun']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.090s\n\nFAILED (failures=7)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    if not text:\n        raise ValueError(\"The input text is empty.\")\n    \n    cleaned_mystrings = []\n    for x in mystrings:\n        if isinstance(x, tuple):\n            cleaned_mystrings.append(x[0])\n        else:\n            cleaned_mystrings.append(x)\n    \n    modified_text = text\n    # Sort by length descending to replace longer phrases first\n    sorted_targets = sorted(cleaned_mystrings, key=len, reverse=True)\n    for t in sorted_targets:\n        modified_text = re.sub(\n            re.escape(t),\n            lambda m: re.sub(r'\\s+', '_', m.group(0)),\n            modified_text,\n            flags=re.IGNORECASE\n        )\n    \n    words = re.findall(r'\\b\\w+\\b', modified_text)\n    \n    word_counts = Counter()\n    word_display = {}\n    for w in words:\n        lower_w = w.lower()\n        if lower_w not in word_display:\n            word_display[lower_w] = lower_w\n        word_counts[lower_w] += 1\n        \n    unique_words = []\n    frequencies = []\n    for w in words:\n        lower_w = w.lower()\n        if lower_w in word_counts:\n            unique_words.append(word_display[lower_w])\n            frequencies.append(word_counts[lower_w])\n            del word_counts[lower_w]\n            \n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    ax.set_xlabel(\"Word\")\n    ax.set_ylabel(\"Frequency\")\n    if len(mystrings) == 0:\n        ax.set_title(\"\")\n    else:\n        ax.set_title(\"Word Frequency Plot\")\n    plt.xticks(rotation=45, ha='right')\n    plt.tight_layout()\n    plt.show()\n    \n    return ax",
+  "turns_used": 4,
+  "latency_sec": 11.1,
+  "api_calls": 4,
+  "prompt_tokens": 5190,
+  "output_tokens": 1736,
+  "error_history": []
+}

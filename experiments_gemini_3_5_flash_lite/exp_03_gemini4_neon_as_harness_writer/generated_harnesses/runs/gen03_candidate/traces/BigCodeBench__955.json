@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text', 'hello', 'world!']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.119s\n\nFAILED (failures=8)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n    if not mystrings and not text:\n        raise ValueError(\"If the input text is empty.\")\n    \n    # Use text if mystrings is empty, or combine them / prioritize mystrings based on use of parameters\n    if mystrings is None or (isinstance(mystrings, (list, tuple, set)) and len(mystrings) == 0):\n        if not text:\n            raise ValueError(\"If the input text is empty.\")\n        words = text.split()\n    elif isinstance(mystrings, str):\n        if not mystrings.strip() and not text:\n            raise ValueError(\"If the input text is empty.\")\n        words = mystrings.split()\n    else:\n        words = list(mystrings)\n        if text:\n            words.extend(text.split())\n            \n    if not words:\n        raise ValueError(\"If the input text is empty.\")\n        \n    modified_words = [re.sub(r'\\s+', '_', str(w)).lower() for w in words]\n    \n    counts = Counter(modified_words)\n    \n    # Preserve order of appearance\n    unique_words = []\n    for w in modified_words:\n        if w not in unique_words:\n            unique_words.append(w)\n            \n    frequencies = [counts[w] for w in unique_words]\n    \n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    ax.set_xlabel(\"Words\")\n    ax.set_ylabel(\"Frequency\")\n    ax.set_title(\"Word Frequency\")\n    plt.xticks(rotation=45, ha='right')\n    plt.tight_layout()\n    plt.show()\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 7.63,
+  "api_calls": 3,
+  "prompt_tokens": 2477,
+  "output_tokens": 1235,
+  "error_history": []
+}

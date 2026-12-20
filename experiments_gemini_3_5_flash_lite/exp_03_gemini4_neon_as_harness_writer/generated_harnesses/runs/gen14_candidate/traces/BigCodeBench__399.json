@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/399",
+  "libs": [
+    "math",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Create a diagram of a sine wave and cosine wave with a given frequency and return the plot.\nThe function should raise the exception for: ValueError: If the frequency is negative. ValueError: If the sample size is non-positive.\nThe function should output with:\n    matplotlib.figure.Figure: The figure object containing the plot.\n    matplotlib.axes.Axes: The axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport math\ndef task_func(frequency, sample_size=10000):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport math\n\ndef task_func(frequency, sample_size=10000):\n    if frequency < 0:\n        raise ValueError(\"Frequency cannot be negative.\")\n    if sample_size <= 0:\n        raise ValueError(\"Sample size must be positive.\")\n    \n    t = np.linspace(0, 1, sample_size)\n    fig, ax = plt.subplots()\n    ax.plot(t, np.sin(2 * np.pi * frequency * t), label='sin')\n    ax.plot(t, np.cos(2 * np.pi * frequency * t), label='cos')\n    ax.legend()\n    plt.show()\n    return fig, ax",
+  "turns_used": 4,
+  "latency_sec": 10.13,
+  "api_calls": 4,
+  "prompt_tokens": 3763,
+  "output_tokens": 833,
+  "error_history": []
+}

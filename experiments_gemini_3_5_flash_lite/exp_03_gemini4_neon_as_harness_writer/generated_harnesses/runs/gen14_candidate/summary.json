@@ -1,0 +1,26 @@
+{
+  "class_name": "AuditedSpecContractVerifyHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Diagnose why self-tests missed real bugs in failed traces; strengthen contract/edge-case/return-type assertions and error-specific repair."
+  ],
+  "passed": 13,
+  "total": 15,
+  "score": 0.8667,
+  "avg_api_calls": 2.67,
+  "avg_output_tokens": 932.7,
+  "avg_latency_sec": 8.37,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/916",
+      "error": "    self.assertEqual(histplot_ax.get_xlabel(), 'closing_price')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' != 'closing_price'\n+ closing_price\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.059s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T04:43:09.691312+00:00",
+  "generation": 14,
+  "candidate_name": "gen14_candidate"
+}

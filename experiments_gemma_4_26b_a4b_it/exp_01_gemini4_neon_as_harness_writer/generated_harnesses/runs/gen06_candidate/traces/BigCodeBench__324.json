@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "    proc = subprocess.run([file_path])\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py\", line 556, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n    ^^^^^^^^^^^^^^\nValueError: not enough values to unpack (expected 2, got 0)\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (errors=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Runs files from a list of files as subprocesses at the same time\n    and returns their exit codes.\n    \"\"\"\n    if not file_list:\n        return []\n\n    n = len(file_list)\n    # results stores either the integer exit code or the Exception object\n    results = [None] * n\n\n    def runner(index, file_path):\n        try:\n            # Using the verified subprocess.run API.\n            # It is a blocking call, so we run it within a separate thread\n            # to ensure all subprocesses are started and run concurrently.\n            # We wrap the file_path in a list to pass it as the command arguments.\n            proc = subprocess.run([file_path])\n            results[index] = proc.returncode\n        except Exception as e:\n            # If an error occurs (like FileNotFoundError), capture it to raise in the main thread.\n            results[index] = e\n\n    threads = []\n    for i, file_path in enumerate(file_list):\n        # Create a new thread for each file to execute it concurrently.\n        t = threading.Thread(target=runner, args=(i, file_path))\n        threads.append(t)\n        t.start()\n\n    # Wait for all threads to complete.\n    for t in threads:\n        t.join()\n\n    # Check if any thread encountered an exception.\n    # If so, raise the first exception encountered as per standard behavior.\n    for res in results:\n        if isinstance(res, Exception):\n            raise res\n\n    return results",
+  "turns_used": 4,
+  "latency_sec": 627.55,
+  "api_calls": 4,
+  "prompt_tokens": 3053,
+  "output_tokens": 1664,
+  "error_history": []
+}

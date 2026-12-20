@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/857",
+  "libs": [
+    "glob",
+    "warnings",
+    "time",
+    "shutil",
+    "os"
+  ],
+  "instruction_prompt": "Transfer files from one directory (SOURCE_DIR) to another (DEST_DIR) based on the specified file extensions (EXTENSIONS). It also issues warnings for files that could not be transferred due to any issues.\nThe function should output with:\n    transferred_files (list): A list containing the names of files that were successfully transferred.\nYou should write self-contained code starting with:\n```\nimport warnings\nimport os\nimport glob\nimport shutil\nimport time\ndef task_func(SOURCE_DIR, DEST_DIR, EXTENSIONS):\n```",
+  "passed": false,
+  "grader_error": "First extra element 2:\n'file1.txt'\n\n- ['file1.txt', 'file2.csv', 'file1.txt', 'file2.csv']\n+ ['file1.txt', 'file2.csv']\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=3)",
+  "final_solution": "import warnings\nimport os\nimport glob\nimport shutil\nimport time\n\ndef task_func(SOURCE_DIR, DEST_DIR, EXTENSIONS):\n    transferred_files = []\n    \n    os.makedirs(DEST_DIR, exist_ok=True)\n    \n    for ext in EXTENSIONS:\n        clean_ext = ext if ext.startswith('.') else f'.{ext}'\n        pattern = os.path.join(SOURCE_DIR, f'*{clean_ext}')\n        \n        for file_path in glob.glob(pattern):\n            file_name = os.path.basename(file_path)\n            if os.path.isfile(file_path):\n                dest_path = os.path.join(DEST_DIR, file_name)\n                \n                try:\n                    shutil.copy2(file_path, dest_path)\n                    transferred_files.append(file_name)\n                except Exception as e:\n                    warnings.warn(f\"Could not transfer file {file_name}: {e}\")\n            else:\n                warnings.warn(f\"Could not transfer file {file_name}: Not a file\")\n                    \n    return transferred_files",
+  "turns_used": 4,
+  "latency_sec": 8.14,
+  "api_calls": 4,
+  "prompt_tokens": 4106,
+  "output_tokens": 1329,
+  "error_history": []
+}

@@ -1,0 +1,46 @@
+{
+  "class_name": "AuditedContractVerifyRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Diagnose why self-tests missed real bugs in failed traces; strengthen contract/edge-case/return-type assertions and error-specific repair."
+  ],
+  "passed": 8,
+  "total": 15,
+  "score": 0.5333,
+  "avg_api_calls": 2.67,
+  "avg_output_tokens": 1123.9,
+  "avg_latency_sec": 8.25,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/955",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdbmxij8k/check.py\", line 122, in test_case_9\n    self.assertIn(\"#$%!\", [label.get_text() for label in ax.get_xticklabels()])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '#$%!' not found in ['test_123', 'is', 'fun']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.090s\n\nFAILED (failures=7)"
+    },
+    {
+      "task_id": "BigCodeBench/593",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpn95av9r2/check.py\", line 96, in test_empty_dataframe_on_zero_hours\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: > is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.046s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "error": "- Closing Prices\n? ^      ^^    -\n+ closing_price\n? ^      ^^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.079s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5p47styo/check.py\", line 102, in test_case_5\n    self.assertTrue('Original' in [line.get_label() for line in ax.lines])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.035s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "error": "    result = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpkhntymlh/check.py\", line 11, in task_func\n    items = [entry[0] for entry in unpacked_data]\n             ~~~~~^^^\nTypeError: 'int' object is not subscriptable\n\n----------------------------------------------------------------------\nRan 7 tests in 0.100s\n\nFAILED (errors=7)"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "error": "                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpm_a0vvea/check.py\", line 123, in <genexpr>\n    self.assertTrue(all(len(r) == num_predicates for r in results.values()))\n                        ~~~^^^\nTypeError: object of type 'bool' has no len()\n\n----------------------------------------------------------------------\nRan 12 tests in 0.012s\n\nFAILED (errors=9)"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T03:46:09.889986+00:00",
+  "generation": 5,
+  "candidate_name": "gen05_candidate"
+}

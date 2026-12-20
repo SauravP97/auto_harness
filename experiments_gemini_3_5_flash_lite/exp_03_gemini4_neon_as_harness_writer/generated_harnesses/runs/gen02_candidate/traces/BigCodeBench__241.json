@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n    orig_array = np.array([x[1] if isinstance(x, tuple) else x for x in original], dtype=float)\n    \n    if orig_array.size == 0:\n        norm_array = np.array([], dtype=float)\n    else:\n        norm_array = preprocessing.normalize([orig_array])[0]\n    \n    fig, ax = plt.subplots()\n    ax.plot(orig_array, label='Original')\n    ax.plot(norm_array, label='Normalized')\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n    \n    plt.show()\n    \n    return orig_array, norm_array, ax",
+  "turns_used": 2,
+  "latency_sec": 7.16,
+  "api_calls": 2,
+  "prompt_tokens": 1140,
+  "output_tokens": 564,
+  "error_history": []
+}

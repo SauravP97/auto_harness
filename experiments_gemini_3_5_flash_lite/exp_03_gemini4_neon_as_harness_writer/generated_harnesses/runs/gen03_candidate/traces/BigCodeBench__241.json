@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8qww1fh9/check.py\", line 92, in test_case_5\n    self.assertEqual(ax.get_title(), \"Original vs. Normalized Data\")\n                     ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'get_title'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n    orig_arr = np.array(original, dtype=float)\n    if orig_arr.size == 0:\n        return orig_arr, np.array([]), None\n    \n    normalized = preprocessing.normalize([orig_arr])[0]\n    \n    fig, ax = plt.subplots()\n    ax.plot(orig_arr, label='Original')\n    ax.plot(normalized, label='Normalized')\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n    plt.show()\n    \n    return orig_arr, normalized, ax",
+  "turns_used": 3,
+  "latency_sec": 7.87,
+  "api_calls": 3,
+  "prompt_tokens": 1831,
+  "output_tokens": 769,
+  "error_history": []
+}

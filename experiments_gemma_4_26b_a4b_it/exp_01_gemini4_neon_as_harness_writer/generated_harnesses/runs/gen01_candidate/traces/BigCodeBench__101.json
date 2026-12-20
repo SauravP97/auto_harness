@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/101",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Draw the correlation heatmap of the Boston Housing dataset using Seaborn, with an option to save it to a specified file.\nThe function should raise the exception for: ValueError: If an error occurs in generating or saving the plot.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object containing the heatmap plot.\nYou should write self-contained code starting with:\n```\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_g5weqtj/check.py\", line 21, in test_plot_appearance\n    ax = task_func()\n         ^^^^^^^^^\nNameError: name 'task_func' is not defined\n\n----------------------------------------------------------------------\nRan 4 tests in 0.000s\n\nFAILED (errors=4)",
+  "final_solution": "",
+  "turns_used": 2,
+  "latency_sec": 69.81,
+  "api_calls": 2,
+  "prompt_tokens": 775,
+  "output_tokens": 0,
+  "error_history": []
+}

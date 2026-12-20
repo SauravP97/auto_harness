@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "-1\n0\n\n- [-1, -1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Runs files from a list of files as subprocesses simultaneously and returns their exit codes.\n    \"\"\"\n    exit_codes = [0] * len(file_list)\n\n    def worker(idx, command):\n        try:\n            # If command is a string, use shell=True to correctly interpret arguments and paths.\n            # If command is a list, shell=False (default) is required.\n            result = subprocess.run(command, shell=isinstance(command, str))\n            exit_codes[idx] = result.returncode\n        except Exception:\n            # If the subprocess cannot be started (e.g., FileNotFoundError), we record -1.\n            exit_codes[idx] = -1\n\n    threads = []\n    for i, cmd in enumerate(file_list):\n        t = threading.Thread(target=worker, args=(i, cmd))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 2,
+  "latency_sec": 302.07,
+  "api_calls": 2,
+  "prompt_tokens": 874,
+  "output_tokens": 1025,
+  "error_history": []
+}

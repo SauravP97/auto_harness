@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/399",
+  "libs": [
+    "math",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Create a diagram of a sine wave and cosine wave with a given frequency and return the plot.\nThe function should raise the exception for: ValueError: If the frequency is negative. ValueError: If the sample size is non-positive.\nThe function should output with:\n    matplotlib.figure.Figure: The figure object containing the plot.\n    matplotlib.axes.Axes: The axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport math\ndef task_func(frequency, sample_size=10000):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp2fc2n3ah/check.py\", line 30, in test_case_5\n    fig, ax = task_func(1)\n              ^^^^^^^^^\nNameError: name 'task_func' is not defined\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)",
+  "final_solution": "",
+  "turns_used": 2,
+  "latency_sec": 67.76,
+  "api_calls": 2,
+  "prompt_tokens": 783,
+  "output_tokens": 0,
+  "error_history": []
+}

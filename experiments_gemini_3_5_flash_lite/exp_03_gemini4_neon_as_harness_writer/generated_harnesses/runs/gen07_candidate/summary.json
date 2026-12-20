@@ -1,0 +1,30 @@
+{
+  "class_name": "AuditedScopedContractHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Inspect real failures in the archive; add `introspect_libs(row.libs, row.instruction_prompt)` and targeted self-tests + 1 compact traceback repair turn."
+  ],
+  "passed": 12,
+  "total": 15,
+  "score": 0.8,
+  "avg_api_calls": 2.47,
+  "avg_output_tokens": 1237.3,
+  "avg_latency_sec": 7.96,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/593",
+      "error": "  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 968, in assert_called_with\n    raise AssertionError(error_message)\nAssertionError: expected call not found.\nExpected: read_csv('./output/traffic_data.csv')\n  Actual: not called.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.031s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpqruyk969/check.py\", line 183, in test_invalid_predicates\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.011s\n\nFAILED (failures=1)"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T03:58:40.479406+00:00",
+  "generation": 7,
+  "candidate_name": "gen07_candidate"
+}

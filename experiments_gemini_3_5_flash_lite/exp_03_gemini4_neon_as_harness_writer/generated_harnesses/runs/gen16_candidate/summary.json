@@ -1,0 +1,26 @@
+{
+  "class_name": "PrecisionLeanContractHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Inspect real failures in the archive; add `introspect_libs(row.libs, row.instruction_prompt)` and targeted self-tests + 1 compact traceback repair turn."
+  ],
+  "passed": 13,
+  "total": 15,
+  "score": 0.8667,
+  "avg_api_calls": 2.53,
+  "avg_output_tokens": 960.4,
+  "avg_latency_sec": 11.63,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/916",
+      "error": "    self.assertEqual(histplot_ax.get_xlabel(), 'closing_price')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' != 'closing_price'\n+ closing_price\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.053s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T04:59:36.174725+00:00",
+  "generation": 16,
+  "candidate_name": "gen16_candidate"
+}

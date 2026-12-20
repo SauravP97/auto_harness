@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/399",
+  "libs": [
+    "math",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Create a diagram of a sine wave and cosine wave with a given frequency and return the plot.\nThe function should raise the exception for: ValueError: If the frequency is negative. ValueError: If the sample size is non-positive.\nThe function should output with:\n    matplotlib.figure.Figure: The figure object containing the plot.\n    matplotlib.axes.Axes: The axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport math\ndef task_func(frequency, sample_size=10000):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpy0camckb/check.py\", line 39, in test_case_1\n    self.assertTrue(all(label in [line.get_label() for line in ax.lines] for label in ['sin', 'cos']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=1)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport math\n\ndef task_func(frequency, sample_size=10000):\n    \"\"\"\n    Create a diagram of a sine wave and cosine wave with a given frequency.\n    \"\"\"\n    if frequency < 0:\n        raise ValueError(\"Frequency cannot be negative.\")\n    if sample_size <= 0:\n        raise ValueError(\"Sample size must be positive.\")\n\n    # Generate time axis from 0 to 1\n    t = np.linspace(0, 1, sample_size)\n    \n    # Calculate sine and cosine waves\n    # Using math.pi to utilize the provided math import\n    sin_wave = np.sin(2 * math.pi * frequency * t)\n    cos_wave = np.cos(2 * math.pi * frequency * t)\n    \n    # Create the plot\n    fig, ax = plt.subplots()\n    ax.plot(t, sin_wave, label='Sine')\n    ax.plot(t, cos_wave, label='Cosine')\n    ax.set_xlabel('Time')\n    ax.set_ylabel('Amplitude')\n    ax.set_title(f'Sine and Cosine Waves (f={frequency})')\n    ax.legend()\n    \n    return fig, ax",
+  "turns_used": 2,
+  "latency_sec": 150.53,
+  "api_calls": 2,
+  "prompt_tokens": 1467,
+  "output_tokens": 975,
+  "error_history": []
+}

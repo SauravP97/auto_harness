@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8pq4qgy8/check.py\", line 123, in test_case_9\n    self.assertIn(\"test_123\", [label.get_text() for label in ax.get_xticklabels()])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'test_123' not found in ['Test_123', 'is', 'fun.', '#$%!']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.042s\n\nFAILED (failures=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores in the given text, \n    and plot the frequency of each unique word.\n\n    Parameters:\n    - mystrings (list of str): List of phrases/words to search for in the text and replace spaces with underscores.\n    - text (str): The text in which replacements are made.\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n    \"\"\"\n    if not text:\n        raise ValueError(\"The input text is empty.\")\n\n    # Replace spaces in each target string case-insensitively while preserving matched casing\n    modified_text = text\n    for target in mystrings:\n        if target:\n            pattern = re.escape(target)\n            modified_text = re.sub(\n                pattern, \n                lambda m: re.sub(r'\\s+', '_', m.group(0)), \n                modified_text, \n                flags=re.IGNORECASE\n            )\n\n    # Tokenize on whitespace\n    tokens = modified_text.split()\n\n    # Count frequencies case-insensitively while preserving the first-seen original casing for labels\n    case_map = {}\n    counts = Counter()\n    for token in tokens:\n        lower_token = token.lower()\n        if lower_token not in case_map:\n            case_map[lower_token] = token\n        counts[lower_token] += 1\n\n    # Preserve order of appearance after modification\n    unique_words_lower = []\n    seen = set()\n    for token in tokens:\n        l_tok = token.lower()\n        if l_tok not in seen:\n            seen.add(l_tok)\n            unique_words_lower.append(l_tok)\n\n    labels = [case_map[lw] for lw in unique_words_lower]\n    frequencies = [counts[lw] for lw in unique_words_lower]\n\n    fig, ax = plt.subplots()\n    ax.bar(labels, frequencies)\n    ax.set_title(\"Word Frequency\")\n    plt.show()\n\n    return ax",
+  "turns_used": 2,
+  "latency_sec": 5.39,
+  "api_calls": 2,
+  "prompt_tokens": 1544,
+  "output_tokens": 803,
+  "error_history": []
+}

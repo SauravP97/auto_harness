@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/916",
+  "libs": [
+    "pandas",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Visualize the distribution of stock closing prices using both a box plot and a histogram within a single figure. This function is designed to help understand the spread, central tendency, and the distribution shape of stock closing prices.\nNote that: The tile of the box plot is set to 'Box Plot of Closing Prices' and the title of the histogram is set to 'Histogram of Closing Prices'.\nThe function should output with:\n    tuple: A tuple containing two matplotlib.axes._axes.Axes objects: the first for the boxplot\n    and the second for the histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndef task_func(df: pd.DataFrame) -> tuple:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndef task_func(df: pd.DataFrame) -> tuple:\n    cols = df.columns\n    target_col = None\n    for col in cols:\n        if 'clos' in col.lower():\n            target_col = col\n            break\n    if target_col is None:\n        raise KeyError(\"Closing price column not found\")\n    \n    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\n    \n    sns.boxplot(data=df[target_col], ax=ax1, orient='v')\n    ax1.set_title('Box Plot of Closing Prices')\n    \n    sns.histplot(df[target_col], ax=ax2)\n    ax2.set_title('Histogram of Closing Prices')\n    \n    plt.tight_layout()\n    plt.show()\n    \n    return ax1, ax2",
+  "turns_used": 2,
+  "latency_sec": 5.96,
+  "api_calls": 2,
+  "prompt_tokens": 1753,
+  "output_tokens": 577,
+  "error_history": []
+}

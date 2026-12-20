@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpjn5ibh0l/check.py\", line 89, in test_case_9\n    self.assertIn(\"test_123\", [label.get_text() for label in ax.get_xticklabels()])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'test_123' not found in ['Test', '123', 'is', 'fun.', '#$%!']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.038s\n\nFAILED (failures=6)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n    if not text:\n        raise ValueError(\"Input text is empty.\")\n    \n    words = text.split()\n    modified_words = [word.replace(' ', '_') for word in words]\n    \n    lower_words = [w.lower() for w in modified_words]\n    counts = Counter(lower_words)\n    \n    unique_words, indices = np.unique(lower_words, return_index=True)\n    ordered_indices = np.sort(indices)\n    ordered_unique_words = [modified_words[i] for i in ordered_indices]\n    frequencies = [counts[w.lower()] for w in ordered_unique_words]\n    \n    fig, ax = plt.subplots()\n    ax.bar(ordered_unique_words, frequencies)\n    ax.set_xlabel(\"Words\")\n    ax.set_ylabel(\"Frequency\")\n    ax.set_title(\"Word Frequency\")\n    \n    plt.show()\n    return ax",
+  "turns_used": 2,
+  "latency_sec": 5.78,
+  "api_calls": 2,
+  "prompt_tokens": 1394,
+  "output_tokens": 577,
+  "error_history": []
+}

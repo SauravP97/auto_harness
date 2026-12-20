@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/593",
+  "libs": [
+    "pandas",
+    "matplotlib",
+    "random",
+    "os",
+    "csv",
+    "datetime"
+  ],
+  "instruction_prompt": "Generates traffic data for different vehicle types over a specified number of hours, saves the data to a CSV file with coloumns 'Time', 'Car', 'Bus', 'Truck', and 'Bike', and plots the data in a line chart with 'Time' on x-axis and 'Vehicle Count' on y-axis.\nThe function should output with:\n    tuple: Path to the CSV file and the matplotlib axes object of the line plot.\nYou should write self-contained code starting with:\n```\nimport csv\nimport os\nfrom datetime import datetime\nfrom random import randint\nimport matplotlib.pyplot as plt\nimport pandas as pd\n# Constants\nVEHICLE_TYPES = ['Car', 'Bus', 'Truck', 'Bike']\nOUTPUT_DIR = './output'\ndef task_func(hours, output_dir=OUTPUT_DIR):\n```",
+  "passed": false,
+  "grader_error": "    mock_plt_show.assert_called()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 946, in assert_called\n    raise AssertionError(msg)\nAssertionError: Expected 'show' to have been called.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.049s\n\nFAILED (failures=4)",
+  "final_solution": "import csv\nimport os\nfrom datetime import datetime, timedelta\nfrom random import randint\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\n# Constants\nVEHICLE_TYPES = ['Car', 'Bus', 'Truck', 'Bike']\nOUTPUT_DIR = './output'\n\ndef task_func(hours, output_dir=OUTPUT_DIR):\n    \"\"\"\n    Generates traffic data for different vehicle types over a specified number of hours, \n    saves the data to a CSV file with columns 'Time', 'Car', 'Bus', 'Truck', and 'Bike', \n    and plots the data in a line chart with 'Time' on x-axis and 'Vehicle Count' on y-axis.\n\n    Parameters:\n    - hours (int): Number of hours of traffic data to generate.\n    - output_dir (str): Directory where the CSV file will be saved.\n\n    Returns:\n    - tuple: Path to the CSV file (str) and the matplotlib axes object of the line plot (matplotlib.axes.Axes).\n    \"\"\"\n    # Ensure output directory exists\n    os.makedirs(output_dir, exist_ok=True)\n    \n    csv_filename = os.path.join(output_dir, 'traffic_data.csv')\n    \n    # Generate data\n    start_time = datetime.now().replace(minute=0, second=0, microsecond=0)\n    data = []\n    \n    for i in range(hours):\n        current_time = start_time + timedelta(hours=i)\n        time_str = current_time.strftime('%Y-%m-%d %H:%M:%S')\n        \n        # Random counts for each vehicle type\n        row = {\n            'Time': time_str,\n            'Car': randint(10, 100),\n            'Bus': randint(1, 15),\n            'Truck': randint(2, 25),\n            'Bike': randint(5, 50)\n        }\n        data.append(row)\n        \n    # Save to CSV\n    fieldnames = ['Time'] + VEHICLE_TYPES\n    with open(csv_filename, mode='w', newline='') as csv_file:\n        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)\n        writer.writeheader()\n        for row in data:\n            writer.writerow(row)\n            \n    # Read data using pandas for plotting\n    df = pd.read_csv(csv_filename)\n    df['Time'] = pd.to_datetime(df['Time'])\n    \n    # Plotting\n    fig, ax = plt.subplots(figsize=(10, 6))\n    \n    for vehicle in VEHICLE_TYPES:\n        ax.plot(df['Time'], df[vehicle], label=vehicle, marker='o')\n        \n    ax.set_xlabel('Time')\n    ax.set_ylabel('Vehicle Count')\n    ax.set_title('Traffic Data Over Time')\n    ax.legend()\n    ax.grid(True)\n    \n    # Format x-axis dates for better readability if needed\n    fig.autofmt_xdate()\n    \n    return csv_filename, ax",
+  "turns_used": 1,
+  "latency_sec": 3.23,
+  "api_calls": 1,
+  "prompt_tokens": 216,
+  "output_tokens": 726,
+  "error_history": []
+}

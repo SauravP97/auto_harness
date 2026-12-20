@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    if not text:\n        raise ValueError(\"The input text is empty.\")\n    \n    modified_text = text\n    for t in mystrings:\n        replacement = re.sub(r'\\s+', '_', t)\n        modified_text = re.sub(re.escape(t), lambda _: replacement, modified_text, flags=re.IGNORECASE)\n    \n    tokens = modified_text.split()\n    \n    counts = {}\n    for token in tokens:\n        lower_token = token.lower()\n        if lower_token not in counts:\n            counts[lower_token] = (token, 0)\n        counts[lower_token] = (counts[lower_token][0], counts[lower_token][1] + 1)\n        \n    labels = [v[0] for v in counts.values()]\n    freqs = [v[1] for v in counts.values()]\n    \n    fig, ax = plt.subplots()\n    ax.bar(labels, freqs)\n    plt.show()\n    return ax",
+  "turns_used": 4,
+  "latency_sec": 20.68,
+  "api_calls": 4,
+  "prompt_tokens": 4365,
+  "output_tokens": 1107,
+  "error_history": []
+}

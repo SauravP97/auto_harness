@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/963",
+  "libs": [
+    "glob",
+    "pathlib",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Zip files with certain extensions from a source directory and save it as a zip file saved to a target directory.\nNote that: The valid extensions are: ['.txt', '.docx', '.xlsx', '.csv'].\nThe function should raise the exception for: OSError: If the source_directory does not exist.\nThe function should output with:\n    str: The full path to the created zip file in the format \"/path/to/target_directory/zip_name.zip\".\nYou should write self-contained code starting with:\n```\nimport os\nimport glob\nfrom pathlib import Path\nimport zipfile\ndef task_func(source_directory, target_directory, zip_name):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport glob\nfrom pathlib import Path\nimport zipfile\n\ndef task_func(source_directory, target_directory, zip_name):\n    source_path = Path(source_directory)\n    if not source_path.exists() or not source_path.is_dir():\n        raise OSError(f\"Source directory does not exist: {source_directory}\")\n    \n    target_path = Path(target_directory)\n    target_path.mkdir(parents=True, exist_ok=True)\n    \n    if not zip_name.endswith('.zip'):\n        zip_filename = f\"{zip_name}.zip\"\n    else:\n        zip_filename = zip_name\n        \n    output_zip_path = target_path / zip_filename\n    valid_extensions = {'.txt', '.docx', '.xlsx', '.csv'}\n    \n    with zipfile.ZipFile(output_zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for file_path in source_path.rglob('*'):\n            if file_path.is_file() and file_path.suffix.lower() in valid_extensions:\n                arcname = file_path.relative_to(source_path)\n                zipf.write(file_path, arcname)\n                \n    return str(output_zip_path)",
+  "turns_used": 3,
+  "latency_sec": 6.69,
+  "api_calls": 3,
+  "prompt_tokens": 3177,
+  "output_tokens": 1082,
+  "error_history": []
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().wait()' id='4464308448'>,\n-  <MagicMock name='Popen().wait()' id='4464308448'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport threading\nimport time\n\ndef task_func(file_list):\n    \"\"\"\n    Run a list of files/commands as subprocesses simultaneously.\n    Returns a list of the exit codes of the subprocesses.\n    \"\"\"\n    # Initialize the list to store exit codes for each process\n    exit_codes = [0] * len(file_list)\n    \n    def run_command(index, command):\n        # We use shell=True to allow command strings or file paths to be executed\n        # as they would be in a shell environment.\n        # Per the instructions, we use subprocess.Popen and .wait()\n        try:\n            process = subprocess.Popen(command, shell=True)\n            exit_codes[index] = process.wait()\n        except Exception:\n            # If the process fails to even start, we ensure the exit_code is recorded.\n            # Given the prompt, we return the exit codes provided by the process.\n            exit_codes[index] = -1\n\n    threads = []\n    # Start all subprocesses concurrently by initiating them in separate threads\n    for i, cmd in enumerate(file_list):\n        thread = threading.Thread(target=run_command, args=(i, cmd))\n        threads.append(thread)\n        thread.start()\n\n    # Wait for all threads to complete their execution\n    for thread in threads:\n        thread.join()\n\n    return exit_codes",
+  "turns_used": 4,
+  "latency_sec": 566.88,
+  "api_calls": 4,
+  "prompt_tokens": 1947,
+  "output_tokens": 890,
+  "error_history": []
+}

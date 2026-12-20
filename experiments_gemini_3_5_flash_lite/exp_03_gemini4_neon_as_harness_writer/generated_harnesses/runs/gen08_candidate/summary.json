@@ -1,0 +1,22 @@
+{
+  "class_name": "ContractDiagnosticVerifyRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Diagnose why self-tests missed real bugs in failed traces; strengthen contract/edge-case/return-type assertions and error-specific repair."
+  ],
+  "passed": 14,
+  "total": 15,
+  "score": 0.9333,
+  "avg_api_calls": 2.8,
+  "avg_output_tokens": 1303.6,
+  "avg_latency_sec": 8.75,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T04:05:48.893874+00:00",
+  "generation": 8,
+  "candidate_name": "gen08_candidate"
+}

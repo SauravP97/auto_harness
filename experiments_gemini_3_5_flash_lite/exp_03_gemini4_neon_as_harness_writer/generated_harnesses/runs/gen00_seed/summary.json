@@ -1,0 +1,62 @@
+{
+  "class_name": "OneShotHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Seed baseline (1-shot)"
+  ],
+  "passed": 4,
+  "total": 15,
+  "score": 0.2667,
+  "avg_api_calls": 1.0,
+  "avg_output_tokens": 626.1,
+  "avg_latency_sec": 3.11,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/399",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmprhvh_cyo/check.py\", line 57, in test_case_1\n    self.assertEqual(len(ax.lines), 2)  # Should have two lines (sin and cos)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 3 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.017s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/955",
+      "error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.037s\n\nFAILED (failures=7)"
+    },
+    {
+      "task_id": "BigCodeBench/360",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nAssertionError: {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}} != {'A': {'mean': np.float64(20.0), 'std': np.float64(14.14[83 chars]51)}}\n- {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}}\n+ {'A': {'mean': np.float64(20.0), 'std': np.float64(14.142135623730951)},\n+  'B': {'mean': np.float64(30.0), 'std': np.float64(14.142135623730951)}}\n\n----------------------------------------------------------------------\nRan 6 test"
+    },
+    {
+      "task_id": "BigCodeBench/593",
+      "error": "    mock_plt_show.assert_called()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 946, in assert_called\n    raise AssertionError(msg)\nAssertionError: Expected 'show' to have been called.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.049s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'Close'\n\n----------------------------------------------------------------------\nRan 5 tests in 0"
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp287w8vth/check.py\", line 104, in test_exception_handling\n    self.assertTrue(any(\"Unable to move file\" in str(warn.message) for warn in w))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by MinMaxScaler.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (errors=5)"
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpstros3l9/check.py\", line 96, in test_case_5\n    self.assertTrue(result['Normalized Count'].isna()[0])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true\n\n----------------------------------------------------------------------\nRan 7 tests in 0.102s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Unable to fetch the content of the URL: https://www.notitle.com' != 'No title tag found in the webpage.'\n- Unable to fetch the content of the URL: https://www.notitle.com\n+ No title tag found in the webpage.\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nFAILED (failures=1, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "error": "        all(predicate in r for r in results.values() for predicate in predicates)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 12 tests in 0.015s\n\nFAILED (failures=2, errors=8)"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T03:18:35.322607+00:00",
+  "generation": 0,
+  "candidate_name": "gen00_seed"
+}

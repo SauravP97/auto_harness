@@ -1,0 +1,54 @@
+{
+  "class_name": "DualAuditVerifyRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Synthesize the strongest mechanisms across the archive (e.g., API introspection + 2-candidate generation or verification + targeted repair) within the call budget."
+  ],
+  "passed": 6,
+  "total": 15,
+  "score": 0.4,
+  "avg_api_calls": 3.2,
+  "avg_output_tokens": 1242.3,
+  "avg_latency_sec": 8.88,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/399",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpw047uf5n/check.py\", line 33, in test_case_1\n    self.assertTrue(all(label in [line.get_label() for line in ax.lines] for label in ['sin', 'cos']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/955",
+      "error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text', 'hello', 'world!']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.119s\n\nFAILED (failures=8)"
+    },
+    {
+      "task_id": "BigCodeBench/593",
+      "error": "    mock_plt_show.assert_called()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 946, in assert_called\n    raise AssertionError(msg)\nAssertionError: Expected 'show' to have been called.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.033s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfc1jtg03/check.py\", line 77, in test_invalid_column\n    with self.assertRaises(KeyError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: KeyError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.123s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "error": "First extra element 2:\n'file1.txt'\n\n- ['file1.txt', 'file2.csv', 'file1.txt', 'file2.csv']\n+ ['file1.txt', 'file2.csv']\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=3)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8qww1fh9/check.py\", line 92, in test_case_5\n    self.assertEqual(ax.get_title(), \"Original vs. Normalized Data\")\n                     ^^^^^^^^^^^^\nAttributeError: 'NoneType' object has no attribute 'get_title'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)"
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmprh4k_fjn/check.py\", line 90, in test_case_5\n    self.assertTrue(result['Normalized Count'].isna()[0])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true\n\n----------------------------------------------------------------------\nRan 7 tests in 0.101s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpa80u9own/check.py\", line 145, in test_multiple_predicates\n    self.assertTrue(result[fn][\"is_file\"])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 12 tests in 0.011s\n\nFAILED (failures=6)"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T03:35:26.015130+00:00",
+  "generation": 3,
+  "candidate_name": "gen03_candidate"
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/857",
+  "libs": [
+    "glob",
+    "warnings",
+    "time",
+    "shutil",
+    "os"
+  ],
+  "instruction_prompt": "Transfer files from one directory (SOURCE_DIR) to another (DEST_DIR) based on the specified file extensions (EXTENSIONS). It also issues warnings for files that could not be transferred due to any issues.\nThe function should output with:\n    transferred_files (list): A list containing the names of files that were successfully transferred.\nYou should write self-contained code starting with:\n```\nimport warnings\nimport os\nimport glob\nimport shutil\nimport time\ndef task_func(SOURCE_DIR, DEST_DIR, EXTENSIONS):\n```",
+  "passed": false,
+  "grader_error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6zx4nsbi/check.py\", line 95, in test_exception_handling\n    self.assertTrue(any(\"Unable to move file\" in str(warn.message) for warn in w))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.023s\n\nFAILED (failures=1)",
+  "final_solution": "import warnings\nimport os\nimport glob\nimport shutil\nimport time\n\ndef task_func(SOURCE_DIR, DEST_DIR, EXTENSIONS):\n    \"\"\"\n    Transfer files from SOURCE_DIR to DEST_DIR based on the specified file extensions (EXTENSIONS). \n    It also issues warnings for files that could not be transferred due to any issues.\n    \n    Parameters:\n        SOURCE_DIR (str): Path to the source directory.\n        DEST_DIR (str): Path to the destination directory.\n        EXTENSIONS (list): List of file extensions to transfer (e.g., ['.txt', 'png'] or ['txt', '.png']).\n        \n    Returns:\n        transferred_files (list): A list containing the names of files that were successfully transferred.\n    \"\"\"\n    transferred_files = []\n\n    if not os.path.exists(SOURCE_DIR):\n        return transferred_files\n\n    if not os.path.exists(DEST_DIR):\n        os.makedirs(DEST_DIR, exist_ok=True)\n\n    for ext in EXTENSIONS:\n        if not ext.startswith('.'):\n            pattern = os.path.join(SOURCE_DIR, f'*.{ext}')\n        else:\n            pattern = os.path.join(SOURCE_DIR, f'*{ext}')\n\n        for file_path in glob.glob(pattern):\n            if os.path.isfile(file_path):\n                file_name = os.path.basename(file_path)\n                dest_path = os.path.join(DEST_DIR, file_name)\n                try:\n                    shutil.move(file_path, dest_path)\n                    transferred_files.append(file_name)\n                except Exception as e:\n                    warnings.warn(f\"Could not transfer file '{file_name}': {e}\")\n\n    return transferred_files",
+  "turns_used": 3,
+  "latency_sec": 6.64,
+  "api_calls": 3,
+  "prompt_tokens": 2223,
+  "output_tokens": 1252,
+  "error_history": []
+}

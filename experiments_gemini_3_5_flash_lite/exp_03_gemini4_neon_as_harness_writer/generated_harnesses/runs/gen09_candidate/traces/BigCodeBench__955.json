@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores in the given text, \n    and plot the frequency of each unique word.\n\n    Parameters:\n    - mystrings (list of str): Phrases/words to search and replace spaces with underscores.\n    - text (str): The input text to process.\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n    \"\"\"\n    if not text:\n        raise ValueError(\"The input text is empty.\")\n\n    processed_text = text\n    for t in mystrings:\n        if t:\n            processed_text = re.sub(re.escape(t), lambda _: re.sub(r'\\s+', '_', t), processed_text, flags=re.IGNORECASE)\n\n    tokens = processed_text.split()\n    \n    seen = set()\n    labels = []\n    counts = Counter(tok.lower() for tok in tokens)\n    freqs = []\n\n    for token in tokens:\n        lower_token = token.lower()\n        if lower_token not in seen:\n            seen.add(lower_token)\n            labels.append(token)\n            freqs.append(counts[lower_token])\n\n    fig, ax = plt.subplots()\n    ax.bar(labels, freqs, label='Word Frequency')\n    ax.legend()\n    plt.show()\n\n    return ax",
+  "turns_used": 4,
+  "latency_sec": 8.82,
+  "api_calls": 4,
+  "prompt_tokens": 4679,
+  "output_tokens": 1460,
+  "error_history": []
+}

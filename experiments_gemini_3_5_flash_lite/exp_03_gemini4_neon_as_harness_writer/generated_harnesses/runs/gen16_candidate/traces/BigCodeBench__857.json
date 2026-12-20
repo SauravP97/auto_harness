@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/857",
+  "libs": [
+    "glob",
+    "warnings",
+    "time",
+    "shutil",
+    "os"
+  ],
+  "instruction_prompt": "Transfer files from one directory (SOURCE_DIR) to another (DEST_DIR) based on the specified file extensions (EXTENSIONS). It also issues warnings for files that could not be transferred due to any issues.\nThe function should output with:\n    transferred_files (list): A list containing the names of files that were successfully transferred.\nYou should write self-contained code starting with:\n```\nimport warnings\nimport os\nimport glob\nimport shutil\nimport time\ndef task_func(SOURCE_DIR, DEST_DIR, EXTENSIONS):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import warnings\nimport os\nimport glob\nimport shutil\nimport time\ndef task_func(SOURCE_DIR, DEST_DIR, EXTENSIONS):\n    if not os.path.exists(DEST_DIR):\n        os.makedirs(DEST_DIR)\n    transferred_files = []\n    for ext in EXTENSIONS:\n        pattern = os.path.join(SOURCE_DIR, f\"*.{ext}\")\n        for file_path in glob.glob(pattern):\n            if os.path.isfile(file_path):\n                file_name = os.path.basename(file_path)\n                dest_path = os.path.join(DEST_DIR, file_name)\n                try:\n                    shutil.move(file_path, dest_path)\n                    transferred_files.append(file_name)\n                except Exception:\n                    warnings.warn(f\"Unable to move file {file_name}\")\n    return transferred_files",
+  "turns_used": 2,
+  "latency_sec": 5.3,
+  "api_calls": 2,
+  "prompt_tokens": 1041,
+  "output_tokens": 724,
+  "error_history": []
+}

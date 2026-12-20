@@ -1,0 +1,58 @@
+{
+  "class_name": "IntrospectTestRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Inspect real failures in the archive; add `introspect_libs(row.libs, row.instruction_prompt)` and targeted self-tests + 1 compact traceback repair turn."
+  ],
+  "passed": 5,
+  "total": 15,
+  "score": 0.3333,
+  "avg_api_calls": 3.0,
+  "avg_output_tokens": 1253.4,
+  "avg_latency_sec": 9.31,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/399",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpste94m4n/check.py\", line 50, in test_case_5\n    self.assertIsNotNone(ax.get_legend())  # Check if legend is present\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nAssertionError: unexpectedly None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/955",
+      "error": "        \"Hello_World!\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'Hello_World!' not found in ['hello_world!']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.036s\n\nFAILED (failures=3)"
+    },
+    {
+      "task_id": "BigCodeBench/360",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nAssertionError: {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}} != {'A': {'mean': np.float64(20.0), 'std': np.float64(14.14[83 chars]51)}}\n- {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}}\n+ {'A': {'mean': np.float64(20.0), 'std': np.float64(14.142135623730951)},\n+  'B': {'mean': np.float64(30.0), 'std': np.float64(14.142135623730951)}}\n\n----------------------------------------------------------------------\nRan 6 test"
+    },
+    {
+      "task_id": "BigCodeBench/593",
+      "error": "    mock_plt_show.assert_called()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 946, in assert_called\n    raise AssertionError(msg)\nAssertionError: Expected 'show' to have been called.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.034s\n\nFAILED (failures=3, errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6bpcoj6k/check.py\", line 73, in test_invalid_column\n    with self.assertRaises(KeyError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: KeyError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.176s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6zx4nsbi/check.py\", line 95, in test_exception_handling\n    self.assertTrue(any(\"Unable to move file\" in str(warn.message) for warn in w))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.023s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "error": "    arr, norm_arr, ax = task_func(original)\n                        ~~~~~~~~~^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdx90xxhv/check.py\", line 6, in task_func\n    orig_array = np.array(original, dtype=float)\nValueError: could not convert string to float: 'a'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpf3kb80f6/check.py\", line 87, in test_case_5\n    self.assertTrue(result['Normalized Count'].isna()[0])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true\n\n----------------------------------------------------------------------\nRan 7 tests in 0.098s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "error": "        all(predicate in r for r in results.values() for predicate in predicates)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 12 tests in 0.012s\n\nFAILED (failures=2, errors=8)"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T03:22:20.521919+00:00",
+  "generation": 1,
+  "candidate_name": "gen01_candidate"
+}

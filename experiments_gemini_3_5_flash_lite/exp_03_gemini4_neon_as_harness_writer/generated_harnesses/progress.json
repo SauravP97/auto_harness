@@ -1,0 +1,178 @@
+[
+  {
+    "generation": 0,
+    "candidate_name": "gen00_seed",
+    "class_name": "OneShotHarness",
+    "score": 0.2,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 592.1
+  },
+  {
+    "generation": 0,
+    "candidate_name": "gen00_seed",
+    "class_name": "OneShotHarness",
+    "score": 0.2667,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 626.1
+  },
+  {
+    "generation": 1,
+    "candidate_name": "gen01_candidate",
+    "class_name": "IntrospectTestRepairHarness",
+    "score": 0.3333,
+    "avg_api_calls": 3.0,
+    "avg_output_tokens": 1253.4
+  },
+  {
+    "generation": 2,
+    "candidate_name": "gen02_candidate",
+    "class_name": "SpecContractVerifyRepairHarness",
+    "score": 0.4667,
+    "avg_api_calls": 2.4,
+    "avg_output_tokens": 920.1
+  },
+  {
+    "generation": 3,
+    "candidate_name": "gen03_candidate",
+    "class_name": "DualAuditVerifyRepairHarness",
+    "score": 0.4,
+    "avg_api_calls": 3.2,
+    "avg_output_tokens": 1242.3
+  },
+  {
+    "generation": 4,
+    "candidate_name": "gen04_candidate",
+    "class_name": "ContractGuidedVerifyRepairHarness",
+    "score": 0.6,
+    "avg_api_calls": 2.87,
+    "avg_output_tokens": 1186.3
+  },
+  {
+    "generation": 5,
+    "candidate_name": "gen05_candidate",
+    "class_name": "AuditedContractVerifyRepairHarness",
+    "score": 0.5333,
+    "avg_api_calls": 2.67,
+    "avg_output_tokens": 1123.9
+  },
+  {
+    "generation": 6,
+    "candidate_name": "gen06_candidate",
+    "class_name": "ScopedContractVerifyRepairHarness",
+    "score": 0.8,
+    "avg_api_calls": 2.93,
+    "avg_output_tokens": 1409.4
+  },
+  {
+    "generation": 7,
+    "candidate_name": "gen07_candidate",
+    "class_name": "AuditedScopedContractHarness",
+    "score": 0.8,
+    "avg_api_calls": 2.47,
+    "avg_output_tokens": 1237.3
+  },
+  {
+    "generation": 8,
+    "candidate_name": "gen08_candidate",
+    "class_name": "ContractDiagnosticVerifyRepairHarness",
+    "score": 0.9333,
+    "avg_api_calls": 2.8,
+    "avg_output_tokens": 1303.6
+  },
+  {
+    "generation": 9,
+    "candidate_name": "gen09_candidate",
+    "class_name": "SynthesizedContractVerifyRepairHarness",
+    "score": 0.9333,
+    "avg_api_calls": 2.93,
+    "avg_output_tokens": 1359.3
+  },
+  {
+    "generation": 10,
+    "candidate_name": "gen10_candidate",
+    "class_name": "LeanContractVerifyRepairHarness",
+    "score": 0.9333,
+    "avg_api_calls": 2.93,
+    "avg_output_tokens": 1005.3
+  },
+  {
+    "generation": 11,
+    "candidate_name": "gen11_candidate",
+    "class_name": "ContractEdgeCaseVerifyRepairHarness",
+    "score": 0.8667,
+    "avg_api_calls": 2.93,
+    "avg_output_tokens": 1099.8
+  },
+  {
+    "generation": 12,
+    "candidate_name": "gen12_candidate",
+    "class_name": "SynthesizedLeanAuditHarness",
+    "score": 0.9333,
+    "avg_api_calls": 2.8,
+    "avg_output_tokens": 1046.3
+  },
+  {
+    "generation": 13,
+    "candidate_name": "gen13_candidate",
+    "class_name": "CompactContractAuditRepairHarness",
+    "score": 0.8667,
+    "avg_api_calls": 2.27,
+    "avg_output_tokens": 819.9
+  },
+  {
+    "generation": 14,
+    "candidate_name": "gen14_candidate",
+    "class_name": "AuditedSpecContractVerifyHarness",
+    "score": 0.8667,
+    "avg_api_calls": 2.67,
+    "avg_output_tokens": 932.7
+  },
+  {
+    "generation": 15,
+    "candidate_name": "gen15_candidate",
+    "class_name": "SynthesizedCompactAuditVerifyHarness",
+    "score": 0.8667,
+    "avg_api_calls": 2.8,
+    "avg_output_tokens": 984.9
+  },
+  {
+    "generation": 16,
+    "candidate_name": "gen16_candidate",
+    "class_name": "PrecisionLeanContractHarness",
+    "score": 0.8667,
+    "avg_api_calls": 2.53,
+    "avg_output_tokens": 960.4
+  },
+  {
+    "generation": 17,
+    "candidate_name": "gen17_candidate",
+    "class_name": "ContractStrictVerifyRepairHarness",
+    "score": 0.9333,
+    "avg_api_calls": 2.6,
+    "avg_output_tokens": 1062.4
+  },
+  {
+    "generation": 18,
+    "candidate_name": "gen18_candidate",
+    "class_name": "PrecisionSynthesizedVerifyHarness",
+    "score": 0.9333,
+    "avg_api_calls": 2.33,
+    "avg_output_tokens": 838.4
+  },
+  {
+    "generation": 19,
+    "candidate_name": "gen19_candidate",
+    "class_name": "CompactContractVerifyRepairHarness",
+    "score": 0.8667,
+    "avg_api_calls": 2.27,
+    "avg_output_tokens": 932.8
+  },
+  {
+    "generation": 20,
+    "candidate_name": "gen20_candidate",
+    "class_name": "EdgeContractVerifyRepairHarness",
+    "score": 0.9333,
+    "avg_api_calls": 2.8,
+    "avg_output_tokens": 1071.2
+  }
+]

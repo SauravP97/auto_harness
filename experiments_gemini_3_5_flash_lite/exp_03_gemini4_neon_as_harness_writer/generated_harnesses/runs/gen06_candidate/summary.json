@@ -1,0 +1,30 @@
+{
+  "class_name": "ScopedContractVerifyRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Synthesize the strongest mechanisms across the archive (e.g., API introspection + 2-candidate generation or verification + targeted repair) within the call budget."
+  ],
+  "passed": 12,
+  "total": 15,
+  "score": 0.8,
+  "avg_api_calls": 2.93,
+  "avg_output_tokens": 1409.4,
+  "avg_latency_sec": 9.61,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/955",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8pq4qgy8/check.py\", line 123, in test_case_9\n    self.assertIn(\"test_123\", [label.get_text() for label in ax.get_xticklabels()])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'test_123' not found in ['Test_123', 'is', 'fun.', '#$%!']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.042s\n\nFAILED (failures=5)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "error": " [3]: 1.0 (ACTUAL), 0.5 (DESIRED)\nMax absolute difference among violations: 0.5\nMax relative difference among violations: 1.\n ACTUAL: array([1., 1., 1., 1.])\n DESIRED: array([0.5, 0.5, 0.5, 0.5])\n\n----------------------------------------------------------------------\nRan 5 tests in 0.036s\n\nFAILED (failures=3)"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T03:51:47.778964+00:00",
+  "generation": 6,
+  "candidate_name": "gen06_candidate"
+}

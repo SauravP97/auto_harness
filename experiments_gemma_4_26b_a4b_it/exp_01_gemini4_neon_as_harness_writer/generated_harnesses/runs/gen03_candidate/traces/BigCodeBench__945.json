@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/945",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Generates a time series of sales data starting from a specified date, then use linear regression to forecast future sales based on the provided or generated sales data.\nThe function should output with:\n    A numpy array containing the forecasted future sales for the same number of periods as the input data.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpi7h3dz8k/check.py\", line 85, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=1)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n    \"\"\"\n    Generates a time series of sales data starting from a specified date, \n    then uses linear regression to forecast future sales based on the \n    provided or generated sales data.\n    \"\"\"\n    if sales_data is None:\n        if not isinstance(periods, int) or periods <= 0:\n            raise ValueError(\"periods must be a positive integer\")\n        \n        # Validate start_date and freq by attempting to create a date range\n        try:\n            pd.date_range(start=start_date, periods=periods, freq=freq)\n        except Exception as e:\n            raise ValueError(f\"Invalid start_date or freq provided: {e}\")\n        \n        # Generate a simple linear trend for the input data\n        y = np.linspace(10.0, 10.0 + periods * 2, periods)\n        n = periods\n    else:\n        # Validate provided sales_data and extract as a 1D array\n        if isinstance(sales_data, pd.DataFrame):\n            if sales_data.empty:\n                raise ValueError(\"sales_data DataFrame is empty\")\n            y = sales_data.iloc[:, 0].values\n        elif isinstance(sales_data, pd.Series):\n            if sales_data.empty:\n                raise ValueError(\"sales_data Series is empty\")\n            y = sales_data.values\n        else:\n            y = np.asarray(sales_data)\n            if y.size == 0:\n                raise ValueError(\"sales_data is empty\")\n        \n        n = len(y)\n\n    if n == 0:\n        return np.array([])\n\n    # Prepare the feature matrix X (time indices) for the existing data\n    # sklearn requires X to be a 2D array of shape (n_samples, n_features)\n    X = np.arange(n).reshape(-1, 1)\n    \n    # Fit the Linear Regression model\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Forecast for the same number of periods as the input data\n    # X_future contains the next 'n' time indices\n    X_future = np.arange(n, 2 * n).reshape(-1, 1)\n    forecast = model.predict(X_future)\n    \n    # Ensure the result is a numpy array (model.predict returns a numpy array)\n    return forecast",
+  "turns_used": 2,
+  "latency_sec": 185.3,
+  "api_calls": 2,
+  "prompt_tokens": 1265,
+  "output_tokens": 1213,
+  "error_history": []
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/945",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Generates a time series of sales data starting from a specified date, then use linear regression to forecast future sales based on the provided or generated sales data.\nThe function should output with:\n    A numpy array containing the forecasted future sales for the same number of periods as the input data.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp091tpwvr/check.py\", line 67, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (failures=1)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n    \"\"\"\n    Generates a time series of sales data starting from a specified date, \n    then uses linear regression to forecast future sales based on the \n    provided or generated sales data.\n    \"\"\"\n    if sales_data is None:\n        # Generate a time series of length 'periods' starting from 'start_date'\n        dates = pd.date_range(start=start_date, periods=periods, freq=freq)\n        # Create a simple linear trend for the generated sales data\n        sales_values = np.linspace(10, 100, periods)\n        sales_series = pd.Series(sales_values, index=dates)\n    else:\n        # Use the provided sales data\n        sales_series = pd.Series(sales_data)\n\n    # Determine the number of input periods\n    n_input = len(sales_series)\n    \n    if n_input == 0:\n        return np.array([])\n\n    # Prepare the training data (X as the time index, y as the sales values)\n    X_train = np.arange(n_input).reshape(-1, 1)\n    y_train = sales_series.values\n\n    # Initialize and fit the linear regression model\n    model = LinearRegression()\n    model.fit(X_train, y_train)\n\n    # Forecast for the same number of periods as the input data\n    # The forecast period begins immediately after the training period\n    X_forecast = np.arange(n_input, 2 * n_input).reshape(-1, 1)\n    forecasted_sales = model.predict(X_forecast)\n\n    return forecasted_sales",
+  "turns_used": 2,
+  "latency_sec": 287.25,
+  "api_calls": 2,
+  "prompt_tokens": 1257,
+  "output_tokens": 1501,
+  "error_history": []
+}

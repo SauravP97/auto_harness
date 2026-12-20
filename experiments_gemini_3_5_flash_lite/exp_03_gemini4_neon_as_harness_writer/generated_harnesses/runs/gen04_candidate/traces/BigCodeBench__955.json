@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"Hello_World!\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'Hello_World!' not found in ['hello_world!']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.030s\n\nFAILED (failures=2, errors=1)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    if not text or not text.strip() or not mystrings:\n        raise ValueError(\"The input text or mystrings cannot be empty.\")\n    \n    # Process mystrings to replace spaces with underscores, case-insensitive\n    processed_targets = []\n    for s in mystrings:\n        modified = re.sub(r'\\s+', '_', s)\n        processed_targets.append(modified)\n    \n    # Replace targets in text case-insensitively\n    current_text = text\n    for target, modified in zip(mystrings, processed_targets):\n        if not target:\n            continue\n        pattern = re.escape(target)\n        current_text = re.sub(pattern, modified, current_text, flags=re.IGNORECASE)\n    \n    # Split text into words to find frequencies\n    words = re.findall(r'\\S+', current_text)\n    \n    if not words:\n        fig, ax = plt.subplots()\n        plt.show()\n        return ax\n        \n    # Count frequencies preserving order of appearance for unique words (case-insensitive)\n    counts = Counter()\n    unique_words_order = []\n    for w in words:\n        w_lower = w.lower()\n        if w_lower not in counts:\n            unique_words_order.append(w_lower)\n        counts[w_lower] += 1\n        \n    frequencies = [counts[w] for w in unique_words_order]\n    \n    fig, ax = plt.subplots()\n    ax.bar(unique_words_order, frequencies)\n    plt.show()\n    return ax",
+  "turns_used": 4,
+  "latency_sec": 11.3,
+  "api_calls": 4,
+  "prompt_tokens": 4941,
+  "output_tokens": 1581,
+  "error_history": []
+}

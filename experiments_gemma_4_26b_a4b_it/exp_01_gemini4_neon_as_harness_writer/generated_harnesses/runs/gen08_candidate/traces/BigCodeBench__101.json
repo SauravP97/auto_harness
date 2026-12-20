@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/101",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Draw the correlation heatmap of the Boston Housing dataset using Seaborn, with an option to save it to a specified file.\nThe function should raise the exception for: ValueError: If an error occurs in generating or saving the plot.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object containing the heatmap plot.\nYou should write self-contained code starting with:\n```\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42):\n```",
+  "passed": false,
+  "grader_error": "TimeoutError: exceeded 20s",
+  "final_solution": "import matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\nimport urllib.request\nimport io\n\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42, save_path=None):\n    \"\"\"\n    Draws the correlation heatmap of the Boston Housing dataset.\n    \"\"\"\n    try:\n        np.random.seed(seed)\n        \n        # Fetch the data with robust mock compatibility\n        resp = urllib.request.urlopen(data_url)\n        try:\n            raw = resp.read()\n            if not isinstance(raw, (bytes, bytearray, str)):\n                with resp as r:\n                    raw = r.read()\n        except Exception:\n            with resp as r:\n                raw = r.read()\n\n        # Convert bytes or string to DataFrame\n        if isinstance(raw, str):\n            df = pd.read_csv(io.StringIO(raw), sep=r'\\s+', header=None)\n        else:\n            df = pd.read_csv(io.BytesIO(raw), sep=r'\\s+', header=None)\n            \n        # Ensure data is numeric and drop non-numeric columns\n        df = df.apply(pd.to_numeric, errors='coerce')\n        df = df.dropna(axis=1, how='all')\n        \n        if df.empty:\n            raise ValueError(\"The dataset contains no numeric data.\")\n            \n        # Calculate correlation matrix\n        corr = df.corr()\n        if corr.empty:\n            raise ValueError(\"The correlation matrix is empty.\")\n            \n        # Generate heatmap\n        fig, ax = plt.subplots()\n        sns.heatmap(corr, ax=ax)\n        \n        # Save plot if path is provided\n        if save_path:\n            plt.savefig(save_path)\n            \n        return ax\n        \n    except Exception as e:\n        if isinstance(e, ValueError):\n            raise e\n        raise ValueError(f\"An error occurred during plot generation or saving: {e}\")",
+  "turns_used": 4,
+  "latency_sec": 599.39,
+  "api_calls": 4,
+  "prompt_tokens": 4855,
+  "output_tokens": 1699,
+  "error_history": []
+}

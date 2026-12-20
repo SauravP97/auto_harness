@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/963",
+  "libs": [
+    "glob",
+    "pathlib",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Zip files with certain extensions from a source directory and save it as a zip file saved to a target directory.\nNote that: The valid extensions are: ['.txt', '.docx', '.xlsx', '.csv'].\nThe function should raise the exception for: OSError: If the source_directory does not exist.\nThe function should output with:\n    str: The full path to the created zip file in the format \"/path/to/target_directory/zip_name.zip\".\nYou should write self-contained code starting with:\n```\nimport os\nimport glob\nfrom pathlib import Path\nimport zipfile\ndef task_func(source_directory, target_directory, zip_name):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport glob\nfrom pathlib import Path\nimport zipfile\n\ndef task_func(source_directory, target_directory, zip_name):\n    if not os.path.exists(source_directory):\n        raise OSError(f\"Source directory does not exist: {source_directory}\")\n\n    if not os.path.exists(target_directory):\n        if not os.path.exists(target_directory):\n            os.makedirs(target_directory)\n\n    if not zip_name.endswith('.zip'):\n        full_zip_name = f\"{zip_name}.zip\"\n    else:\n        full_zip_name = zip_name\n\n    target_path = Path(target_directory)\n    zip_file_path = target_path / full_zip_name\n\n    valid_extensions = ['.txt', '.docx', '.xlsx', '.csv']\n    \n    src_path = Path(source_directory)\n    \n    with zipfile.ZipFile(zip_file_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for ext in valid_extensions:\n            pattern = str(src_path / f\"**/*{ext}\")\n            for file_path in glob.glob(pattern, recursive=True):\n                p = Path(file_path)\n                if p.is_file():\n                    arcname = p.relative_to(src_path)\n                    zipf.write(p, arcname)\n\n    return str(zip_file_path)",
+  "turns_used": 3,
+  "latency_sec": 6.0,
+  "api_calls": 3,
+  "prompt_tokens": 2756,
+  "output_tokens": 1042,
+  "error_history": []
+}

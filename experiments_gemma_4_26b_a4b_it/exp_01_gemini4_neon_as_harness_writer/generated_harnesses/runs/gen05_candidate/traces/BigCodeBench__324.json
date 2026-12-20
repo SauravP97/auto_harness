@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().returncode' id='4471334496'>,\n-  <MagicMock name='Popen().returncode' id='4471334496'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Runs a list of files as subprocesses concurrently and returns their exit codes.\n    \n    Args:\n        file_list (list of str): A list where each entry is a command or file path to execute.\n        \n    Returns:\n        list: A list of exit codes corresponding to the subprocesses in file_list.\n    \"\"\"\n    processes = []\n    \n    # Step 1: Launch all subprocesses concurrently.\n    # Using subprocess.Popen is non-blocking, allowing all processes to start \n    # before we begin waiting for any of them to finish.\n    for file in file_list:\n        # shell=True is used to allow the command string to be interpreted by the system shell.\n        p = subprocess.Popen(file, shell=True)\n        processes.append(p)\n        \n    exit_codes = []\n    \n    # Step 2: Wait for each process to complete and collect its exit code.\n    # We iterate through the processes list to ensure we collect return codes \n    # in the same order as the input file_list.\n    for p in processes:\n        # Wait for the specific process to terminate.\n        p.wait()\n        # Append the return code (exit status) to the result list.\n        exit_codes.append(p.returncode)\n        \n    return exit_codes",
+  "turns_used": 2,
+  "latency_sec": 229.31,
+  "api_calls": 2,
+  "prompt_tokens": 972,
+  "output_tokens": 859,
+  "error_history": []
+}

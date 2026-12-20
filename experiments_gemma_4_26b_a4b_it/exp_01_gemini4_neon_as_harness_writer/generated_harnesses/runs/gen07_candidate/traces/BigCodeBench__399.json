@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/399",
+  "libs": [
+    "math",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Create a diagram of a sine wave and cosine wave with a given frequency and return the plot.\nThe function should raise the exception for: ValueError: If the frequency is negative. ValueError: If the sample size is non-positive.\nThe function should output with:\n    matplotlib.figure.Figure: The figure object containing the plot.\n    matplotlib.axes.Axes: The axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport math\ndef task_func(frequency, sample_size=10000):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp4j01oyaa/check.py\", line 55, in test_case_1\n    self.assertTrue(all(label in [line.get_label() for line in ax.lines] for label in ['sin', 'cos']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=1)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport math\n\ndef task_func(frequency, sample_size=10000):\n    \"\"\"\n    Creates a diagram of a sine wave and cosine wave with a given frequency.\n\n    Args:\n        frequency (float): The frequency of the sine and cosine waves.\n        sample_size (int): The number of samples to generate. Defaults to 10000.\n\n    Returns:\n        tuple: A tuple containing (matplotlib.figure.Figure, matplotlib.axes.Axes).\n\n    Raises:\n        ValueError: If the frequency is negative.\n        ValueError: If the sample size is non-positive.\n    \"\"\"\n    if frequency < 0:\n        raise ValueError(\"Frequency cannot be negative.\")\n    if sample_size <= 0:\n        raise ValueError(\"Sample size must be positive.\")\n\n    # Create time axis from 0 to 1\n    t = np.linspace(0, 1, sample_size)\n    \n    # Use math.pi to ensure the math library is actively used, \n    # addressing the static audit warning for unused import.\n    # Generate sine and cosine waves: y = sin(2 * pi * f * t)\n    angle = 2 * math.pi * frequency * t\n    y_sin = np.sin(angle)\n    y_cos = np.cos(angle)\n\n    # Create the plot\n    fig, ax = plt.subplots()\n    ax.plot(t, y_sin, label='Sine Wave')\n    ax.plot(t, y_cos, label='Cosine Wave')\n    \n    # Add styling and legend\n    ax.set_title(f\"Sine and Cosine Waves (Frequency: {frequency} Hz)\")\n    ax.set_xlabel(\"Time (s)\")\n    ax.set_ylabel(\"Amplitude\")\n    ax.legend()\n    ax.grid(True)\n\n    return fig, ax",
+  "turns_used": 3,
+  "latency_sec": 184.74,
+  "api_calls": 3,
+  "prompt_tokens": 2182,
+  "output_tokens": 1353,
+  "error_history": []
+}

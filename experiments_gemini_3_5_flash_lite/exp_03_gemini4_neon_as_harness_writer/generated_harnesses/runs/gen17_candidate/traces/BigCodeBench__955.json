@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    if not text:\n        raise ValueError(\"Input text is empty.\")\n    \n    modified_text = text\n    for t in mystrings:\n        modified_text = re.sub(\n            re.escape(t), \n            lambda _: re.sub(r'\\s+', '_', t), \n            modified_text, \n            flags=re.IGNORECASE\n        )\n    \n    tokens = modified_text.split()\n    \n    counts = Counter()\n    first_seen = {}\n    for token in tokens:\n        lower_token = token.lower()\n        if lower_token not in first_seen:\n            first_seen[lower_token] = token\n        counts[lower_token] += 1\n        \n    unique_keys = []\n    frequencies = []\n    for token in tokens:\n        lower_token = token.lower()\n        if lower_token not in unique_keys:\n            unique_keys.append(lower_token)\n            frequencies.append(counts[lower_token])\n            \n    labels = [first_seen[k] for k in unique_keys]\n    \n    fig, ax = plt.subplots()\n    ax.bar(labels, frequencies, label='Frequency')\n    ax.legend()\n    plt.show()\n    return ax",
+  "turns_used": 4,
+  "latency_sec": 11.04,
+  "api_calls": 4,
+  "prompt_tokens": 4585,
+  "output_tokens": 1263,
+  "error_history": []
+}

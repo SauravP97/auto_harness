@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "1\n0\n\n- [1, 1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport threading\nimport time\n\ndef task_func(file_list):\n    \"\"\"\n    Runs a list of files/commands as subprocesses simultaneously and returns their exit codes.\n    \n    Args:\n        file_list (list): A list where each element is a command (string) or a list of arguments.\n        \n    Returns:\n        list: A list of exit codes corresponding to each subprocess in file_list.\n    \"\"\"\n    # Initialize a list to store exit codes, same size as file_list\n    exit_codes = [0] * len(file_list)\n    \n    def worker(cmd, index):\n        \"\"\"\n        Worker function for each thread to run a subprocess.\n        \"\"\"\n        try:\n            # If cmd is a string, we use shell=True to allow the shell to interpret it.\n            # If cmd is a list, shell=False is standard for subprocess.run.\n            use_shell = isinstance(cmd, str)\n            result = subprocess.run(cmd, shell=use_shell)\n            exit_codes[index] = result.returncode\n        except Exception:\n            # In case of an error starting the subprocess (e.g., FileNotFoundError), \n            # we assign a non-zero exit code.\n            exit_codes[index] = 1\n\n    threads = []\n    # Create and start a thread for each command in the file_list\n    for i, cmd in enumerate(file_list):\n        t = threading.Thread(target=worker, args=(cmd, i))\n        threads.append(t)\n        t.start()\n\n    # Wait for all threads to complete\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 3,
+  "latency_sec": 469.78,
+  "api_calls": 3,
+  "prompt_tokens": 2551,
+  "output_tokens": 1271,
+  "error_history": []
+}

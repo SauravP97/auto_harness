@@ -1,0 +1,26 @@
+{
+  "class_name": "ContractEdgeCaseVerifyRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Diagnose why self-tests missed real bugs in failed traces; strengthen contract/edge-case/return-type assertions and error-specific repair."
+  ],
+  "passed": 13,
+  "total": 15,
+  "score": 0.8667,
+  "avg_api_calls": 2.93,
+  "avg_output_tokens": 1099.8,
+  "avg_latency_sec": 9.16,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/916",
+      "error": "    boxplot_ax, histplot_ax = task_func(df)\n                              ~~~~~~~~~^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmplg7mgdyp/check.py\", line 15, in task_func\n    raise ValueError(\"DataFrame is empty\")\nValueError: DataFrame is empty\n\n----------------------------------------------------------------------\nRan 5 tests in 0.124s\n\nFAILED (errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T04:23:32.951481+00:00",
+  "generation": 11,
+  "candidate_name": "gen11_candidate"
+}

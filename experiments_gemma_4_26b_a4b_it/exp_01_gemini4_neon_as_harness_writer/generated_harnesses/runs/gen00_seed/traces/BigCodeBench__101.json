@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/101",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Draw the correlation heatmap of the Boston Housing dataset using Seaborn, with an option to save it to a specified file.\nThe function should raise the exception for: ValueError: If an error occurs in generating or saving the plot.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object containing the heatmap plot.\nYou should write self-contained code starting with:\n```\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42):\n```",
+  "passed": false,
+  "grader_error": "TimeoutError: exceeded 20s",
+  "final_solution": "import matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\n\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42, save_path=None):\n    \"\"\"\n    Draws a correlation heatmap of the Boston Housing dataset using Seaborn.\n    \n    Args:\n        data_url (str): The URL to the Boston Housing dataset.\n        seed (int): Random seed for reproducibility.\n        save_path (str, optional): The file path to save the generated plot.\n        \n    Returns:\n        matplotlib.axes.Axes: The Axes object containing the heatmap plot.\n        \n    Raises:\n        ValueError: If an error occurs in generating or saving the plot.\n    \"\"\"\n    try:\n        # Set the seed for reproducibility\n        np.random.seed(seed)\n        \n        # The Boston dataset at the provided URL contains 22 lines of header/description\n        # followed by data columns. We use sep='\\s+' to handle varying whitespace.\n        df = pd.read_csv(data_url, sep='\\s+', skiprows=22, header=None)\n        \n        # Define the columns for the Boston Housing dataset\n        columns = [\n            'CRIM', 'ZN', 'INDUS', 'CHAS', 'NOX', 'RM', 'AGE', \n            'DIS', 'RAD', 'TAX', 'PTRATIO', 'B', 'LSTAT', 'MEDV'\n        ]\n        \n        # If the data has 14 columns, assign the standard names\n        if df.shape[1] == 14:\n            df.columns = columns\n            \n        # Calculate the correlation matrix\n        corr_matrix = df.corr()\n        \n        # Initialize the figure and axes\n        fig, ax = plt.subplots(figsize=(12, 10))\n        \n        # Draw the heatmap\n        sns.heatmap(corr_matrix, annot=True, cmap='coolwarm', fmt=\".2f\", ax=ax)\n        \n        # If a save path is provided, save the figure\n        if save_path:\n            plt.savefig(save_path)\n            \n        return ax\n        \n    except Exception:\n        # Raise the specific error as requested\n        raise ValueError(\"If an error occurs in generating or saving the plot.\")",
+  "turns_used": 1,
+  "latency_sec": 172.49,
+  "api_calls": 1,
+  "prompt_tokens": 168,
+  "output_tokens": 537,
+  "error_history": []
+}

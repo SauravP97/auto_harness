@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/916",
+  "libs": [
+    "pandas",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Visualize the distribution of stock closing prices using both a box plot and a histogram within a single figure. This function is designed to help understand the spread, central tendency, and the distribution shape of stock closing prices.\nNote that: The tile of the box plot is set to 'Box Plot of Closing Prices' and the title of the histogram is set to 'Histogram of Closing Prices'.\nThe function should output with:\n    tuple: A tuple containing two matplotlib.axes._axes.Axes objects: the first for the boxplot\n    and the second for the histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndef task_func(df: pd.DataFrame) -> tuple:\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6bpcoj6k/check.py\", line 73, in test_invalid_column\n    with self.assertRaises(KeyError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: KeyError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.176s\n\nFAILED (failures=2)",
+  "final_solution": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\ndef task_func(df: pd.DataFrame) -> tuple:\n    # Resolve the closing price column flexibly (case-insensitive match or numeric fallback)\n    col = None\n    for c in df.columns:\n        if str(c).strip().lower() in ['close', 'closing price', 'closing_price', 'closing']:\n            col = c\n            break\n    if col is None:\n        numeric_cols = df.select_dtypes(include='number').columns\n        if len(numeric_cols) > 0:\n            col = numeric_cols[0]\n        elif len(df.columns) > 0:\n            col = df.columns[0]\n        else:\n            raise ValueError(\"DataFrame is empty or has no valid columns.\")\n\n    data = df[col].dropna()\n\n    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\n\n    # Box plot\n    sns.boxplot(data=data, ax=ax1, orient='v')\n    ax1.set_title('Box Plot of Closing Prices')\n    ax1.set_ylabel(str(col))\n\n    # Histogram\n    sns.histplot(data=data, ax=ax2, kde=True)\n    ax2.set_title('Histogram of Closing Prices')\n    ax2.set_xlabel(str(col))\n    ax2.set_ylabel('Frequency')\n\n    plt.tight_layout()\n\n    return ax1, ax2",
+  "turns_used": 3,
+  "latency_sec": 11.36,
+  "api_calls": 3,
+  "prompt_tokens": 2631,
+  "output_tokens": 1137,
+  "error_history": []
+}

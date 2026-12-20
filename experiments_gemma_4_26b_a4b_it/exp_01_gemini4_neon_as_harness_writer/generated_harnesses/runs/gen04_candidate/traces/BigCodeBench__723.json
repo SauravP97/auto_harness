@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrapes text data (prioritizing <p> tags) from the given URL \n    and saves it to a CSV file.\n    \"\"\"\n    # Fetch the HTML content from the URL\n    with urllib.request.urlopen(url) as response:\n        html_content = response.read()\n    \n    soup = BeautifulSoup(html_content, 'html.parser')\n    \n    # Extract text content from all <p> tags\n    scraped_data = [p.get_text(strip=True) for p in soup.find_all('p') if p.get_text(strip=True)]\n    \n    # Fallback: if no <p> tags are found, scrape all visible text in the body\n    if not scraped_data:\n        body = soup.find('body')\n        text_content = body.get_text(separator=' ', strip=True) if body else soup.get_text(separator=' ', strip=True)\n        if text_content:\n            scraped_data = [text_content]\n            \n    # Save the collected data to the specified CSV file\n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerow(['content'])  # Write a header row\n        for item in scraped_data:\n            writer.writerow([item])\n            \n    return CSV_FILE_PATH",
+  "turns_used": 2,
+  "latency_sec": 241.26,
+  "api_calls": 2,
+  "prompt_tokens": 1236,
+  "output_tokens": 1369,
+  "error_history": []
+}

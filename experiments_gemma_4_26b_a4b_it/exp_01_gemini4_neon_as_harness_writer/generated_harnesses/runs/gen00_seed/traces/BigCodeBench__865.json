@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/865",
+  "libs": [
+    "pandas",
+    "numpy",
+    "scipy",
+    "sklearn"
+  ],
+  "instruction_prompt": "This function takes a list of tuples containing elements and their respective counts and weights. It normalizes the counts using z-score normalization and the weights using min-max scaling. Finally, it returns a pandas DataFrame with the items, normalized counts, and normalized weights.\nThe function should output with:\n    DataFrame: A pandas DataFrame with three columns: 'Item', 'Normalized Count', and 'Normalized Weight'.\n    Each row corresponds to an entry from the input data.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom scipy.stats import zscore\nfrom sklearn.preprocessing import MinMaxScaler\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    content, columns = _finalize_columns_and_data(arr, columns, dtype)\n                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/internals/construction.py\", line 969, in _finalize_columns_and_data\n    raise ValueError(err) from err\nValueError: 3 columns passed, passed data had 4 columns\n\n----------------------------------------------------------------------\nRan 7 tests in 0.120s\n\nFAILED (errors=1)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom scipy.stats import zscore\nfrom sklearn.preprocessing import MinMaxScaler\n\ndef task_func(data):\n    \"\"\"\n    Normalizes counts using z-score normalization and weights using min-max scaling,\n    returning a pandas DataFrame.\n\n    Args:\n        data (list of tuples): A list of tuples where each tuple contains (item, count, weight).\n\n    Returns:\n        pd.DataFrame: A DataFrame with columns 'Item', 'Normalized Count', and 'Normalized Weight'.\n    \"\"\"\n    # Convert the input list of tuples into a pandas DataFrame\n    df = pd.DataFrame(data, columns=['Item', 'Count', 'Weight'])\n\n    # Apply Z-score normalization to the 'Count' column\n    # zscore handles the calculation of (x - mean) / std\n    df['Normalized Count'] = zscore(df['Count'])\n\n    # Apply Min-Max scaling to the 'Weight' column\n    # MinMaxScaler expects a 2D array, so we reshape the column\n    scaler = MinMaxScaler()\n    weights_reshaped = df['Weight'].values.reshape(-1, 1)\n    df['Normalized Weight'] = scaler.fit_transform(weights_reshaped)\n\n    # Select and return only the required columns\n    result_df = df[['Item', 'Normalized Count', 'Normalized Weight']]\n    \n    return result_df",
+  "turns_used": 1,
+  "latency_sec": 46.11,
+  "api_calls": 1,
+  "prompt_tokens": 176,
+  "output_tokens": 310,
+  "error_history": []
+}

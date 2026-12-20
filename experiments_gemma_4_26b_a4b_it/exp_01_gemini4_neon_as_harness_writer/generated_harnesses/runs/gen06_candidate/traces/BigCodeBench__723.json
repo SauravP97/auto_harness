@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrapes text content from all elements in the given URL and saves them to a CSV file.\n    The CSV contains the name of the tag and the text content found within it.\n    \n    Args:\n        url (str): The URL to scrape data from.\n        \n    Returns:\n        str: The path of the CSV file where the scraped data is saved.\n    \"\"\"\n    # Fetch the HTML content with a timeout for the network call\n    with urllib.request.urlopen(url, timeout=10) as response:\n        html_content = response.read()\n\n    # Parse the HTML using BeautifulSoup\n    soup = BeautifulSoup(html_content, 'html.parser')\n    \n    # Prepare data: extract the tag name and the text content from all text nodes\n    scraped_data = []\n    # We use string=True to find all text nodes (NavigableString objects)\n    for text_node in soup.find_all(string=True):\n        content = text_node.strip()\n        if content:\n            # Get the name of the tag that contains this text node\n            parent = text_node.parent\n            tag_name = parent.name if parent else 'unknown'\n            scraped_data.append([tag_name, content])\n        \n    # Write the scraped data to the specified CSV file\n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        # Define headers for the CSV\n        writer.writerow(['tag', 'text'])\n        # Write the extracted rows\n        writer.writerows(scraped_data)\n        \n    return CSV_FILE_PATH",
+  "turns_used": 3,
+  "latency_sec": 366.49,
+  "api_calls": 3,
+  "prompt_tokens": 3276,
+  "output_tokens": 1880,
+  "error_history": []
+}

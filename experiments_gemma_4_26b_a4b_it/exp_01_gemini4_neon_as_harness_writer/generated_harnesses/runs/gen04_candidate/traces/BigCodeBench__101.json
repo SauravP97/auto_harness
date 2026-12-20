@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/101",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Draw the correlation heatmap of the Boston Housing dataset using Seaborn, with an option to save it to a specified file.\nThe function should raise the exception for: ValueError: If an error occurs in generating or saving the plot.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object containing the heatmap plot.\nYou should write self-contained code starting with:\n```\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42):\n```",
+  "passed": false,
+  "grader_error": "TimeoutError: exceeded 20s",
+  "final_solution": "import matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\n\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42):\n    \"\"\"\n    Draws the correlation heatmap of the Boston Housing dataset using Seaborn.\n    \"\"\"\n    try:\n        # Set the seed for reproducibility\n        np.random.seed(seed)\n        \n        # Load the dataset from the URL or file path\n        # The Boston dataset from the specified URL is a space-separated file.\n        df = pd.read_csv(data_url, sep='\\s+', header=None)\n        \n        # Ensure all data is numeric to calculate correlation\n        df = df.apply(pd.to_numeric, errors='coerce')\n        \n        # If loading failed or data is not numeric, calculate correlation might fail or be invalid\n        if df.isnull().values.any():\n            df = df.dropna()\n            \n        if df.empty:\n            raise ValueError(\"No valid numeric data found in the dataset.\")\n            \n        # Calculate the correlation matrix\n        corr_matrix = df.corr()\n        \n        # Create the plot\n        fig, ax = plt.subplots()\n        sns.heatmap(corr_matrix, ax=ax)\n        \n        return ax\n    except Exception as e:\n        # Raise ValueError as explicitly required by the prompt if any error occurs\n        raise ValueError(f\"An error occurred in generating or saving the plot: {e}\")",
+  "turns_used": 2,
+  "latency_sec": 280.27,
+  "api_calls": 2,
+  "prompt_tokens": 1258,
+  "output_tokens": 1143,
+  "error_history": []
+}

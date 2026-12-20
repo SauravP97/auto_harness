@@ -1,0 +1,66 @@
+{
+  "class_name": "IntrospectVerifyRepairHarness",
+  "target_model": "gemma-4-26b-a4b-it",
+  "goals": [
+    "Inspect real failures in the archive; add `introspect_libs(row.libs, row.instruction_prompt)` and targeted self-tests + 1 compact traceback repair turn."
+  ],
+  "passed": 3,
+  "total": 15,
+  "score": 0.2,
+  "avg_api_calls": 2.0,
+  "avg_output_tokens": 1224.4,
+  "avg_latency_sec": 216.66,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/108",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpe2nlbbr3/check.py\", line 68, in test_return_type\n    self.fail(f\"Unexpected ValueError raised: {e}\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Unexpected ValueError raised: The DataFrame index must be a DatetimeIndex.\n\n----------------------------------------------------------------------\nRan 11 tests in 0.010s\n\nFAILED (failures=1, errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/100",
+      "error": "First differing element 0:\n81\n0.6394267984578837\n\nDiff is 912 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 6 tests in 0.026s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/101",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/583",
+      "error": "                         ~~~~~~~~~^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbohvqz8q/check.py\", line 14, in task_func\n    pubkey, privkey = rsa.generate_keypair(1024)\n                      ^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'rsa' has no attribute 'generate_keypair'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.001s\n\nFAILED (errors=6)"
+    },
+    {
+      "task_id": "BigCodeBench/945",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp129liic6/check.py\", line 61, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "error": "-1\n0\n\n- [-1, -1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/399",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpge6pyykw/check.py\", line 35, in test_case_1\n    self.assertTrue(all(label in [line.get_label() for line in ax.lines] for label in ['sin', 'cos']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/942",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Sales Report by Category' != 'Category-wise Sales Trends'\n- Sales Report by Category\n+ Category-wise Sales Trends\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.050s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "error": "    result = task_func('Check this out: https://www.google.com')\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp76_sllw5/check.py\", line 22, in task_func\n    if not response.ok:\n           ^^^^^^^^^^^\nAttributeError: 'MockResponse' object has no attribute 'ok'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nFAILED (errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/952",
+      "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9j86pu78/check.py\", line 94, in test_case_9\n    self.assertSetEqual(set(df[\"Task Name\"]), {\"Task_One\", \"Task_Two\"})\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Items in the second set but not the first:\n'Task_Two'\n\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nFAILED (failures=2, errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/501",
+      "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T16:12:30.142739+00:00",
+  "generation": 4,
+  "candidate_name": "gen04_candidate"
+}

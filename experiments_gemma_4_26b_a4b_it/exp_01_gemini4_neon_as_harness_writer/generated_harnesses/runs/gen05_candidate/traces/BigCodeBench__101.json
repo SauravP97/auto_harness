@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/101",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Draw the correlation heatmap of the Boston Housing dataset using Seaborn, with an option to save it to a specified file.\nThe function should raise the exception for: ValueError: If an error occurs in generating or saving the plot.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object containing the heatmap plot.\nYou should write self-contained code starting with:\n```\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42):\n```",
+  "passed": false,
+  "grader_error": "TimeoutError: exceeded 20s",
+  "final_solution": "import matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\n\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42, save_path=None):\n    \"\"\"\n    Draws a correlation heatmap of the Boston Housing dataset using Seaborn.\n\n    Args:\n        data_url (str): The URL to the Boston Housing dataset.\n        seed (int): Random seed for reproducibility.\n        save_path (str, optional): The file path where the plot should be saved.\n\n    Returns:\n        matplotlib.axes.Axes: The Axes object containing the heatmap plot.\n\n    Raises:\n        ValueError: If an error occurs in generating or saving the plot.\n    \"\"\"\n    try:\n        # Set the random seed for reproducibility\n        np.random.seed(seed)\n\n        # Load the dataset. The Boston dataset is typically whitespace-separated.\n        # We use sep=r'\\s+' to handle any whitespace delimiters.\n        df = pd.read_csv(data_url, sep=r'\\s+', header=None)\n\n        # Calculate the correlation matrix of the dataset\n        corr_matrix = df.corr()\n\n        # Create a figure and axes object for plotting\n        fig, ax = plt.subplots()\n\n        # Draw the correlation heatmap using Seaborn on the specified axes\n        sns.heatmap(corr_matrix, ax=ax)\n\n        # If a save path is provided, save the plot to that location\n        if save_path is not None:\n            plt.savefig(save_path)\n\n        return ax\n\n    except Exception as e:\n        # Catch any exception (data loading, correlation calculation, plotting, or saving)\n        # and raise it as a ValueError as per the task requirement.\n        raise ValueError(str(e))",
+  "turns_used": 3,
+  "latency_sec": 491.13,
+  "api_calls": 3,
+  "prompt_tokens": 2721,
+  "output_tokens": 1349,
+  "error_history": []
+}

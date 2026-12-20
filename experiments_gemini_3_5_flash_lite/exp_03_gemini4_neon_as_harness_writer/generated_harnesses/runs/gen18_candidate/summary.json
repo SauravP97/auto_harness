@@ -1,0 +1,22 @@
+{
+  "class_name": "PrecisionSynthesizedVerifyHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Synthesize the strongest mechanisms across the archive (e.g., API introspection + 2-candidate generation or verification + targeted repair) within the call budget."
+  ],
+  "passed": 14,
+  "total": 15,
+  "score": 0.9333,
+  "avg_api_calls": 2.33,
+  "avg_output_tokens": 838.4,
+  "avg_latency_sec": 7.02,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T05:16:04.658437+00:00",
+  "generation": 18,
+  "candidate_name": "gen18_candidate"
+}

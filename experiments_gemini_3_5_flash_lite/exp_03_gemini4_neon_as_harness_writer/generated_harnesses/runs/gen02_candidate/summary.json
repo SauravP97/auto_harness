@@ -1,0 +1,50 @@
+{
+  "class_name": "SpecContractVerifyRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Diagnose why self-tests missed real bugs in failed traces; strengthen contract/edge-case/return-type assertions and error-specific repair."
+  ],
+  "passed": 7,
+  "total": 15,
+  "score": 0.4667,
+  "avg_api_calls": 2.4,
+  "avg_output_tokens": 920.1,
+  "avg_latency_sec": 7.4,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/399",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbzpdlj16/check.py\", line 34, in test_case_1\n    self.assertTrue(all(label in [line.get_label() for line in ax.lines] for label in ['sin', 'cos']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/955",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpjn5ibh0l/check.py\", line 89, in test_case_9\n    self.assertIn(\"test_123\", [label.get_text() for label in ax.get_xticklabels()])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'test_123' not found in ['Test', '123', 'is', 'fun.', '#$%!']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.038s\n\nFAILED (failures=6)"
+    },
+    {
+      "task_id": "BigCodeBench/360",
+      "error": "First extra element 2:\nnp.float64(10.0)\n\n- [np.float64(20.0), np.float64(30.0), np.float64(10.0), np.float64(10.0)]\n+ [20, 30]\n\n----------------------------------------------------------------------\nRan 6 tests in 0.147s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/593",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpkc5f3u6_/check.py\", line 79, in test_empty_dataframe_on_zero_hours\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'Traffic Data Over Time'}, xlabel='Time', ylabel='Vehicle Count'> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.036s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "error": "    boxplot_ax, histplot_ax = task_func(df)\n                              ~~~~~~~~~^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfrfmq4ec/check.py\", line 12, in task_func\n    raise KeyError(\"No closing price column found in DataFrame.\")\nKeyError: 'No closing price column found in DataFrame.'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9jee70_q/check.py\", line 83, in test_exception_handling\n    self.assertTrue(any(\"Unable to move file\" in str(warn.message) for warn in w))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdvrs95mq/check.py\", line 159, in test_invalid_predicates\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 12 tests in 0.014s\n\nFAILED (failures=1, errors=9)"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T03:28:44.054985+00:00",
+  "generation": 2,
+  "candidate_name": "gen02_candidate"
+}

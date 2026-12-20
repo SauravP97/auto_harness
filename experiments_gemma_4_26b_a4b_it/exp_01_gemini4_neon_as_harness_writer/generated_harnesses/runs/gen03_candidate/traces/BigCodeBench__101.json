@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/101",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Draw the correlation heatmap of the Boston Housing dataset using Seaborn, with an option to save it to a specified file.\nThe function should raise the exception for: ValueError: If an error occurs in generating or saving the plot.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object containing the heatmap plot.\nYou should write self-contained code starting with:\n```\nimport matplotlib.pyplot as plt\nimport pandas as pd\nimport seaborn as sns\nimport numpy as np\ndef task_func(data_url=\"http://lib.stat.cmu.edu/datasets/boston\", seed=42):\n```",
+  "passed": false,
+  "grader_error": "HarnessCrash: AttributeError: 'TaskTrace' object has no attribute 'errors'",
+  "final_solution": "",
+  "turns_used": 0,
+  "latency_sec": 0.0,
+  "api_calls": 0,
+  "prompt_tokens": 0,
+  "output_tokens": 0,
+  "error_history": [
+    "AttributeError: 'TaskTrace' object has no attribute 'errors'"
+  ]
+}

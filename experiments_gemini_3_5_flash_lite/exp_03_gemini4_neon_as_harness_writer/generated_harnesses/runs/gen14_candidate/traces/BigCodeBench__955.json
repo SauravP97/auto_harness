@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n    if not text:\n        raise ValueError(\"Text cannot be empty.\")\n    \n    modified_text = text\n    for t in mystrings:\n        modified_text = re.sub(re.escape(t), lambda _: re.sub(r'\\s+', '_', t), modified_text, flags=re.IGNORECASE)\n    \n    tokens = modified_text.split()\n    \n    seen = {}\n    counts = Counter()\n    for token in tokens:\n        lower_token = token.lower()\n        if lower_token not in seen:\n            seen[lower_token] = token\n        counts[lower_token] += 1\n    \n    unique_lower_tokens = []\n    for token in tokens:\n        lt = token.lower()\n        if lt not in unique_lower_tokens:\n            unique_lower_tokens.append(lt)\n            \n    x_labels = [seen[lt] for lt in unique_lower_tokens]\n    y_values = [counts[lt] for lt in unique_lower_tokens]\n    \n    fig, ax = plt.subplots()\n    ax.bar(x_labels, y_values)\n    ax.set_title(\"Word Frequency\")\n    plt.show()\n    return ax",
+  "turns_used": 2,
+  "latency_sec": 5.12,
+  "api_calls": 2,
+  "prompt_tokens": 1612,
+  "output_tokens": 619,
+  "error_history": []
+}

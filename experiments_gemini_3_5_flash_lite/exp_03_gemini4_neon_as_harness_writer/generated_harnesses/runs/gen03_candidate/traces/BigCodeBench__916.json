@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/916",
+  "libs": [
+    "pandas",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Visualize the distribution of stock closing prices using both a box plot and a histogram within a single figure. This function is designed to help understand the spread, central tendency, and the distribution shape of stock closing prices.\nNote that: The tile of the box plot is set to 'Box Plot of Closing Prices' and the title of the histogram is set to 'Histogram of Closing Prices'.\nThe function should output with:\n    tuple: A tuple containing two matplotlib.axes._axes.Axes objects: the first for the boxplot\n    and the second for the histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndef task_func(df: pd.DataFrame) -> tuple:\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfc1jtg03/check.py\", line 77, in test_invalid_column\n    with self.assertRaises(KeyError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: KeyError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.123s\n\nFAILED (failures=2)",
+  "final_solution": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\nimport re\n\ndef task_func(df: pd.DataFrame) -> tuple:\n    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 5))\n\n    if df is None or df.empty or df.dropna(how='all').empty:\n        ax1.set_title('Box Plot of Closing Prices')\n        ax2.set_title('Histogram of Closing Prices')\n        plt.tight_layout()\n        return ax1, ax2\n\n    # Find matching column for closing prices\n    col_name = None\n    target_stems = {\"close\", \"closing\", \"price\"}\n    for col in df.columns:\n        norm_col = str(col).strip().lower()\n        norm_col_clean = re.sub(r'[^a-z0-9]', '', norm_col)\n        if any(stem in norm_col_clean for stem in target_stems):\n            col_name = col\n            break\n            \n    if col_name is None:\n        raise KeyError(\"No closing price column found in DataFrame\")\n\n    # Use the column meaningfully\n    data_series = df[col_name].dropna()\n\n    sns.boxplot(y=data_series, ax=ax1)\n    ax1.set_title('Box Plot of Closing Prices')\n    ax1.set_ylabel(str(col_name))\n\n    ax2.hist(data_series, bins='auto')\n    ax2.set_title('Histogram of Closing Prices')\n    ax2.set_xlabel(str(col_name))\n    ax2.set_ylabel('Frequency')\n\n    plt.tight_layout()\n\n    return ax1, ax2",
+  "turns_used": 3,
+  "latency_sec": 11.55,
+  "api_calls": 3,
+  "prompt_tokens": 3223,
+  "output_tokens": 1107,
+  "error_history": []
+}

@@ -1,0 +1,26 @@
+{
+  "class_name": "SynthesizedCompactAuditVerifyHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Synthesize the strongest mechanisms across the archive (e.g., API introspection + 2-candidate generation or verification + targeted repair) within the call budget."
+  ],
+  "passed": 13,
+  "total": 15,
+  "score": 0.8667,
+  "avg_api_calls": 2.8,
+  "avg_output_tokens": 984.9,
+  "avg_latency_sec": 8.41,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/593",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp79v4fhpr/check.py\", line 76, in test_empty_dataframe_on_zero_hours\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: xlabel='Time', ylabel='Vehicle Count'> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.042s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    }
+  ],
+  "timestamp_utc": "2026-12-20T04:52:49.689135+00:00",
+  "generation": 15,
+  "candidate_name": "gen15_candidate"
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5p47styo/check.py\", line 102, in test_case_5\n    self.assertTrue('Original' in [line.get_label() for line in ax.lines])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.035s\n\nFAILED (failures=1)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n    orig_arr = np.array([x[1] if isinstance(x, tuple) else x for x in original])\n    \n    if orig_arr.size == 0:\n        fig, ax = plt.subplots()\n        ax.set_title('Original vs. Normalized Data')\n        ax.set_xlabel('Index')\n        ax.set_ylabel('Value')\n        plt.show()\n        return orig_arr, orig_arr.astype(float), ax\n\n    reshaped = orig_arr.reshape(-1, 1)\n    norm_arr = preprocessing.normalize(reshaped, norm='l2', axis=0).flatten()\n\n    fig, ax = plt.subplots()\n    ax.plot(orig_arr, label='Original')\n    ax.plot(norm_arr, label='Normalized')\n    ax.set_title('Original vs. Normalized Data')\n    ax.set_xlabel('Index')\n    ax.set_ylabel('Value')\n    ax.legend()\n    plt.show()\n\n    return orig_arr, norm_arr, ax",
+  "turns_used": 2,
+  "latency_sec": 6.77,
+  "api_calls": 2,
+  "prompt_tokens": 1755,
+  "output_tokens": 546,
+  "error_history": []
+}
