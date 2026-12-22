@@ -1,0 +1,1261 @@
+{
+  "total_tasks": 137,
+  "passed_tasks": 36,
+  "pass_at_1": 0.2628,
+  "runnable_tasks_excluding_missing_libs": 137,
+  "runnable_pass_at_1": 0.2628,
+  "avg_unit_test_score": 0.5427,
+  "missing_lib_count": 0,
+  "error_breakdown": {
+    "AssertionError": 48,
+    "SyntaxError": 14,
+    "ValueError": 10,
+    "KeyError": 8,
+    "TypeError": 4,
+    "FileNotFoundError": 4,
+    "AttributeError": 4,
+    "TimeoutError": 2,
+    "ConnectionError": 1,
+    "RuntimeError": 1,
+    "IndexError": 1,
+    "TemplateNotFound": 1,
+    "UnicodeDecodeError": 1,
+    "OSError": 1,
+    "CalledProcessError": 1
+  },
+  "per_task": [
+    {
+      "task_id": "BigCodeBench/239",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: '' is not true : Histogram with PDF"
+    },
+    {
+      "task_id": "BigCodeBench/963",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 5,
+      "unit_test_score": 0.7143,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 0 != 2"
+    },
+    {
+      "task_id": "BigCodeBench/1015",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 1): invalid syntax"
+    },
+    {
+      "task_id": "BigCodeBench/129",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "ConnectionError",
+      "error_detail": "ConnectionError: "
+    },
+    {
+      "task_id": "BigCodeBench/763",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'key'"
+    },
+    {
+      "task_id": "BigCodeBench/897",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [16586, 16721, 16530, 16792, 16820, 16551] != [16607, 16689, 16800, 16625, 16640, 16639]\n\nFirst differing element 0:\n16586\n16607\n\n- [16586, 16721, 16530, 16792, 16820, 16551]\n+ [16607, 16689, 16800, 16625, 16640, 16639]"
+    },
+    {
+      "task_id": "BigCodeBench/424",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true : The arrays should be equal"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "all_passed": false,
+      "tests_run": 12,
+      "tests_passed": 3,
+      "unit_test_score": 0.25,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: No valid predicates were provided."
+    },
+    {
+      "task_id": "BigCodeBench/17",
+      "all_passed": false,
+      "tests_run": 3,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'Process not found. Starting notepad.' != 'Process found. Restarting notepad.'\n- Process not found. Starting notepad.\n?         ----       ^\n+ Process found. Restarting notepad.\n?                ^^^\n"
+    },
+    {
+      "task_id": "BigCodeBench/560",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: string indices must be integers, not 'str'"
+    },
+    {
+      "task_id": "BigCodeBench/367",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/579",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: ('Cafe', 2) not found in [('cafe', 2), ('nino', 2)]"
+    },
+    {
+      "task_id": "BigCodeBench/720",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "FileNotFoundError",
+      "error_detail": "FileNotFoundError: [Errno 2] No such file or directory: 'task_func_data/Output.txt'"
+    },
+    {
+      "task_id": "BigCodeBench/308",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1077",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 1,
+      "unit_test_score": 0.1667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 0.0 != 61.0 within 7 places (61.0 difference)"
+    },
+    {
+      "task_id": "BigCodeBench/401",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/915",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'Z_score'"
+    },
+    {
+      "task_id": "BigCodeBench/184",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1085",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/999",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/785",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "FileNotFoundError",
+      "error_detail": "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/archive'"
+    },
+    {
+      "task_id": "BigCodeBench/587",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 1,
+      "unit_test_score": 0.1667,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'PublicKey' object has no attribute 'encrypt'"
+    },
+    {
+      "task_id": "BigCodeBench/418",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: Could not interpret value `Close` for `y`. An entry with this name does not appear in `data`."
+    },
+    {
+      "task_id": "BigCodeBench/310",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/942",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'Sales Report by Category Over Time' != 'Category-wise Sales Trends'\n- Sales Report by Category Over Time\n+ Category-wise Sales Trends\n"
+    },
+    {
+      "task_id": "BigCodeBench/199",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/341",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
+    },
+    {
+      "task_id": "BigCodeBench/1013",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/445",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/443",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 12): expected an indented block after function definition on line 4"
+    },
+    {
+      "task_id": "BigCodeBench/971",
+      "all_passed": true,
+      "tests_run": 10,
+      "tests_passed": 10,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/553",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: no numeric data to plot"
+    },
+    {
+      "task_id": "BigCodeBench/678",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/417",
+      "all_passed": false,
+      "tests_run": 9,
+      "tests_passed": 8,
+      "unit_test_score": 0.8889,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 4 != 2"
+    },
+    {
+      "task_id": "BigCodeBench/765",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 1 != 0"
+    },
+    {
+      "task_id": "BigCodeBench/854",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/906",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/374",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'This is a \\\\\\\\\"test\\\\\\\\\" string.' != 'This is a \\\\\"test\\\\\" string.'\n- This is a \\\\\"test\\\\\" string.\n?           -       -\n+ This is a \\\"test\\\" string.\n"
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: could not convert string to float: np.str_('a')"
+    },
+    {
+      "task_id": "BigCodeBench/1053",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "FileNotFoundError",
+      "error_detail": "FileNotFoundError: The file path dummy_path.csv was not found."
+    },
+    {
+      "task_id": "BigCodeBench/532",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: zero-size array to reduction operation minimum which has no identity"
+    },
+    {
+      "task_id": "BigCodeBench/360",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 4,
+      "unit_test_score": 0.6667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: {'A':[19 chars]d': 14.142135623730951}, 'B': {'mean': 30.0, '[21 chars]951}} != {'A':[19 chars]d': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}}\n+ {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}}\n- {'A': {'mean': 20.0, 'std': 14.142135623730951},\n-  'B': {'mean': 30.0,"
+    },
+    {
+      "task_id": "BigCodeBench/964",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 7): expected an indented block after function definition on line 5"
+    },
+    {
+      "task_id": "BigCodeBench/162",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/368",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: No files found in the source directory."
+    },
+    {
+      "task_id": "BigCodeBench/990",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 1): invalid syntax"
+    },
+    {
+      "task_id": "BigCodeBench/1012",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 3,
+      "unit_test_score": 0.5,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'Download failed' not found in 'Error: File is not a zip file'"
+    },
+    {
+      "task_id": "BigCodeBench/845",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 9): expected an indented block after function definition on line 7"
+    },
+    {
+      "task_id": "BigCodeBench/1008",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/618",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: Could not interpret value `Team` for `x`. An entry with this name does not appear in `data`."
+    },
+    {
+      "task_id": "BigCodeBench/777",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'ZipFile' does not contain all of (call('/fake/test_zip_dir/sample-123.zip', 'r'), call('/fake/test_zip_dir/test_data-456.zip', 'r'), call('/fake/test_zip_dir/data_test-789.zip', 'r')) in its call list, found [] instead"
+    },
+    {
+      "task_id": "BigCodeBench/1019",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 7): expected an indented block after function definition on line 5"
+    },
+    {
+      "task_id": "BigCodeBench/326",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [('file1.bat', None), ('file2.bat', None), ('file3.bat', None)] != [('file1.bat', 0), ('file2.bat', 1), ('file3.bat', None)]\n\nFirst differing element 0:\n('file1.bat', None)\n('file1.bat', 0)\n\n- [('file1.bat', None), ('file2.bat', None), ('file3.bat', None)]\n?            "
+    },
+    {
+      "task_id": "BigCodeBench/287",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 6): expected an indented block after function definition on line 4"
+    },
+    {
+      "task_id": "BigCodeBench/509",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 6): expected an indented block after function definition on line 4"
+    },
+    {
+      "task_id": "BigCodeBench/1006",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 6): expected an indented block after function definition on line 4"
+    },
+    {
+      "task_id": "BigCodeBench/655",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: empty vocabulary; perhaps the documents only contain stop words"
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Expected 'writerows' to have been called."
+    },
+    {
+      "task_id": "BigCodeBench/19",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1042",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TimeoutError",
+      "error_detail": "Exceeded 60s timeout"
+    },
+    {
+      "task_id": "BigCodeBench/124",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 4,
+      "unit_test_score": 0.6667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [np.float64(0.0), np.float64(0.0), np.floa[1653 chars]0.0)] != [2.0, 2.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0[53 chars] 2.0]\n\nFirst differing element 0:\nnp.float64(0.0)\n2.0\n\nFirst list contains 80 additional elements.\nFirst extra element 20:\nnp.float64(0.0)\n\nDiff is 2160 ch"
+    },
+    {
+      "task_id": "BigCodeBench/969",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/657",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "RuntimeError",
+      "error_detail": "RuntimeError: you must first build vocabulary before training the model"
+    },
+    {
+      "task_id": "BigCodeBench/477",
+      "all_passed": true,
+      "tests_run": 9,
+      "tests_passed": 9,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/458",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: DataFrame are different\n\nDataFrame shape mismatch\n[left]:  (1, 3)\n[right]: (3, 3)"
+    },
+    {
+      "task_id": "BigCodeBench/636",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 5 != 0"
+    },
+    {
+      "task_id": "BigCodeBench/123",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/161",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/654",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "IndexError",
+      "error_detail": "IndexError: index 1 is out of bounds for axis 1 with size 1"
+    },
+    {
+      "task_id": "BigCodeBench/952",
+      "all_passed": false,
+      "tests_run": 10,
+      "tests_passed": 5,
+      "unit_test_score": 0.5,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
+    },
+    {
+      "task_id": "BigCodeBench/955",
+      "all_passed": false,
+      "tests_run": 10,
+      "tests_passed": 2,
+      "unit_test_score": 0.2,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
+    },
+    {
+      "task_id": "BigCodeBench/92",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/492",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Timestamp('2021-09-10 00:00:00') != datetime.datetime(2021, 9, 10, 21, 30)"
+    },
+    {
+      "task_id": "BigCodeBench/89",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'numpy.ndarray' object has no attribute 'values'"
+    },
+    {
+      "task_id": "BigCodeBench/870",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/998",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: True is not false"
+    },
+    {
+      "task_id": "BigCodeBench/82",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "TemplateNotFound",
+      "error_detail": "TemplateNotFound: protected.html"
+    },
+    {
+      "task_id": "BigCodeBench/583",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 3,
+      "unit_test_score": 0.5,
+      "error_type": "UnicodeDecodeError",
+      "error_detail": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8a in position 4: invalid start byte"
+    },
+    {
+      "task_id": "BigCodeBench/637",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/13",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TimeoutError",
+      "error_detail": "Exceeded 60s timeout"
+    },
+    {
+      "task_id": "BigCodeBench/594",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Expected 'copy' to be called once. Called 0 times."
+    },
+    {
+      "task_id": "BigCodeBench/1039",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
+    },
+    {
+      "task_id": "BigCodeBench/93",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 0.5313686301056328 != 0.36270132751314693 within 7 places (0.1686673025924859 difference) : DataFrame contents should match the expected output"
+    },
+    {
+      "task_id": "BigCodeBench/1137",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 1): invalid syntax"
+    },
+    {
+      "task_id": "BigCodeBench/399",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: False is not true"
+    },
+    {
+      "task_id": "BigCodeBench/513",
+      "all_passed": false,
+      "tests_run": 12,
+      "tests_passed": 2,
+      "unit_test_score": 0.1667,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: \"The column 'Steps' is not valid.\""
+    },
+    {
+      "task_id": "BigCodeBench/409",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'std_dev'"
+    },
+    {
+      "task_id": "BigCodeBench/100",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [81, 14, 3, 94, 35, 31, 28, 17, 94, 13, 86[69 chars], 69] != [63.942679845788376, 2.5010755222666936, 2[531 chars]8911]\n\nFirst differing element 0:\n81\n63.942679845788376\n\nDiff is 874 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match "
+    },
+    {
+      "task_id": "BigCodeBench/592",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1129",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'MockResponse' object has no attribute 'raise_for_status'"
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: ['invalid file name.jpg', 'file1.txt', 'file4.jpg', 'file2.csv'] != ['file1.txt', 'file2.csv', 'file3.xlsx', 'file4.jpg']\n\nFirst differing element 0:\n'invalid file name.jpg'\n'file1.txt'\n\n- ['invalid file name.jpg', 'file1.txt', 'file4.jpg', 'file2.csv']\n+ ['file1.txt', "
+    },
+    {
+      "task_id": "BigCodeBench/574",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 1 != 2"
+    },
+    {
+      "task_id": "BigCodeBench/771",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: OSError not raised"
+    },
+    {
+      "task_id": "BigCodeBench/526",
+      "all_passed": false,
+      "tests_run": 9,
+      "tests_passed": 6,
+      "unit_test_score": 0.6667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: ['a'] != ['a', 'b']\n\nSecond list contains 1 additional elements.\nFirst extra element 1:\n'b'\n\n- ['a']\n+ ['a', 'b']"
+    },
+    {
+      "task_id": "BigCodeBench/34",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/582",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/461",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 7): expected an indented block after function definition on line 5"
+    },
+    {
+      "task_id": "BigCodeBench/214",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [[[102, 220, 225], [95, 179, 61], [234, 203,[6230 chars]88]]] != [[[57, 12, 140], [125, 114, 71], [52, 44, 21[6305 chars]45]]]\n\nFirst differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] "
+    },
+    {
+      "task_id": "BigCodeBench/273",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 1): invalid syntax"
+    },
+    {
+      "task_id": "BigCodeBench/454",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "FileNotFoundError",
+      "error_detail": "FileNotFoundError: Source directory '/fake/source' does not exist."
+    },
+    {
+      "task_id": "BigCodeBench/917",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'Close'"
+    },
+    {
+      "task_id": "BigCodeBench/826",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: FileNotFoundError not raised"
+    },
+    {
+      "task_id": "BigCodeBench/1003",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/985",
+      "all_passed": false,
+      "tests_run": 9,
+      "tests_passed": 3,
+      "unit_test_score": 0.3333,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: The JSON data must be a non-empty list."
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 6,
+      "unit_test_score": 0.8571,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: 3 columns passed, passed data had 4 columns"
+    },
+    {
+      "task_id": "BigCodeBench/147",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 1): invalid syntax"
+    },
+    {
+      "task_id": "BigCodeBench/593",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Expected 'show' to have been called."
+    },
+    {
+      "task_id": "BigCodeBench/267",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'FFT of the signal' != 'FFT of the Signal'\n- FFT of the signal\n?            ^\n+ FFT of the Signal\n?            ^\n"
+    },
+    {
+      "task_id": "BigCodeBench/120",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 4,
+      "unit_test_score": 0.6667,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: ['202[5056 chars]11-26', '2020-06-02', '2020-08-22', '2020-06-10', '2020-02-07'] != ['202[5056 chars]11-26', '2020-06-02', '2020-08-22', '2020-06-10']\n\nFirst list contains 1 additional elements.\nFirst extra element 365:\n'2020-02-07'\n\nDiff is 6275 characters long. Set se"
+    },
+    {
+      "task_id": "BigCodeBench/567",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: could not convert string to float: '1-2-3-4-5'"
+    },
+    {
+      "task_id": "BigCodeBench/1004",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/274",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: expected call not found.\nExpected: mock(535)\n  Actual: not called."
+    },
+    {
+      "task_id": "BigCodeBench/211",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "OSError",
+      "error_detail": "OSError: [Errno 30] Read-only file system: '/path'"
+    },
+    {
+      "task_id": "BigCodeBench/15",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'Error executing command' not found in 'Error: No error message provided\\nExit Code: 1'"
+    },
+    {
+      "task_id": "BigCodeBench/1020",
+      "all_passed": true,
+      "tests_run": 6,
+      "tests_passed": 6,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/208",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: '5%'"
+    },
+    {
+      "task_id": "BigCodeBench/530",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 3,
+      "unit_test_score": 0.4286,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: '' is not true"
+    },
+    {
+      "task_id": "BigCodeBench/1022",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/177",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: {'technological': 1, 'growth': 1, 'is': 1, [85 chars]': 1} != {'Technological': 1, 'growth': 1, 'is': 1, [85 chars]': 1}\n+ {'Technological': 1,\n+  'These': 1,\n- {'advancements': 1,\n? ^\n\n+  'advancements': 1,\n? ^\n\n   'are': 1,\n   'exponential': 1,\n   'growth': 1,\n   'is': 1,\n   'like'"
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: '' != 'Duplicate Entries'\n+ Duplicate Entries\n"
+    },
+    {
+      "task_id": "BigCodeBench/99",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/302",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'tuple' object has no attribute 'equals'"
+    },
+    {
+      "task_id": "BigCodeBench/914",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'Date'"
+    },
+    {
+      "task_id": "BigCodeBench/928",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/346",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "CalledProcessError",
+      "error_detail": "CalledProcessError: Command '['/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/bin/python', '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpnxpep1a5/test/script2.py']' returned non-zero exit status 1."
+    },
+    {
+      "task_id": "BigCodeBench/1057",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 3,
+      "unit_test_score": 0.6,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Tuples differ: (0, 0) != (10, 7)\n\nFirst differing element 0:\n0\n10\n\n- (0, 0)\n?     ^\n\n+ (10, 7)\n?  +   ^\n : The shape of the DataFrame with default inputs is not as expected."
+    },
+    {
+      "task_id": "BigCodeBench/139",
+      "all_passed": true,
+      "tests_run": 7,
+      "tests_passed": 7,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 3,
+      "unit_test_score": 0.5,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'Unable to fetch the content of the URL: https://www.google.com' != 'Google'\n- Unable to fetch the content of the URL: https://www.google.com\n+ Google\n"
+    },
+    {
+      "task_id": "BigCodeBench/37",
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/752",
+      "all_passed": false,
+      "tests_run": 10,
+      "tests_passed": 9,
+      "unit_test_score": 0.9,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Exception not raised by task_func"
+    },
+    {
+      "task_id": "BigCodeBench/800",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: unsupported operand type(s) for +: 'int' and 'dict'"
+    },
+    {
+      "task_id": "BigCodeBench/313",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 2,
+      "unit_test_score": 0.4,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: 'example' not found in {}"
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Lists differ: [<MagicMock name='Popen().wait()' id='4435[106 chars]04'>] != [0, 1, None]\n\nFirst differing element 0:\n<MagicMock name='Popen().wait()' id='4435365904'>\n0\n\n+ [0, 1, None]\n- [<MagicMock name='Popen().wait()' id='4435365904'>,\n-  <MagicMock name='Popen().wait()' id='44353"
+    },
+    {
+      "task_id": "BigCodeBench/502",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "KeyError",
+      "error_detail": "KeyError: 'Date'"
+    },
+    {
+      "task_id": "BigCodeBench/486",
+      "all_passed": false,
+      "tests_run": 8,
+      "tests_passed": 2,
+      "unit_test_score": 0.25,
+      "error_type": "TypeError",
+      "error_detail": "TypeError: Argument 'freq' has incorrect type (expected str, got int)"
+    },
+    {
+      "task_id": "BigCodeBench/760",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "SyntaxError",
+      "error_detail": "SyntaxError (line 12): unterminated triple-quoted string literal (detected at line 20)"
+    }
+  ]
+}
