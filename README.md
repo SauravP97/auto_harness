@@ -4,7 +4,7 @@ This package automatically designs and evaluates Python coding-agent harnesses f
 
 The included sample run evolved four harnesses over a 20-task development slice. The best result reached **20% Pass@1**, improving from the 15% seed harness.
 
-![Automated agentic harness improvement across generations](media/harness_progress.png)
+![Automated agentic harness improvement across generations](media/output.png)
 
 ## How It Works
 
