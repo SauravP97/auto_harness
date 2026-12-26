@@ -624,6 +624,7 @@ class AutoHarnessGenerator:
         self,
         target_client: GemmaClient,
         dev_rows: list[DataSetRow],
+        test_rows: list[DataSetRow],
         grade_fn: Callable[[DataSetRow, TaskTrace], tuple[bool, str]],
         generations: int = 3,
         goals: list[str] | None = None,
@@ -670,9 +671,9 @@ class AutoHarnessGenerator:
             failure_lines: list[str] = []
             workers = max(1, batch_size)
 
-            print(f"Scoring {candidate_name} ({harness.__class__.__name__}) on {len(dev_rows)} tasks (batch={workers})...")
-            for start in range(0, len(dev_rows), workers):
-                batch = dev_rows[start : start + workers]
+            print(f"Scoring {candidate_name} ({harness.__class__.__name__}) on {len(test_rows)} tasks (batch={workers})...")
+            for start in range(0, len(test_rows), workers):
+                batch = test_rows[start : start + workers]
                 with ThreadPoolExecutor(max_workers=len(batch)) as pool:
                     futures = [pool.submit(_eval_single_row, harness, row) for row in batch]
                     batch_results = [fut.result() for fut in futures]
@@ -687,9 +688,9 @@ class AutoHarnessGenerator:
                         if len(failure_lines) < 5:
                             failure_lines.append(f"- {row.task_id} (libs={parse_libs_field(row.libs)}): {err[:300]}")
 
-                print(f"  batch {start + len(batch)}/{len(dev_rows)} done | running pass={passed}/{start + len(batch)}")
+                print(f"  batch {start + len(batch)}/{len(test_rows)} done | running pass={passed}/{start + len(batch)}")
 
-            n = max(1, len(dev_rows))
+            n = max(1, len(test_rows))
             score = round(passed / n, 4)
             avg_out = round(sum(t.usage.output_tokens for t in traces) / n, 1)
 
@@ -698,7 +699,7 @@ class AutoHarnessGenerator:
                 target_model=getattr(target_client, "model", "unknown"),
                 goals=[goal_used],
                 passed=passed,
-                total=len(dev_rows),
+                total=len(test_rows),
                 score=score,
                 avg_api_calls=round(sum(t.usage.api_calls for t in traces) / n, 2),
                 avg_output_tokens=avg_out,
