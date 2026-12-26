@@ -25,11 +25,13 @@ def _build_sandbox_script(solution: str, test_code: str, libs: list[str]) -> str
         "atexit.register(shutil.rmtree, _tmp_dir, True)",
     ]
     if any(lib in ("matplotlib", "seaborn") for lib in libs):
-        preamble.extend([
-            "os.environ['MPLBACKEND'] = 'Agg'",
-            "import matplotlib",
-            "matplotlib.use('Agg')",
-        ])
+        preamble.extend(
+            [
+                "os.environ['MPLBACKEND'] = 'Agg'",
+                "import matplotlib",
+                "matplotlib.use('Agg')",
+            ]
+        )
     parts = ["\n".join(preamble), solution]
     if test_code.strip():
         parts.append(test_code)
@@ -59,8 +61,12 @@ def _audit_contracts(solution: str, prompt: str, libs: list[str]) -> list[str]:
             issues.append(f"Missing required function definition `{fn_name}`.")
     has_plot = any(lib in ("matplotlib", "seaborn") for lib in libs)
     if has_plot:
-        if re.search(r"\blabel\s*=", solution) and not re.search(r"(?:\.|plt\.)legend\s*\(", solution):
-            issues.append("Plot defines series `label=` but never calls `ax.legend()` / `plt.legend()`.")
+        if re.search(r"\blabel\s*=", solution) and not re.search(
+            r"(?:\.|plt\.)legend\s*\(", solution
+        ):
+            issues.append(
+                "Plot defines series `label=` but never calls `ax.legend()` / `plt.legend()`."
+            )
         if re.search(r"plt\.close\s*\(", solution):
             issues.append("Do not call `plt.close()` on figures/axes being returned.")
     if "numpy" in libs and "pandas" in libs:
@@ -69,16 +75,22 @@ def _audit_contracts(solution: str, prompt: str, libs: list[str]) -> list[str]:
                 "Both `numpy` and `pandas` are imported; Series/DataFrame `.std()` uses ddof=1 "
                 "whereas `np.std()` uses ddof=0. Prefer `np.std` unless sample std is requested."
             )
-    if "pandas" in libs and re.search(r"numeric_cols\s*\[\s*0\s*\]|df\.columns\s*\[\s*0\s*\]", solution):
+    if "pandas" in libs and re.search(
+        r"numeric_cols\s*\[\s*0\s*\]|df\.columns\s*\[\s*0\s*\]", solution
+    ):
         issues.append(
             "Avoid silently falling back to an arbitrary column (`numeric_cols[0]`/`df.columns[0]`); "
             "match semantic column name variants and raise `KeyError` if absent."
         )
     if "requests" in libs and re.search(r"status_code\s*[!=]=\s*200", solution):
-        issues.append("Prefer `response.raise_for_status()` over `status_code != 200` for live and mocked responses.")
+        issues.append(
+            "Prefer `response.raise_for_status()` over `status_code != 200` for live and mocked responses."
+        )
     if "socket" in libs and ".bind(" in solution:
         if "SO_REUSEADDR" not in solution or "finally:" not in solution:
-            issues.append("Socket servers must set `SO_REUSEADDR`, cap `select` timeout, and close sockets in `finally:`.")
+            issues.append(
+                "Socket servers must set `SO_REUSEADDR`, cap `select` timeout, and close sockets in `finally:`."
+            )
     return issues
 
 
@@ -86,16 +98,29 @@ def _classify_error(output: str, contract_issues: list[str]) -> str:
     text = output or ""
     hints: list[str] = []
     if "Timeout" in text or "timed out" in text.lower():
-        hints.append("Execution timed out: cap `select`/loop timeouts, avoid blocking I/O, and close sockets in `finally:`.")
+        hints.append(
+            "Execution timed out: cap `select`/loop timeouts, avoid blocking I/O, and close sockets in `finally:`."
+        )
     if "AssertionError" in text:
-        hints.append("Assertion mismatch: verify exact return types, tuple order, dict nesting, ddof=0 vs 1, case preservation, plot titles/labels/legend, and native library behavior.")
+        hints.append(
+            "Assertion mismatch: verify exact return types, tuple order, dict nesting, ddof=0 vs 1, case preservation, plot titles/labels/legend, and native library behavior."
+        )
     if "KeyError" in text or "AttributeError" in text:
-        hints.append("Key/Attribute error: check verified library signatures, DataFrame column resolution, and dict key structures.")
+        hints.append(
+            "Key/Attribute error: check verified library signatures, DataFrame column resolution, and dict key structures."
+        )
     if "ValueError" in text or "TypeError" in text:
-        hints.append("Value/Type error: check input element shapes (e.g., plain numbers vs `(label, value)` tuples), array reshaping, and required vs unrequested exceptions.")
+        hints.append(
+            "Value/Type error: check input element shapes (e.g., plain numbers vs `(label, value)` tuples), array reshaping, and required vs unrequested exceptions."
+        )
     if contract_issues:
-        hints.append("Static contract audit flagged:\n- " + "\n- ".join(contract_issues))
-    return "\n".join(hints) or "Diagnose the traceback carefully and align the solution with every task requirement."
+        hints.append(
+            "Static contract audit flagged:\n- " + "\n- ".join(contract_issues)
+        )
+    return (
+        "\n".join(hints)
+        or "Diagnose the traceback carefully and align the solution with every task requirement."
+    )
 
 
 def _compact_error(output: str, max_chars: int = 1600) -> str:
@@ -113,7 +138,11 @@ class SpecContractVerifyRepairHarness(AgenticHarness):
         )
         libs = parse_libs_field(row.libs)
         api_docs = (introspect_libs(row.libs, row.instruction_prompt) or "").strip()
-        api_section = f"\nVerified installed library signatures:\n{api_docs[:2400]}\n" if api_docs else ""
+        api_section = (
+            f"\nVerified installed library signatures:\n{api_docs[:2400]}\n"
+            if api_docs
+            else ""
+        )
         calls = 0
 
         # Call 1: Generate spec-aligned solution
@@ -133,7 +162,9 @@ class SpecContractVerifyRepairHarness(AgenticHarness):
             "- Return ONLY one ```python ... ``` block.\n"
             f"{api_section}\nTask:\n{row.instruction_prompt}\n"
         )
-        solution = extract_python_code(client.generate(draft_prompt, usage=trace.usage, max_output_tokens=4096))
+        solution = extract_python_code(
+            client.generate(draft_prompt, usage=trace.usage, max_output_tokens=4096)
+        )
         calls += 1
         syn_ok, syn_err = _check_syntax(solution)
 
@@ -143,7 +174,9 @@ class SpecContractVerifyRepairHarness(AgenticHarness):
                 f"Fix the Python syntax error below and return ONLY one complete ```python ... ``` block.\n"
                 f"Error: {syn_err}\n\nTask:\n{row.instruction_prompt}\n\nBroken code:\n```python\n{solution}\n```\n"
             )
-            repaired = extract_python_code(client.generate(fix_prompt, usage=trace.usage, max_output_tokens=4096))
+            repaired = extract_python_code(
+                client.generate(fix_prompt, usage=trace.usage, max_output_tokens=4096)
+            )
             calls += 1
             rep_ok, rep_err = _check_syntax(repaired)
             if rep_ok:
@@ -152,7 +185,9 @@ class SpecContractVerifyRepairHarness(AgenticHarness):
         test_code = ""
         tests_ok = False
         failure_output = syn_err
-        contract_issues = _audit_contracts(solution, row.instruction_prompt, libs) if syn_ok else []
+        contract_issues = (
+            _audit_contracts(solution, row.instruction_prompt, libs) if syn_ok else []
+        )
 
         # Call 2 (or 3): Spec-first independent self-test generation (does NOT see candidate solution)
         if syn_ok and calls < 4:
@@ -168,11 +203,17 @@ class SpecContractVerifyRepairHarness(AgenticHarness):
                 "- Return ONLY one ```python ... ``` block.\n"
                 f"{api_section[:1400]}\nTask:\n{row.instruction_prompt}\n"
             )
-            raw_tests = client.generate(test_prompt, usage=trace.usage, max_output_tokens=2048)
+            raw_tests = client.generate(
+                test_prompt, usage=trace.usage, max_output_tokens=2048
+            )
             calls += 1
             test_code = _sanitize_tests(extract_python_code(raw_tests))
-            tests_ok, out = run_python_sandbox(_build_sandbox_script(solution, test_code, libs), timeout_sec=10)
-            failure_output = "" if tests_ok else (out or "Sandbox execution failed without output.")
+            tests_ok, out = run_python_sandbox(
+                _build_sandbox_script(solution, test_code, libs), timeout_sec=10
+            )
+            failure_output = (
+                "" if tests_ok else (out or "Sandbox execution failed without output.")
+            )
 
         best_solution = solution
         best_score = (int(syn_ok and tests_ok), int(syn_ok), -len(contract_issues))
@@ -190,10 +231,22 @@ class SpecContractVerifyRepairHarness(AgenticHarness):
                 "- Return ONLY one ```python ... ``` block with the complete corrected solution (no test code).\n"
                 f"{api_section[:1600]}\nTask:\n{row.instruction_prompt}\n\n"
                 f"Current solution:\n```python\n{solution}\n```\n\n"
-                + (f"Independent spec tests:\n```python\n{test_code}\n```\n\n" if test_code else "")
-                + (f"Sandbox traceback / output:\n```\n{err_tail}\n```\n" if err_tail else "")
+                + (
+                    f"Independent spec tests:\n```python\n{test_code}\n```\n\n"
+                    if test_code
+                    else ""
+                )
+                + (
+                    f"Sandbox traceback / output:\n```\n{err_tail}\n```\n"
+                    if err_tail
+                    else ""
+                )
             )
-            repaired = extract_python_code(client.generate(repair_prompt, usage=trace.usage, max_output_tokens=4096))
+            repaired = extract_python_code(
+                client.generate(
+                    repair_prompt, usage=trace.usage, max_output_tokens=4096
+                )
+            )
             calls += 1
             rep_syn_ok, rep_syn_err = _check_syntax(repaired)
             if not rep_syn_ok:
@@ -201,16 +254,32 @@ class SpecContractVerifyRepairHarness(AgenticHarness):
                 continue
 
             rep_issues = _audit_contracts(repaired, row.instruction_prompt, libs)
-            rep_tests_ok, rep_out = run_python_sandbox(_build_sandbox_script(repaired, test_code, libs), timeout_sec=10)
-            rep_smoke_ok = rep_tests_ok or run_python_sandbox(_build_sandbox_script(repaired, "", libs), timeout_sec=10)[0]
+            rep_tests_ok, rep_out = run_python_sandbox(
+                _build_sandbox_script(repaired, test_code, libs), timeout_sec=10
+            )
+            rep_smoke_ok = (
+                rep_tests_ok
+                or run_python_sandbox(
+                    _build_sandbox_script(repaired, "", libs), timeout_sec=10
+                )[0]
+            )
             rep_score = (int(rep_tests_ok), int(rep_smoke_ok), -len(rep_issues))
 
             if rep_score >= best_score:
                 best_solution = repaired
                 best_score = rep_score
 
-            solution, syn_ok, tests_ok, contract_issues = repaired, True, rep_tests_ok, rep_issues
-            failure_output = "" if rep_tests_ok else (rep_out or "Sandbox execution failed without output.")
+            solution, syn_ok, tests_ok, contract_issues = (
+                repaired,
+                True,
+                rep_tests_ok,
+                rep_issues,
+            )
+            failure_output = (
+                ""
+                if rep_tests_ok
+                else (rep_out or "Sandbox execution failed without output.")
+            )
 
         trace.final_solution = best_solution
         trace.turns_used = calls

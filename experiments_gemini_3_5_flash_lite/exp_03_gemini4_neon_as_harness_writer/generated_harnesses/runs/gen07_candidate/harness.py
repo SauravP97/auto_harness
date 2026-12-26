@@ -26,7 +26,13 @@ def _build_sandbox_script(solution: str, test_code: str, libs: list[str]) -> str
         "atexit.register(shutil.rmtree, _tmp_dir, True)",
     ]
     if any(lib in ("matplotlib", "seaborn") for lib in libs):
-        preamble.extend(["os.environ['MPLBACKEND'] = 'Agg'", "import matplotlib", "matplotlib.use('Agg')"])
+        preamble.extend(
+            [
+                "os.environ['MPLBACKEND'] = 'Agg'",
+                "import matplotlib",
+                "matplotlib.use('Agg')",
+            ]
+        )
     parts = ["\n".join(preamble), solution]
     if test_code.strip():
         parts.append(test_code)
@@ -56,9 +62,13 @@ def _domain_hints(prompt: str, libs: list[str]) -> list[str]:
             "call `plt.show()` unless forbidden, and never call `plt.close()` on returned figures/axes."
         )
         if "csv" in libs:
-            hints.append("Empty generated CSV/DataFrame plots (e.g., 0 rows) with no error specified: skip plotting and return `None` for the Axes.")
+            hints.append(
+                "Empty generated CSV/DataFrame plots (e.g., 0 rows) with no error specified: skip plotting and return `None` for the Axes."
+            )
         elif "seaborn" not in libs:
-            hints.append("Empty array plots returning an Axes: still plot the empty series with their `label=`s, call `ax.legend()`, and apply the exact requested title.")
+            hints.append(
+                "Empty array plots returning an Axes: still plot the empty series with their `label=`s, call `ax.legend()`, and apply the exact requested title."
+            )
 
     if "numpy" in libs and "sklearn" in libs and "pandas" not in libs:
         hints.append(
@@ -79,8 +89,12 @@ def _domain_hints(prompt: str, libs: list[str]) -> list[str]:
                 "when returning multiple stats per column in a `dict`, nest by column (`{col: {'mean': float(...), 'std': float(...)}}`), never flat keys."
             )
 
-    if "os" in libs and any(k in low for k in ("dir", "folder", "output", "csv", "save", "path")):
-        hints.append("Directory creation: use `if not os.path.exists(d): os.makedirs(d)` (NOT `exist_ok=True`) so mocked `os.makedirs(d)` assertions pass.")
+    if "os" in libs and any(
+        k in low for k in ("dir", "folder", "output", "csv", "save", "path")
+    ):
+        hints.append(
+            "Directory creation: use `if not os.path.exists(d): os.makedirs(d)` (NOT `exist_ok=True`) so mocked `os.makedirs(d)` assertions pass."
+        )
 
     if "re" in libs and "collections" in libs and has_plot:
         hints.append(
@@ -98,9 +112,13 @@ def _domain_hints(prompt: str, libs: list[str]) -> list[str]:
         )
 
     if "shutil" in libs and "warnings" in libs:
-        hints.append("File move warnings: include `'Unable to move file'` when warning on `shutil.move` failure.")
+        hints.append(
+            "File move warnings: include `'Unable to move file'` when warning on `shutil.move` failure."
+        )
     if "requests" in libs:
-        hints.append("HTTP requests: use `response.raise_for_status()` rather than checking `status_code != 200`.")
+        hints.append(
+            "HTTP requests: use `response.raise_for_status()` rather than checking `status_code != 200`."
+        )
     if "socket" in libs:
         hints.append(
             "Socket servers: set `SO_REUSEADDR`, non-blocking sockets, cap `select` timeout to `min(max(remaining, 0.0), 0.1)`, "
@@ -122,12 +140,25 @@ def _audit_contracts(solution: str, prompt: str, libs: list[str]) -> list[str]:
     fn_match = re.search(r"def\s+(\w+)\s*\(", prompt)
     if fn_match:
         fn_name = fn_match.group(1)
-        fn_node = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn_name), None)
+        fn_node = next(
+            (
+                n
+                for n in tree.body
+                if isinstance(n, ast.FunctionDef) and n.name == fn_name
+            ),
+            None,
+        )
         if fn_node is None:
             issues.append(f"Missing required function `{fn_name}`.")
         else:
-            loaded = {n.id for n in ast.walk(fn_node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
-            params = fn_node.args.posonlyargs + fn_node.args.args + fn_node.args.kwonlyargs
+            loaded = {
+                n.id
+                for n in ast.walk(fn_node)
+                if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
+            }
+            params = (
+                fn_node.args.posonlyargs + fn_node.args.args + fn_node.args.kwonlyargs
+            )
             for p in params:
                 if not p.arg.startswith("_") and p.arg not in loaded:
                     issues.append(f"Parameter `{p.arg}` is never used in `{fn_name}`.")
@@ -135,80 +166,197 @@ def _audit_contracts(solution: str, prompt: str, libs: list[str]) -> list[str]:
     low = prompt.lower()
     has_plot = any(lib in ("matplotlib", "seaborn") for lib in libs)
     if has_plot:
-        if re.search(r"\blabel\s*=", solution) and not re.search(r"(?:\.|plt\.)legend\s*\(", solution):
-            issues.append("Plot sets `label=` without calling `ax.legend()` / `plt.legend()`.")
+        if re.search(r"\blabel\s*=", solution) and not re.search(
+            r"(?:\.|plt\.)legend\s*\(", solution
+        ):
+            issues.append(
+                "Plot sets `label=` without calling `ax.legend()` / `plt.legend()`."
+            )
         if re.search(r"plt\.close\s*\(", solution):
             issues.append("Do not call `plt.close()` on returned figures/axes.")
-        if "plt." in solution and "plt.show(" not in solution and not re.search(r"not\s+show|without\s+showing|do\s+not\s+display", low):
-            issues.append("Call `plt.show()` before returning figures/axes unless forbidden.")
-        if "mean" in solution.lower() and "std" in solution.lower() and len(re.findall(r"\.bar\s*\(", solution)) >= 2 and "yerr" not in solution:
+        if (
+            "plt." in solution
+            and "plt.show(" not in solution
+            and not re.search(r"not\s+show|without\s+showing|do\s+not\s+display", low)
+        ):
+            issues.append(
+                "Call `plt.show()` before returning figures/axes unless forbidden."
+            )
+        if (
+            "mean" in solution.lower()
+            and "std" in solution.lower()
+            and len(re.findall(r"\.bar\s*\(", solution)) >= 2
+            and "yerr" not in solution
+        ):
             issues.append("Use a single `.bar(..., yerr=...)` for mean+std bar charts.")
-        if re.search(r"\bsin\s*\(", solution) and re.search(r"\bcos\s*\(", solution) and re.search(r"label\s*=\s*['\"](?:Sine|Cosine)['\"]", solution) and "'Sine'" not in prompt and '"Sine"' not in prompt:
+        if (
+            re.search(r"\bsin\s*\(", solution)
+            and re.search(r"\bcos\s*\(", solution)
+            and re.search(r"label\s*=\s*['\"](?:Sine|Cosine)['\"]", solution)
+            and "'Sine'" not in prompt
+            and '"Sine"' not in prompt
+        ):
             issues.append("Use concise `'sin'`/`'cos'` labels for unquoted trig plots.")
-        if "seaborn" in libs and "set_xlabel(" in solution and not re.search(r"x-?axis|xlabel|x\s+axis", low):
-            issues.append("Do not call `set_xlabel()` when no x-axis label is requested; pass the pandas Series directly to seaborn.")
-        if "csv" in libs and re.search(r"if\s+[^\n]*(?:empty|==\s*0)[^:]*:(?:\n[ \t]+[^\n]*){0,4}\breturn\s+[^\n]*\bax\b", solution):
-            issues.append("For 0-row generated CSV plots, skip plotting and return `None` for the Axes instead of an empty `ax`.")
+        if (
+            "seaborn" in libs
+            and "set_xlabel(" in solution
+            and not re.search(r"x-?axis|xlabel|x\s+axis", low)
+        ):
+            issues.append(
+                "Do not call `set_xlabel()` when no x-axis label is requested; pass the pandas Series directly to seaborn."
+            )
+        if "csv" in libs and re.search(
+            r"if\s+[^\n]*(?:empty|==\s*0)[^:]*:(?:\n[ \t]+[^\n]*){0,4}\breturn\s+[^\n]*\bax\b",
+            solution,
+        ):
+            issues.append(
+                "For 0-row generated CSV plots, skip plotting and return `None` for the Axes instead of an empty `ax`."
+            )
         if "csv" not in libs and "seaborn" not in libs and ".plot(" in solution:
-            m = re.search(r"if\s+[^\n]*(?:size\s*==\s*0|len\([^)]*\)\s*==\s*0|not\s+\w+)[^:]*:((?:\n[ \t]+[^\n]*){1,8}\breturn\s+[^\n]*\bax\b)", solution)
+            m = re.search(
+                r"if\s+[^\n]*(?:size\s*==\s*0|len\([^)]*\)\s*==\s*0|not\s+\w+)[^:]*:((?:\n[ \t]+[^\n]*){1,8}\breturn\s+[^\n]*\bax\b)",
+                solution,
+            )
             if m and ".plot(" not in m.group(1):
-                issues.append("Empty-input branch returns `ax` without calling `.plot(..., label=...)` and setting the title; plot empty arrays on the main path.")
+                issues.append(
+                    "Empty-input branch returns `ax` without calling `.plot(..., label=...)` and setting the title; plot empty arrays on the main path."
+                )
 
     if "sklearn" in libs and "numpy" in libs and "pandas" not in libs:
-        if len(params) == 1 and re.search(r"np\.array\s*\(\s*" + re.escape(params[0].arg) + r"\b", solution) and "isinstance" not in solution:
-            issues.append(f"Safely unpack 2-tuples `(label, number)` when building `np.array` from `{params[0].arg}`.")
-        if re.search(r"\bnormalize\s*\(", solution) and re.search(r"\.reshape\s*\(\s*-1\s*,\s*1\s*\)", solution) and "axis=0" not in solution.replace(" ", ""):
-            issues.append("`sklearn.preprocessing.normalize` defaults to `axis=1` (row-wise); normalize a 1D array with `.reshape(1, -1)`, NOT `.reshape(-1, 1)`.")
+        if (
+            len(params) == 1
+            and re.search(
+                r"np\.array\s*\(\s*" + re.escape(params[0].arg) + r"\b", solution
+            )
+            and "isinstance" not in solution
+        ):
+            issues.append(
+                f"Safely unpack 2-tuples `(label, number)` when building `np.array` from `{params[0].arg}`."
+            )
+        if (
+            re.search(r"\bnormalize\s*\(", solution)
+            and re.search(r"\.reshape\s*\(\s*-1\s*,\s*1\s*\)", solution)
+            and "axis=0" not in solution.replace(" ", "")
+        ):
+            issues.append(
+                "`sklearn.preprocessing.normalize` defaults to `axis=1` (row-wise); normalize a 1D array with `.reshape(1, -1)`, NOT `.reshape(-1, 1)`."
+            )
 
     if re.search(r"f['\"](?:(?:mean|std)_\{|\{[^}]+\}_(?:mean|std))", solution):
-        issues.append("Return per-column stats as nested `{col: {'mean': float(...), 'std': float(...)}}`, not flat keys.")
-    if "numpy" in libs and "pandas" in libs and re.search(r"\.std\s*\(\s*\)", solution) and "np.std" not in solution and "sample" not in low:
-        issues.append("Prefer `np.std` (ddof=0) over pandas `.std()` unless sample std is requested.")
+        issues.append(
+            "Return per-column stats as nested `{col: {'mean': float(...), 'std': float(...)}}`, not flat keys."
+        )
+    if (
+        "numpy" in libs
+        and "pandas" in libs
+        and re.search(r"\.std\s*\(\s*\)", solution)
+        and "np.std" not in solution
+        and "sample" not in low
+    ):
+        issues.append(
+            "Prefer `np.std` (ddof=0) over pandas `.std()` unless sample std is requested."
+        )
 
     if "pandas" in libs:
         if re.search(r"numeric_cols\s*\[\s*0\s*\]|df\.columns\s*\[\s*0\s*\]", solution):
-            issues.append("Do not fall back to `df.columns[0]`/`numeric_cols[0]`; match semantic stems and raise `KeyError`.")
-        if "closing" in low and re.search(r"['\"]close['\"]\s+in\s+", solution) and "clos" not in solution.replace("close", ""):
-            issues.append("Match the root stem `'clos'` instead of `'close'` so `'closing_price'` also matches.")
+            issues.append(
+                "Do not fall back to `df.columns[0]`/`numeric_cols[0]`; match semantic stems and raise `KeyError`."
+            )
+        if (
+            "closing" in low
+            and re.search(r"['\"]close['\"]\s+in\s+", solution)
+            and "clos" not in solution.replace("close", "")
+        ):
+            issues.append(
+                "Match the root stem `'clos'` instead of `'close'` so `'closing_price'` also matches."
+            )
 
     if "os" in libs and re.search(r"os\.makedirs\s*\([^)]*exist_ok\s*=", solution):
-        issues.append("Use `if not os.path.exists(d): os.makedirs(d)` instead of `os.makedirs(d, exist_ok=True)`.")
+        issues.append(
+            "Use `if not os.path.exists(d): os.makedirs(d)` instead of `os.makedirs(d, exist_ok=True)`."
+        )
 
     if "re" in libs and "collections" in libs and has_plot:
         if re.search(r"findall\s*\([^)]*\\w\+", solution):
-            issues.append("Do not tokenize words with `\\w+`; split on whitespace (`split()`) to preserve punctuation tokens.")
+            issues.append(
+                "Do not tokenize words with `\\w+`; split on whitespace (`split()`) to preserve punctuation tokens."
+            )
         if re.search(r"m\.group\s*\(\s*0\s*\)", solution):
-            issues.append("Replace matched phrases with the target phrase's own underscored form (`lambda _: re.sub(r'\\s+', '_', t)`), not `m.group(0)`.")
-        if "case-insensitive" in low and re.search(r"append\s*\(\s*\w*lower\w*\s*\)|\]\s*=\s*\w*lower\w*|Counter\s*\([^)]*\.lower\s*\(", solution):
-            issues.append("Preserve each token's first-seen post-replacement casing for plotted x-axis labels while counting case-insensitively.")
-        if re.search(r"ValueError:\s*If the input text is empty", prompt, re.IGNORECASE) and len(params) >= 2:
+            issues.append(
+                "Replace matched phrases with the target phrase's own underscored form (`lambda _: re.sub(r'\\s+', '_', t)`), not `m.group(0)`."
+            )
+        if "case-insensitive" in low and re.search(
+            r"append\s*\(\s*\w*lower\w*\s*\)|\]\s*=\s*\w*lower\w*|Counter\s*\([^)]*\.lower\s*\(",
+            solution,
+        ):
+            issues.append(
+                "Preserve each token's first-seen post-replacement casing for plotted x-axis labels while counting case-insensitively."
+            )
+        if (
+            re.search(
+                r"ValueError:\s*If the input text is empty", prompt, re.IGNORECASE
+            )
+            and len(params) >= 2
+        ):
             if re.search(r"not\s+" + re.escape(params[0].arg) + r"\b", solution):
-                issues.append(f"Raise `ValueError` only when `{params[1].arg}` is empty, not when `{params[0].arg}` is empty.")
+                issues.append(
+                    f"Raise `ValueError` only when `{params[1].arg}` is empty, not when `{params[0].arg}` is empty."
+                )
 
     if "pathlib" in libs and "re" in libs and "has_special_chars" in solution:
-        if re.search(r"\[\^[^\]]*\.[^\]]*\]|split\s*\(\s*['\"]\.['\"]\s*\)\s*\[\s*0\s*\]", solution):
-            issues.append("Check `has_special_chars` via `bool(re.search(r'\\W', p.stem))`.")
+        if re.search(
+            r"\[\^[^\]]*\.[^\]]*\]|split\s*\(\s*['\"]\.['\"]\s*\)\s*\[\s*0\s*\]",
+            solution,
+        ):
+            issues.append(
+                "Check `has_special_chars` via `bool(re.search(r'\\W', p.stem))`."
+            )
     if "requests" in libs and re.search(r"status_code\s*[!=]=\s*200", solution):
-        issues.append("Use `response.raise_for_status()` instead of `status_code != 200`.")
-    if "socket" in libs and ".bind(" in solution and ("SO_REUSEADDR" not in solution or "finally:" not in solution):
-        issues.append("Socket servers must set `SO_REUSEADDR`, cap `select` timeout, and close all sockets in `finally:`.")
+        issues.append(
+            "Use `response.raise_for_status()` instead of `status_code != 200`."
+        )
+    if (
+        "socket" in libs
+        and ".bind(" in solution
+        and ("SO_REUSEADDR" not in solution or "finally:" not in solution)
+    ):
+        issues.append(
+            "Socket servers must set `SO_REUSEADDR`, cap `select` timeout, and close all sockets in `finally:`."
+        )
 
     return issues
 
 
 def _rank(syn_ok: bool, tests_ok: bool, smoke_ok: bool, issues: list[str]) -> tuple:
-    return (int(syn_ok and tests_ok and not issues), int(syn_ok and tests_ok), int(syn_ok and smoke_ok), -len(issues))
+    return (
+        int(syn_ok and tests_ok and not issues),
+        int(syn_ok and tests_ok),
+        int(syn_ok and smoke_ok),
+        -len(issues),
+    )
 
 
 class AuditedScopedContractHarness(AgenticHarness):
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name=self.__class__.__name__)
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name=self.__class__.__name__,
+        )
         libs = parse_libs_field(row.libs)
         api_docs = (introspect_libs(row.libs, row.instruction_prompt) or "").strip()
-        api_section = f"\nVerified installed library signatures:\n{api_docs[:2200]}\n" if api_docs else ""
+        api_section = (
+            f"\nVerified installed library signatures:\n{api_docs[:2200]}\n"
+            if api_docs
+            else ""
+        )
         hints = _domain_hints(row.instruction_prompt, libs)
-        hints_block = ("\nDomain-specific requirements:\n- " + "\n- ".join(hints) + "\n") if hints else ""
+        hints_block = (
+            ("\nDomain-specific requirements:\n- " + "\n- ".join(hints) + "\n")
+            if hints
+            else ""
+        )
         calls = 0
 
         # Call 1: Spec-aligned solution with introspected APIs and scoped domain guidance
@@ -221,7 +369,9 @@ class AuditedScopedContractHarness(AgenticHarness):
             "- Return ONLY one ```python ... ``` block.\n"
             f"{api_section}\nTask:\n{row.instruction_prompt}\n"
         )
-        solution = extract_python_code(client.generate(draft_prompt, usage=trace.usage, max_output_tokens=4096))
+        solution = extract_python_code(
+            client.generate(draft_prompt, usage=trace.usage, max_output_tokens=4096)
+        )
         calls += 1
         syn_ok, syn_err = _check_syntax(solution)
 
@@ -230,13 +380,19 @@ class AuditedScopedContractHarness(AgenticHarness):
                 f"Fix the Python syntax error and return ONLY one ```python ... ``` block.\n"
                 f"Error: {syn_err}\n\nTask:\n{row.instruction_prompt}\n\nCode:\n```python\n{solution}\n```\n"
             )
-            repaired = extract_python_code(client.generate(fix_prompt, usage=trace.usage, max_output_tokens=4096))
+            repaired = extract_python_code(
+                client.generate(fix_prompt, usage=trace.usage, max_output_tokens=4096)
+            )
             calls += 1
             if _check_syntax(repaired)[0]:
                 solution, syn_ok, syn_err = repaired, True, ""
 
         test_code, tests_ok, smoke_ok, failure_output = "", False, False, syn_err
-        issues = _audit_contracts(solution, row.instruction_prompt, libs) if syn_ok else [syn_err]
+        issues = (
+            _audit_contracts(solution, row.instruction_prompt, libs)
+            if syn_ok
+            else [syn_err]
+        )
 
         # Call 2: Blind spec-first verification tests scoped to task domain
         if syn_ok and calls < 4:
@@ -251,10 +407,23 @@ class AuditedScopedContractHarness(AgenticHarness):
                 "- Return ONLY one ```python ... ``` block.\n"
                 f"{api_section[:1400]}\nTask:\n{row.instruction_prompt}\n"
             )
-            test_code = _sanitize_tests(extract_python_code(client.generate(test_prompt, usage=trace.usage, max_output_tokens=2048)))
+            test_code = _sanitize_tests(
+                extract_python_code(
+                    client.generate(
+                        test_prompt, usage=trace.usage, max_output_tokens=2048
+                    )
+                )
+            )
             calls += 1
-            tests_ok, out = run_python_sandbox(_build_sandbox_script(solution, test_code, libs), timeout_sec=10)
-            smoke_ok = tests_ok or run_python_sandbox(_build_sandbox_script(solution, "", libs), timeout_sec=10)[0]
+            tests_ok, out = run_python_sandbox(
+                _build_sandbox_script(solution, test_code, libs), timeout_sec=10
+            )
+            smoke_ok = (
+                tests_ok
+                or run_python_sandbox(
+                    _build_sandbox_script(solution, "", libs), timeout_sec=10
+                )[0]
+            )
             failure_output = "" if tests_ok else (out or "Sandbox execution failed.")
 
         best_solution, best_rank = solution, _rank(syn_ok, tests_ok, smoke_ok, issues)
@@ -262,7 +431,15 @@ class AuditedScopedContractHarness(AgenticHarness):
         # Calls 3-4: Targeted repair only when syntax, self-tests, or static contract audit fail
         while calls < 4 and (not syn_ok or not tests_ok or issues):
             err_tail = failure_output.strip()[-1600:]
-            audit_block = ("\nStatic contract audit issues to fix:\n- " + "\n- ".join(issues) + "\n") if issues else ""
+            audit_block = (
+                (
+                    "\nStatic contract audit issues to fix:\n- "
+                    + "\n- ".join(issues)
+                    + "\n"
+                )
+                if issues
+                else ""
+            )
             repair_prompt = (
                 "Diagnose and fix all bugs and contract violations in the candidate Python solution below.\n"
                 f"{audit_block}{hints_block}"
@@ -270,10 +447,18 @@ class AuditedScopedContractHarness(AgenticHarness):
                 "- Return ONLY one ```python ... ``` block with the complete corrected solution (no test code).\n"
                 f"{api_section[:1400]}\nTask:\n{row.instruction_prompt}\n\n"
                 f"Current solution:\n```python\n{solution}\n```\n\n"
-                + (f"Independent spec tests:\n```python\n{test_code}\n```\n\n" if test_code else "")
+                + (
+                    f"Independent spec tests:\n```python\n{test_code}\n```\n\n"
+                    if test_code
+                    else ""
+                )
                 + (f"Sandbox output:\n```\n{err_tail}\n```\n" if err_tail else "")
             )
-            repaired = extract_python_code(client.generate(repair_prompt, usage=trace.usage, max_output_tokens=4096))
+            repaired = extract_python_code(
+                client.generate(
+                    repair_prompt, usage=trace.usage, max_output_tokens=4096
+                )
+            )
             calls += 1
             rep_ok, rep_err = _check_syntax(repaired)
             if not rep_ok:
@@ -281,15 +466,29 @@ class AuditedScopedContractHarness(AgenticHarness):
                 continue
 
             rep_issues = _audit_contracts(repaired, row.instruction_prompt, libs)
-            rep_tests_ok, rep_out = run_python_sandbox(_build_sandbox_script(repaired, test_code, libs), timeout_sec=10)
-            rep_smoke_ok = rep_tests_ok or run_python_sandbox(_build_sandbox_script(repaired, "", libs), timeout_sec=10)[0]
+            rep_tests_ok, rep_out = run_python_sandbox(
+                _build_sandbox_script(repaired, test_code, libs), timeout_sec=10
+            )
+            rep_smoke_ok = (
+                rep_tests_ok
+                or run_python_sandbox(
+                    _build_sandbox_script(repaired, "", libs), timeout_sec=10
+                )[0]
+            )
             rep_rank = _rank(True, rep_tests_ok, rep_smoke_ok, rep_issues)
 
             if rep_rank >= best_rank:
                 best_solution, best_rank = repaired, rep_rank
 
-            solution, syn_ok, tests_ok, issues = repaired, True, rep_tests_ok, rep_issues
-            failure_output = "" if rep_tests_ok else (rep_out or "Sandbox execution failed.")
+            solution, syn_ok, tests_ok, issues = (
+                repaired,
+                True,
+                rep_tests_ok,
+                rep_issues,
+            )
+            failure_output = (
+                "" if rep_tests_ok else (rep_out or "Sandbox execution failed.")
+            )
 
         trace.final_solution = best_solution
         trace.turns_used = calls

@@ -7,7 +7,21 @@ from gemma_client import GemmaClient
 from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
 
-_STDLIB = {"os", "sys", "re", "math", "json", "csv", "time", "random", "datetime", "threading", "subprocess", "base64", "typing"}
+_STDLIB = {
+    "os",
+    "sys",
+    "re",
+    "math",
+    "json",
+    "csv",
+    "time",
+    "random",
+    "datetime",
+    "threading",
+    "subprocess",
+    "base64",
+    "typing",
+}
 
 _PRELUDE = (
     "import os, sys, tempfile, atexit, functools\n"
@@ -70,7 +84,9 @@ def _extract_code(raw: str) -> str:
 
 def _probe_installed_apis(instruction: str, libs: list[str]) -> str:
     mods: list[str] = []
-    for m in re.findall(r"(?m)^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", instruction):
+    for m in re.findall(
+        r"(?m)^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", instruction
+    ):
         name = m[0] or m[1]
         if name and name.split(".")[0] not in _STDLIB and name not in mods:
             mods.append(name)
@@ -111,13 +127,30 @@ def _static_audit(solution: str, instruction: str) -> list[str]:
     if re.search(r"(?m)^\s*plt\.show\s*\(", solution):
         warns.append("Calls plt.show(), which blocks headless execution.")
     if re.search(r"engine\s*=\s*['\"]xlwt['\"]", solution):
-        warns.append("pandas 2.x has no 'xlwt' Excel writer engine; write .xls directly with xlwt.Workbook().")
-    if "requests" in instruction and re.search(r"\bresponse\.ok\b|\bresp\.ok\b|\br\.ok\b", solution):
-        warns.append("Uses response.ok; minimal mock responses often only expose response.status_code == 200 and response.text.")
-    if "urllib.request" in instruction and re.search(r"with\s+urllib\.request\.urlopen\s*\(", solution):
-        warns.append("Uses `with urllib.request.urlopen(...)`; prefer `resp = urllib.request.urlopen(url); data = resp.read()` for MagicMock compatibility.")
-    if "subprocess" in instruction and "threading" in instruction and "subprocess.run(" in solution and "Popen" not in solution:
-        warns.append("Uses subprocess.run() instead of subprocess.Popen(); Popen + wait() + returncode is cleaner for concurrent execution and mocks.")
+        warns.append(
+            "pandas 2.x has no 'xlwt' Excel writer engine; write .xls directly with xlwt.Workbook()."
+        )
+    if "requests" in instruction and re.search(
+        r"\bresponse\.ok\b|\bresp\.ok\b|\br\.ok\b", solution
+    ):
+        warns.append(
+            "Uses response.ok; minimal mock responses often only expose response.status_code == 200 and response.text."
+        )
+    if "urllib.request" in instruction and re.search(
+        r"with\s+urllib\.request\.urlopen\s*\(", solution
+    ):
+        warns.append(
+            "Uses `with urllib.request.urlopen(...)`; prefer `resp = urllib.request.urlopen(url); data = resp.read()` for MagicMock compatibility."
+        )
+    if (
+        "subprocess" in instruction
+        and "threading" in instruction
+        and "subprocess.run(" in solution
+        and "Popen" not in solution
+    ):
+        warns.append(
+            "Uses subprocess.run() instead of subprocess.Popen(); Popen + wait() + returncode is cleaner for concurrent execution and mocks."
+        )
     if re.search(r"\brsa\.(generate_keypair|export_key)\b", solution):
         warns.append("Invalid rsa API; use rsa.newkeys(bits) and privkey.save_pkcs1().")
     return warns
@@ -126,22 +159,39 @@ def _static_audit(solution: str, instruction: str) -> list[str]:
 def _diagnose_error(err_out: str, solution: str, instruction: str) -> str:
     hints = _static_audit(solution, instruction)
     if re.search(r"No Excel writer|engine", err_out, re.I):
-        hints.append("High-level wrapper lacks requested engine; use the imported low-level library directly (e.g., xlwt.Workbook).")
+        hints.append(
+            "High-level wrapper lacks requested engine; use the imported low-level library directly (e.g., xlwt.Workbook)."
+        )
     if "AttributeError" in err_out:
-        hints.append("AttributeError: verify exact installed module/class methods from the live API probe and mock-safe attributes (e.g. status_code instead of ok).")
+        hints.append(
+            "AttributeError: verify exact installed module/class methods from the live API probe and mock-safe attributes (e.g. status_code instead of ok)."
+        )
     if "MagicMock" in err_out:
-        hints.append("Mock incompatibility: avoid context-manager wrapping of urlopen() and avoid unrequested kwargs on open()/requests.get().")
+        hints.append(
+            "Mock incompatibility: avoid context-manager wrapping of urlopen() and avoid unrequested kwargs on open()/requests.get()."
+        )
     if "ValueError" in err_out or "TypeError" in err_out:
-        hints.append("ValueError/TypeError: check installed signatures, remove over-strict validation not required by spec (e.g. don't require DatetimeIndex unless specified), and handle edge cases.")
+        hints.append(
+            "ValueError/TypeError: check installed signatures, remove over-strict validation not required by spec (e.g. don't require DatetimeIndex unless specified), and handle edge cases."
+        )
     if "AssertionError" in err_out:
-        hints.append("Contract assertion failed: verify exact return types, tuple ordering, column names, plot labels, sampling without replacement vs replacement, and semantic invariants.")
+        hints.append(
+            "Contract assertion failed: verify exact return types, tuple ordering, column names, plot labels, sampling without replacement vs replacement, and semantic invariants."
+        )
     if re.search(r"timeout|timed out", err_out, re.I):
-        hints.append("Timed out: avoid slow operations (use 512/1024-bit keys, remove plt.show(), add timeouts on live network calls).")
-    return " | ".join(dict.fromkeys(hints)) or "Inspect the traceback carefully and fix all root causes in the solution."
+        hints.append(
+            "Timed out: avoid slow operations (use 512/1024-bit keys, remove plt.show(), add timeouts on live network calls)."
+        )
+    return (
+        " | ".join(dict.fromkeys(hints))
+        or "Inspect the traceback carefully and fix all root causes in the solution."
+    )
 
 
 class ContractProbeRepairHarness(AgenticHarness):
-    def _eval(self, solution: str, tests: str) -> tuple[tuple[int, int, int, int], bool, str]:
+    def _eval(
+        self, solution: str, tests: str
+    ) -> tuple[tuple[int, int, int, int], bool, str]:
         if not solution.strip():
             return (0, 0, 0, -1), False, "Empty solution extracted."
         try:
@@ -167,8 +217,12 @@ class ContractProbeRepairHarness(AgenticHarness):
             "    globals()[_TARGET] = _wrap\n"
             "_PRE_KEYS = set(globals())\n"
         )
-        ok_t, out_t = run_python_sandbox(f"{_PRELUDE}\n{solution}\n{wrap}\n{tests}\n{_RUNNER}", timeout_sec=10)
-        m = re.search(r"__RES__ passed=(\d+) total=(\d+) crashes=(\d+) calls=(\d+)", out_t or "")
+        ok_t, out_t = run_python_sandbox(
+            f"{_PRELUDE}\n{solution}\n{wrap}\n{tests}\n{_RUNNER}", timeout_sec=10
+        )
+        m = re.search(
+            r"__RES__ passed=(\d+) total=(\d+) crashes=(\d+) calls=(\d+)", out_t or ""
+        )
         if ok_t:
             passed = int(m.group(1)) if m else 1
             return (2, 1, passed, 0), True, out_t
@@ -179,7 +233,11 @@ class ContractProbeRepairHarness(AgenticHarness):
 
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name=self.__class__.__name__)
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name=self.__class__.__name__,
+        )
         libs = parse_libs_field(row.libs)
         try:
             lib_docs = (introspect_libs(row.libs, row.instruction_prompt) or "")[:2800]
@@ -255,7 +313,9 @@ class ContractProbeRepairHarness(AgenticHarness):
             solution = cand
             score, all_ok, err_out = self._eval(solution, tests)
             audits = _static_audit(solution, row.instruction_prompt)
-            if score > best_score or (score == best_score and len(audits) < best_audits):
+            if score > best_score or (
+                score == best_score and len(audits) < best_audits
+            ):
                 best_sol, best_score, best_audits = solution, score, len(audits)
 
         # Optional targeted refinement if tests passed but high-confidence static hazards remain

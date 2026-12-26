@@ -34,7 +34,21 @@ if _fns:
     print(f"__RES__ passed={_passed} total={len(_fns)} crashes={_crashes}")
 """
 
-_STDLIB = {"os", "sys", "re", "math", "json", "csv", "time", "random", "datetime", "threading", "subprocess", "base64", "typing"}
+_STDLIB = {
+    "os",
+    "sys",
+    "re",
+    "math",
+    "json",
+    "csv",
+    "time",
+    "random",
+    "datetime",
+    "threading",
+    "subprocess",
+    "base64",
+    "typing",
+}
 
 
 def _extract_code(raw: str) -> str:
@@ -52,7 +66,9 @@ def _extract_code(raw: str) -> str:
 
 def _probe_installed_apis(instruction: str, libs: list[str]) -> str:
     mods: list[str] = []
-    for m in re.findall(r"(?m)^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", instruction):
+    for m in re.findall(
+        r"(?m)^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", instruction
+    ):
         name = m[0] or m[1]
         if name and name.split(".")[0] not in _STDLIB and name not in mods:
             mods.append(name)
@@ -86,7 +102,9 @@ def _probe_installed_apis(instruction: str, libs: list[str]) -> str:
 
 
 class IntrospectVerifyRepairHarness(AgenticHarness):
-    def _eval(self, solution: str, tests: str) -> tuple[tuple[int, int, int, int], bool, str]:
+    def _eval(
+        self, solution: str, tests: str
+    ) -> tuple[tuple[int, int, int, int], bool, str]:
         if not solution.strip():
             return (0, 0, 0, -1), False, "Empty solution extracted."
         try:
@@ -98,7 +116,9 @@ class IntrospectVerifyRepairHarness(AgenticHarness):
             return (0, 0, 0, -1), False, out_sol
         if not tests.strip():
             return (2, 1, 0, 0), True, ""
-        script = f"{_PRELUDE}\n{solution}\n_PRE_KEYS = set(globals())\n{tests}\n{_RUNNER}"
+        script = (
+            f"{_PRELUDE}\n{solution}\n_PRE_KEYS = set(globals())\n{tests}\n{_RUNNER}"
+        )
         ok_t, out_t = run_python_sandbox(script, timeout_sec=10)
         m = re.search(r"__RES__ passed=(\d+) total=(\d+) crashes=(\d+)", out_t)
         if m:
@@ -111,13 +131,19 @@ class IntrospectVerifyRepairHarness(AgenticHarness):
 
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name=self.__class__.__name__)
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name=self.__class__.__name__,
+        )
         libs = parse_libs_field(row.libs)
         try:
             lib_docs = (introspect_libs(row.libs, row.instruction_prompt) or "")[:3600]
         except Exception:
             lib_docs = ""
-        docs_block = f"\n=== INSTALLED LIBRARY API DOCS ===\n{lib_docs}\n" if lib_docs else ""
+        docs_block = (
+            f"\n=== INSTALLED LIBRARY API DOCS ===\n{lib_docs}\n" if lib_docs else ""
+        )
         calls = 0
 
         # Call 1: API-grounded, mock-friendly, spec-faithful solution
@@ -165,7 +191,9 @@ class IntrospectVerifyRepairHarness(AgenticHarness):
         while not all_ok and calls < 4:
             if not probe_block:
                 probe = _probe_installed_apis(row.instruction_prompt, libs)
-                probe_block = f"\n=== LIVE INSTALLED API PROBE ===\n{probe}\n" if probe else ""
+                probe_block = (
+                    f"\n=== LIVE INSTALLED API PROBE ===\n{probe}\n" if probe else ""
+                )
             repair_prompt = (
                 "The Python solution failed sandbox verification. Diagnose the traceback and fix all root causes in the solution.\n"
                 "- Strictly follow the task specification and verified installed APIs below (do NOT hardcode test inputs).\n"

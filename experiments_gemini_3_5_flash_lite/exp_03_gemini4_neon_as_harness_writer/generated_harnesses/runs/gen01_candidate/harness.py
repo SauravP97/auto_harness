@@ -24,11 +24,13 @@ def _build_sandbox_script(solution: str, test_code: str, libs: list[str]) -> str
         "atexit.register(shutil.rmtree, _tmp_dir, True)",
     ]
     if any(lib in ("matplotlib", "seaborn") for lib in libs):
-        preamble.extend([
-            "os.environ['MPLBACKEND'] = 'Agg'",
-            "import matplotlib",
-            "matplotlib.use('Agg')",
-        ])
+        preamble.extend(
+            [
+                "os.environ['MPLBACKEND'] = 'Agg'",
+                "import matplotlib",
+                "matplotlib.use('Agg')",
+            ]
+        )
     parts = ["\n".join(preamble), solution]
     if test_code.strip():
         parts.append(test_code)
@@ -71,7 +73,9 @@ class IntrospectTestRepairHarness(AgenticHarness):
             "- Return ONLY one ```python ... ``` block.\n"
             f"{api_section}\nTask:\n{row.instruction_prompt}\n"
         )
-        raw_draft = client.generate(draft_prompt, usage=trace.usage, max_output_tokens=4096)
+        raw_draft = client.generate(
+            draft_prompt, usage=trace.usage, max_output_tokens=4096
+        )
         solution = extract_python_code(raw_draft)
         turns = 1
 
@@ -93,7 +97,9 @@ class IntrospectTestRepairHarness(AgenticHarness):
                 f"Task:\n{row.instruction_prompt}\n\n"
                 f"Candidate solution:\n```python\n{solution}\n```\n"
             )
-            raw_tests = client.generate(test_prompt, usage=trace.usage, max_output_tokens=2048)
+            raw_tests = client.generate(
+                test_prompt, usage=trace.usage, max_output_tokens=2048
+            )
             turns += 1
             candidate_tests = extract_python_code(raw_tests)
             tests_syn_ok, _ = _check_syntax(candidate_tests)
@@ -120,10 +126,16 @@ class IntrospectTestRepairHarness(AgenticHarness):
                 f"{api_section[:1600]}\n"
                 f"Task:\n{row.instruction_prompt}\n\n"
                 f"Current solution:\n```python\n{solution}\n```\n\n"
-                + (f"Self-test script:\n```python\n{test_code}\n```\n\n" if test_code else "")
+                + (
+                    f"Self-test script:\n```python\n{test_code}\n```\n\n"
+                    if test_code
+                    else ""
+                )
                 + f"Traceback / output:\n```\n{err_tail}\n```\n"
             )
-            raw_repair = client.generate(repair_prompt, usage=trace.usage, max_output_tokens=4096)
+            raw_repair = client.generate(
+                repair_prompt, usage=trace.usage, max_output_tokens=4096
+            )
             turns += 1
             repaired = extract_python_code(raw_repair)
             rep_syn_ok, _ = _check_syntax(repaired)

@@ -75,7 +75,9 @@ def _clean_code(raw: str) -> str:
 
 def _probe_apis(instruction: str, libs: list[str]) -> str:
     mods: list[str] = []
-    for a, b in re.findall(r"(?m)^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", instruction):
+    for a, b in re.findall(
+        r"(?m)^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", instruction
+    ):
         name = a or b
         if name and name.split(".")[0] not in _UTIL_MODS and name not in mods:
             mods.append(name)
@@ -114,15 +116,29 @@ def _static_audit(solution: str, instruction: str) -> list[str]:
     if re.search(r"(?m)^\s*plt\.show\s*\(", solution):
         warns.append("Calls plt.show(), which blocks headless execution.")
     if re.search(r"engine\s*=\s*['\"]xlwt['\"]", solution):
-        warns.append("pandas to_excel(engine='xlwt') is removed in pandas 2.x; write .xls with xlwt.Workbook() directly (or pandas default engine for .xlsx).")
+        warns.append(
+            "pandas to_excel(engine='xlwt') is removed in pandas 2.x; write .xls with xlwt.Workbook() directly (or pandas default engine for .xlsx)."
+        )
     if re.search(r"pd\.to_datetime\s*\([^)]*\.index\b", solution):
-        warns.append("pd.to_datetime() on a plain integer RangeIndex converts ints to 1970 nanoseconds; only convert string/date indexes, and build a date_range or pass period for RangeIndex.")
+        warns.append(
+            "pd.to_datetime() on a plain integer RangeIndex converts ints to 1970 nanoseconds; only convert string/date indexes, and build a date_range or pass period for RangeIndex."
+        )
     if "threading" in instruction and re.search(r"\bsubprocess\.run\s*\(", solution):
-        warns.append("subprocess.run() breaks Popen mocks without a 2-tuple communicate(); use subprocess.Popen + wait(), reading p.returncode if isinstance(p.returncode, int) else rc.")
-    if "csv" in instruction and re.search(r"\bopen\s*\([^)]*(?:newline|encoding)\s*=", solution) and not re.search(r"utf-?8|encoding", instruction, re.I):
-        warns.append("Unrequested extra kwargs in open() (e.g. newline/encoding) can break strict mock_open assertions; prefer minimal open(path, 'w').")
+        warns.append(
+            "subprocess.run() breaks Popen mocks without a 2-tuple communicate(); use subprocess.Popen + wait(), reading p.returncode if isinstance(p.returncode, int) else rc."
+        )
+    if (
+        "csv" in instruction
+        and re.search(r"\bopen\s*\([^)]*(?:newline|encoding)\s*=", solution)
+        and not re.search(r"utf-?8|encoding", instruction, re.I)
+    ):
+        warns.append(
+            "Unrequested extra kwargs in open() (e.g. newline/encoding) can break strict mock_open assertions; prefer minimal open(path, 'w')."
+        )
     if "urlopen" in solution and not re.search(r"isinstance\s*\([^)]*bytes", solution):
-        warns.append("urlopen() mocks may use either direct .read() or context-manager __enter__().read(); support both by checking isinstance(raw, (bytes, bytearray, str)) before falling back to `with resp as r: r.read()`.")
+        warns.append(
+            "urlopen() mocks may use either direct .read() or context-manager __enter__().read(); support both by checking isinstance(raw, (bytes, bytearray, str)) before falling back to `with resp as r: r.read()`."
+        )
     try:
         tree = ast.parse(solution)
     except SyntaxError:
@@ -133,19 +149,34 @@ def _static_audit(solution: str, instruction: str) -> list[str]:
         for line in blocks[-1].splitlines():
             s = line.strip()
             if s.startswith("import "):
-                syms = [p.strip().split(" as ")[-1].split(".")[0] for p in s[7:].split(",")]
+                syms = [
+                    p.strip().split(" as ")[-1].split(".")[0] for p in s[7:].split(",")
+                ]
             elif s.startswith("from ") and " import " in s:
-                syms = [p.strip().split(" as ")[-1] for p in s.split(" import ", 1)[1].split(",")]
+                syms = [
+                    p.strip().split(" as ")[-1]
+                    for p in s.split(" import ", 1)[1].split(",")
+                ]
             else:
                 continue
             syms = [x for x in syms if x and x not in _UTIL_MODS]
             if syms and not any(x in used for x in syms):
-                warns.append(f"Starter import unused: `{s}` — verify the intended library API is used.")
-    if not re.search(r"Exception:|error occurs|issue generating|general error", instruction, re.I):
+                warns.append(
+                    f"Starter import unused: `{s}` — verify the intended library API is used."
+                )
+    if not re.search(
+        r"Exception:|error occurs|issue generating|general error", instruction, re.I
+    ):
         for node in ast.walk(tree):
             if isinstance(node, ast.Try) and len(node.body) > 6:
-                if any(h.type is None or (isinstance(h.type, ast.Name) and h.type.id == "Exception") for h in node.handlers):
-                    warns.append("Broad `except Exception` wraps core logic and may mask real bugs.")
+                if any(
+                    h.type is None
+                    or (isinstance(h.type, ast.Name) and h.type.id == "Exception")
+                    for h in node.handlers
+                ):
+                    warns.append(
+                        "Broad `except Exception` wraps core logic and may mask real bugs."
+                    )
                     break
     return warns
 
@@ -153,20 +184,45 @@ def _static_audit(solution: str, instruction: str) -> list[str]:
 def _error_hint(err_out: str) -> str:
     hints: list[str] = []
     if "MagicMock" in err_out or "unpack" in err_out:
-        hints.append("Mock-compatibility failure detected: handle both direct and context-manager mocks (e.g. urlopen) and prefer Popen + wait() with integer returncode check.")
-    if "No Excel writer" in err_out or "calamine" in err_out or "xlrd" in err_out or "openpyxl" in err_out:
-        hints.append("Excel format/engine mismatch: match the writer to file extension (.xls via xlwt.Workbook(), .xlsx via pandas/openpyxl) and verify pd.read_excel() round-trip.")
+        hints.append(
+            "Mock-compatibility failure detected: handle both direct and context-manager mocks (e.g. urlopen) and prefer Popen + wait() with integer returncode check."
+        )
+    if (
+        "No Excel writer" in err_out
+        or "calamine" in err_out
+        or "xlrd" in err_out
+        or "openpyxl" in err_out
+    ):
+        hints.append(
+            "Excel format/engine mismatch: match the writer to file extension (.xls via xlwt.Workbook(), .xlsx via pandas/openpyxl) and verify pd.read_excel() round-trip."
+        )
     if "complete cycles" in err_out or "observation" in err_out:
-        hints.append("Time-series index/frequency mismatch: do not call pd.to_datetime() on integer RangeIndex; preserve all rows when setting frequency/period.")
+        hints.append(
+            "Time-series index/frequency mismatch: do not call pd.to_datetime() on integer RangeIndex; preserve all rows when setting frequency/period."
+        )
     if "columns passed" in err_out or "ValueError" in err_out:
-        hints.append("Check input tuple arity (slice/extract needed leading fields safely) and exact exception/validation conditions from the spec.")
+        hints.append(
+            "Check input tuple arity (slice/extract needed leading fields safely) and exact exception/validation conditions from the spec."
+        )
     if "SyntaxError" in err_out:
-        hints.append("Previous output had a syntax error or truncation; write concise, complete code without lengthy comments or docstrings.")
-    return ("\n=== ERROR-SPECIFIC DIAGNOSTICS ===\n" + "\n".join(f"- {h}" for h in hints) + "\n") if hints else ""
+        hints.append(
+            "Previous output had a syntax error or truncation; write concise, complete code without lengthy comments or docstrings."
+        )
+    return (
+        (
+            "\n=== ERROR-SPECIFIC DIAGNOSTICS ===\n"
+            + "\n".join(f"- {h}" for h in hints)
+            + "\n"
+        )
+        if hints
+        else ""
+    )
 
 
 class ContractVerifyDiagnoseRepairHarness(AgenticHarness):
-    def _eval(self, solution: str, tests: str) -> tuple[tuple[int, int, int, int], bool, str]:
+    def _eval(
+        self, solution: str, tests: str
+    ) -> tuple[tuple[int, int, int, int], bool, str]:
         if not solution.strip():
             return (-1, 0, 0, -1), False, "Empty solution."
         try:
@@ -177,7 +233,11 @@ class ContractVerifyDiagnoseRepairHarness(AgenticHarness):
         if not ok_sol:
             return (1, 0, 0, -1), False, out_sol or "Import/load error."
         if not tests.strip():
-            return (2, 0, 0, 0), False, "NO_TESTS_EXECUTED: empty or invalid self-tests."
+            return (
+                (2, 0, 0, 0),
+                False,
+                "NO_TESTS_EXECUTED: empty or invalid self-tests.",
+            )
         defs = re.findall(r"(?m)^def\s+(\w+)\s*\(", solution)
         target = "task_func" if "task_func" in defs else (defs[0] if defs else "")
         wrap = (
@@ -190,8 +250,12 @@ class ContractVerifyDiagnoseRepairHarness(AgenticHarness):
             "    globals()[_TARGET] = _wrap\n"
             "_PRE_KEYS = set(globals())\n"
         )
-        ok_t, out_t = run_python_sandbox(f"{_PRELUDE}\n{solution}\n{wrap}\n{tests}\n{_RUNNER}", timeout_sec=10)
-        m = re.search(r"__RES__ passed=(\d+) total=(\d+) crashes=(\d+) calls=(\d+)", out_t or "")
+        ok_t, out_t = run_python_sandbox(
+            f"{_PRELUDE}\n{solution}\n{wrap}\n{tests}\n{_RUNNER}", timeout_sec=10
+        )
+        m = re.search(
+            r"__RES__ passed=(\d+) total=(\d+) crashes=(\d+) calls=(\d+)", out_t or ""
+        )
         if ok_t:
             return (3, 1, int(m.group(1)) if m else 1, 0), True, out_t or ""
         if m:
@@ -201,13 +265,19 @@ class ContractVerifyDiagnoseRepairHarness(AgenticHarness):
 
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name=self.__class__.__name__)
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name=self.__class__.__name__,
+        )
         libs = parse_libs_field(row.libs)
         try:
             lib_docs = (introspect_libs(row.libs, row.instruction_prompt) or "")[:2400]
         except Exception:
             lib_docs = ""
-        docs_block = f"\n=== INSTALLED LIBRARY DOCS ===\n{lib_docs}\n" if lib_docs else ""
+        docs_block = (
+            f"\n=== INSTALLED LIBRARY DOCS ===\n{lib_docs}\n" if lib_docs else ""
+        )
         calls = 0
 
         # Call 1: Concise, API-grounded, contract-faithful, mock-safe solution
@@ -262,7 +332,12 @@ class ContractVerifyDiagnoseRepairHarness(AgenticHarness):
         best_sol, best_score, best_audits = solution, score, len(audits)
         probe_block = ""
 
-        if not all_ok and score[0] >= 2 and "NO_TESTS_EXECUTED" in err_out and calls < 4:
+        if (
+            not all_ok
+            and score[0] >= 2
+            and "NO_TESTS_EXECUTED" in err_out
+            and calls < 4
+        ):
             tests = _gen_tests()
             score, all_ok, err_out = self._eval(solution, tests)
             if score > best_score:
@@ -272,8 +347,18 @@ class ContractVerifyDiagnoseRepairHarness(AgenticHarness):
         while (not all_ok or audits) and calls < 4:
             if not probe_block:
                 probe = _probe_apis(row.instruction_prompt, libs)
-                probe_block = f"\n=== LIVE INSTALLED API PROBE ===\n{probe}\n" if probe else ""
-            audit_block = ("\n=== STATIC AUDIT ===\n" + "\n".join(f"- {w}" for w in audits) + "\n") if audits else ""
+                probe_block = (
+                    f"\n=== LIVE INSTALLED API PROBE ===\n{probe}\n" if probe else ""
+                )
+            audit_block = (
+                (
+                    "\n=== STATIC AUDIT ===\n"
+                    + "\n".join(f"- {w}" for w in audits)
+                    + "\n"
+                )
+                if audits
+                else ""
+            )
             if all_ok:
                 goal = "Self-tests passed, but static audit flagged real spec/mock/API hazards above. Fix genuine issues concisely while preserving all passing behavior."
                 feedback = ""
@@ -300,11 +385,19 @@ class ContractVerifyDiagnoseRepairHarness(AgenticHarness):
                 continue
             c_score, c_ok, c_out = self._eval(cand, tests)
             c_audits = _static_audit(cand, row.instruction_prompt)
-            if c_score > best_score or (c_score == best_score and len(c_audits) < best_audits):
+            if c_score > best_score or (
+                c_score == best_score and len(c_audits) < best_audits
+            ):
                 best_sol, best_score, best_audits = cand, c_score, len(c_audits)
             if all_ok:
                 break
-            solution, score, all_ok, err_out, audits = cand, c_score, c_ok, c_out, c_audits
+            solution, score, all_ok, err_out, audits = (
+                cand,
+                c_score,
+                c_ok,
+                c_out,
+                c_audits,
+            )
 
         trace.final_solution = best_sol or solution
         trace.turns_used = calls

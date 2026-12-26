@@ -272,7 +272,9 @@ class AutoHarnessGenerator:
             "Generate 2 candidate solutions, test both against self-generated edge-case assertions in `run_python_sandbox`, and repair the stronger candidate if neither passes.",
         ]
 
-        def _eval_single_row(harness: AgenticHarness, row: DataSetRow) -> tuple[DataSetRow, TaskTrace, bool, str]:
+        def _eval_single_row(
+            harness: AgenticHarness, row: DataSetRow
+        ) -> tuple[DataSetRow, TaskTrace, bool, str]:
             try:
                 trace = harness.solve(target_client, row)
                 ok, err = grade_fn(row, trace)
@@ -284,7 +286,12 @@ class AutoHarnessGenerator:
                     harness_name=harness.__class__.__name__,
                     error_history=[f"{type(exc).__name__}: {exc}"],
                 )
-                return row, fallback, False, f"HarnessCrash: {type(exc).__name__}: {exc}"
+                return (
+                    row,
+                    fallback,
+                    False,
+                    f"HarnessCrash: {type(exc).__name__}: {exc}",
+                )
 
         def score_harness(harness: AgenticHarness) -> tuple[float, str]:
             passed, failures = 0, []
@@ -297,16 +304,22 @@ class AutoHarnessGenerator:
             for start in range(0, len(dev_rows), workers):
                 batch = dev_rows[start : start + workers]
                 with ThreadPoolExecutor(max_workers=len(batch)) as pool:
-                    futures = [pool.submit(_eval_single_row, harness, row) for row in batch]
+                    futures = [
+                        pool.submit(_eval_single_row, harness, row) for row in batch
+                    ]
                     batch_results = [fut.result() for fut in futures]
 
                 for row, trace, ok, err in batch_results:
                     traces.append(trace)
                     passed += int(ok)
                     if not ok:
-                        failed_tasks.append({"task_id": row.task_id, "error": err[:250]})
+                        failed_tasks.append(
+                            {"task_id": row.task_id, "error": err[:250]}
+                        )
                         if len(failures) < 5:
-                            failures.append(f"- {row.task_id} (libs={row.libs}): {err[:250]}")
+                            failures.append(
+                                f"- {row.task_id} (libs={row.libs}): {err[:250]}"
+                            )
                 print(
                     f"batch {start + len(batch)}/{len(dev_rows)} done "
                     f"| running pass={passed}/{start + len(batch)}"
@@ -338,7 +351,9 @@ class AutoHarnessGenerator:
         best_path.write_text(SEED_HARNESS_CODE, encoding="utf-8")
         best_harness = self.load_and_validate(best_path)
         best_score, best_failures = score_harness(best_harness)
-        print(f"[gen00_seed] score={100*best_score:.1f}% ({best_path.name}) ==========================")
+        print(
+            f"[gen00_seed] score={100*best_score:.1f}% ({best_path.name}) =========================="
+        )
 
         # Generations 1..N: Propose -> Validate -> Evaluate -> Keep Best
         for gen in range(1, generations + 1):

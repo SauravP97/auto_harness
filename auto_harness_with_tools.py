@@ -48,7 +48,6 @@ from gemma_client import GemmaClient
 from harness_interface import AgenticHarness
 from utils import extract_python_code
 
-
 # ---------------------------------------------------------------------------
 # Helpers (safe libs parsing + optional live API signature introspection)
 # ---------------------------------------------------------------------------
@@ -68,14 +67,18 @@ def parse_libs_field(raw_libs: str | list[str]) -> list[str]:
     return []
 
 
-def introspect_libs(raw_libs: str | list[str], query_text: str, timeout_sec: int = 8) -> str:
+def introspect_libs(
+    raw_libs: str | list[str], query_text: str, timeout_sec: int = 8
+) -> str:
     """Safely inspect installed function signatures & 1-line docstrings for task libraries."""
     import re
 
     libs = parse_libs_field(raw_libs)
     if not libs:
         return ""
-    tokens = sorted(set(re.findall(r"[A-Za-z_][A-Za-z0-9_]{2,}", query_text or "")))[:120]
+    tokens = sorted(set(re.findall(r"[A-Za-z_][A-Za-z0-9_]{2,}", query_text or "")))[
+        :120
+    ]
     probe = f"""
 import importlib, inspect
 libs = {libs!r}
@@ -286,7 +289,9 @@ class AutoHarnessGenerator:
             "total_evaluated": len(ranked),
             "ranked_candidates": ranked,
         }
-        self.leaderboard_path.write_text(json.dumps(leaderboard, indent=2), encoding="utf-8")
+        self.leaderboard_path.write_text(
+            json.dumps(leaderboard, indent=2), encoding="utf-8"
+        )
 
     # ------------------------------------------------------------------
     # Read-Only Filesystem Tools for the Meta-Harness Agentic Proposer
@@ -305,7 +310,9 @@ class AutoHarnessGenerator:
                 if ln.strip()
             ]
             lines = []
-            for r in sorted(rows, key=lambda x: (x["score"], -x["avg_output_tokens"]), reverse=True):
+            for r in sorted(
+                rows, key=lambda x: (x["score"], -x["avg_output_tokens"]), reverse=True
+            ):
                 cname = r.get("candidate_name", r["class_name"])
                 lines.append(
                     f"- {cname} (gen={r.get('generation', '?')}, class={r['class_name']}): "
@@ -332,7 +339,9 @@ class AutoHarnessGenerator:
             for tf in sorted(tdir.glob("*.json")):
                 d = json.loads(tf.read_text(encoding="utf-8"))
                 if not d.get("passed"):
-                    first_err = (d.get("grader_error") or "UnknownError").splitlines()[0][:140]
+                    first_err = (d.get("grader_error") or "UnknownError").splitlines()[
+                        0
+                    ][:140]
                     lines.append(
                         f"- {d['task_id']} | libs={d.get('libs')} | calls={d.get('api_calls')} "
                         f"| turns={d.get('turns_used')} | err={first_err}"
@@ -344,7 +353,9 @@ class AutoHarnessGenerator:
             safe_id = task_id.replace("/", "__")
             tf = self._run_dir(candidate_name) / "traces" / f"{safe_id}.json"
             if not tf.exists():
-                return f"Error: trace for '{task_id}' not found under '{candidate_name}'."
+                return (
+                    f"Error: trace for '{task_id}' not found under '{candidate_name}'."
+                )
             d = json.loads(tf.read_text(encoding="utf-8"))
             return (
                 f"TASK: {d['task_id']} | PASSED: {d['passed']} | LIBS: {d['libs']}\n"
@@ -394,7 +405,15 @@ class AutoHarnessGenerator:
     def _is_transient_api_error(exc: Exception) -> bool:
         """True for retryable 5xx/429/network errors (never for 400/404/auth errors)."""
         msg = f"{type(exc).__name__}: {exc}".upper()
-        if any(p in msg for p in ("INVALID_ARGUMENT", "API_KEY_INVALID", "PERMISSION_DENIED", "NOT_FOUND")):
+        if any(
+            p in msg
+            for p in (
+                "INVALID_ARGUMENT",
+                "API_KEY_INVALID",
+                "PERMISSION_DENIED",
+                "NOT_FOUND",
+            )
+        ):
             return False
         return any(
             k in msg
@@ -415,7 +434,9 @@ class AutoHarnessGenerator:
             )
         )
 
-    def _send_chat_with_retry(self, chat: Any, payload: Any, max_retries: int = 6) -> Any:
+    def _send_chat_with_retry(
+        self, chat: Any, payload: Any, max_retries: int = 6
+    ) -> Any:
         """Retry transient 503/429/5xx errors on chat.send_message without losing chat state."""
         last_err: Exception | None = None
         for attempt in range(1, max_retries + 1):
@@ -425,13 +446,15 @@ class AutoHarnessGenerator:
                 if not self._is_transient_api_error(exc) or attempt == max_retries:
                     raise
                 last_err = exc
-                backoff = min(60.0, (2.0 ** attempt) + random.uniform(0.5, 2.0))
+                backoff = min(60.0, (2.0**attempt) + random.uniform(0.5, 2.0))
                 print(
                     f"  [meta-agent retry {attempt}/{max_retries}] "
                     f"{type(exc).__name__}: {str(exc)[:120]} (sleep {backoff:.1f}s)"
                 )
                 time.sleep(backoff)
-        raise RuntimeError(f"chat.send_message failed after {max_retries} retries: {last_err}")
+        raise RuntimeError(
+            f"chat.send_message failed after {max_retries} retries: {last_err}"
+        )
 
     def _propose_code_via_agent(
         self,
@@ -460,7 +483,9 @@ class AutoHarnessGenerator:
             automatic_function_calling={"disable": True},
         )
 
-        chat = self.architect.client.chats.create(model=self.architect.model, config=config)
+        chat = self.architect.client.chats.create(
+            model=self.architect.model, config=config
+        )
         user_msg = (
             f"{self._contract_block()}\n\n"
             f"Current best candidate in archive: `{parent_name}`.\n"
@@ -481,7 +506,11 @@ class AutoHarnessGenerator:
                 args = dict(fc.args or {})
                 print(f"  [meta-agent tool {steps}/{max_tool_steps}] {fc.name}({args})")
                 result = fn(**args) if fn else f"Error: unknown tool {fc.name}"
-                parts.append(types.Part.from_function_response(name=fc.name, response={"result": result}))
+                parts.append(
+                    types.Part.from_function_response(
+                        name=fc.name, response={"result": result}
+                    )
+                )
             response = self._send_chat_with_retry(chat, parts, max_retries=max_retries)
 
         # If the agent hit max_tool_steps while still requesting tools, ask it to finalize code now
@@ -493,7 +522,11 @@ class AutoHarnessGenerator:
             )
 
         chunks = []
-        if response.candidates and response.candidates[0].content and response.candidates[0].content.parts:
+        if (
+            response.candidates
+            and response.candidates[0].content
+            and response.candidates[0].content.parts
+        ):
             for part in response.candidates[0].content.parts:
                 if not getattr(part, "thought", False) and getattr(part, "text", None):
                     chunks.append(part.text)
@@ -518,14 +551,20 @@ class AutoHarnessGenerator:
     # Validation & Generation
     # ------------------------------------------------------------------
 
-    def load_and_validate(self, harness_path: Path, smoke_test: bool = True) -> AgenticHarness:
+    def load_and_validate(
+        self, harness_path: Path, smoke_test: bool = True
+    ) -> AgenticHarness:
         """AST-check, import, instantiate the AgenticHarness subclass, and smoke-test it."""
         source = harness_path.read_text(encoding="utf-8")
         ast.parse(source)
         if "row.test" in source:
-            raise ValueError("Leakage check failed: generated harness must never reference `row.test`.")
+            raise ValueError(
+                "Leakage check failed: generated harness must never reference `row.test`."
+            )
 
-        spec = importlib.util.spec_from_file_location(harness_path.stem, str(harness_path))
+        spec = importlib.util.spec_from_file_location(
+            harness_path.stem, str(harness_path)
+        )
         if spec is None or spec.loader is None:
             raise ImportError(f"Cannot load module from {harness_path}")
         mod = importlib.util.module_from_spec(spec)
@@ -539,11 +578,14 @@ class AutoHarnessGenerator:
             and obj.__module__ == mod.__name__
         ]
         if not subclasses:
-            raise ValueError("No concrete subclass of `AgenticHarness` found in generated file.")
+            raise ValueError(
+                "No concrete subclass of `AgenticHarness` found in generated file."
+            )
 
         harness = subclasses[-1]()
 
         if smoke_test:
+
             class _MockClient:
                 model = "mock-model"
 
@@ -586,7 +628,9 @@ class AutoHarnessGenerator:
         out_path = self.work_dir / f"{name}.py"
         goal = improvement_goal
         last_err: Exception | None = None
-        can_use_tools = self.use_agentic_proposer and hasattr(getattr(self.architect, "client", None), "chats")
+        can_use_tools = self.use_agentic_proposer and hasattr(
+            getattr(self.architect, "client", None), "chats"
+        )
 
         for attempt in range(1, max_fix_retries + 1):
             if can_use_tools and attempt == 1:
@@ -595,9 +639,13 @@ class AutoHarnessGenerator:
                 except Exception as exc:
                     if self._is_transient_api_error(exc):
                         # Only happens if all 6 retries inside _propose_code_via_agent were exhausted
-                        print(f"  [meta-agent transient outage after retries] {type(exc).__name__}: {exc}")
+                        print(
+                            f"  [meta-agent transient outage after retries] {type(exc).__name__}: {exc}"
+                        )
                         raise
-                    print(f"  [meta-agent unsupported on this model -> one-shot fallback] {type(exc).__name__}: {exc}")
+                    print(
+                        f"  [meta-agent unsupported on this model -> one-shot fallback] {type(exc).__name__}: {exc}"
+                    )
                     raw = self._propose_code_oneshot(parent_code, failure_summary, goal)
             else:
                 raw = self._propose_code_oneshot(parent_code, failure_summary, goal)
@@ -611,10 +659,14 @@ class AutoHarnessGenerator:
                 return harness, out_path
             except Exception as exc:
                 last_err = exc
-                print(f"  [validation retry {attempt}/{max_fix_retries}] {type(exc).__name__}: {exc}")
+                print(
+                    f"  [validation retry {attempt}/{max_fix_retries}] {type(exc).__name__}: {exc}"
+                )
                 goal = f"Previous code failed validation ({type(exc).__name__}: {exc}). Fix it while achieving: {improvement_goal}"
 
-        raise RuntimeError(f"Failed to generate a valid AgenticHarness after {max_fix_retries} tries: {last_err}")
+        raise RuntimeError(
+            f"Failed to generate a valid AgenticHarness after {max_fix_retries} tries: {last_err}"
+        )
 
     # ------------------------------------------------------------------
     # Evolutionary Loop
@@ -623,8 +675,7 @@ class AutoHarnessGenerator:
     def evolve(
         self,
         target_client: GemmaClient,
-        dev_rows: list[DataSetRow],
-        test_rows: list[DataSetRow],
+        full_rows: list[DataSetRow],
         grade_fn: Callable[[DataSetRow, TaskTrace], tuple[bool, str]],
         generations: int = 3,
         goals: list[str] | None = None,
@@ -637,7 +688,9 @@ class AutoHarnessGenerator:
             "Synthesize the strongest mechanisms across the archive (e.g., API introspection + 2-candidate generation or verification + targeted repair) within the call budget.",
         ]
 
-        def _eval_single_row(harness: AgenticHarness, row: DataSetRow) -> tuple[DataSetRow, TaskTrace, bool, str]:
+        def _eval_single_row(
+            harness: AgenticHarness, row: DataSetRow
+        ) -> tuple[DataSetRow, TaskTrace, bool, str]:
             # Runtime anti-leakage: strip row.test before passing to harness.solve()
             safe_row = DataSetRow(
                 task_id=row.task_id,
@@ -657,13 +710,19 @@ class AutoHarnessGenerator:
                     harness_name=harness.__class__.__name__,
                     error_history=[f"{type(exc).__name__}: {exc}"],
                 )
-                return row, fallback, False, f"HarnessCrash: {type(exc).__name__}: {exc}"
+                return (
+                    row,
+                    fallback,
+                    False,
+                    f"HarnessCrash: {type(exc).__name__}: {exc}",
+                )
 
         def score_harness(
             generation: int,
             candidate_name: str,
             harness: AgenticHarness,
             goal_used: str,
+            test_rows: list[DataSetRow],
         ) -> tuple[float, float, str]:
             passed = 0
             traces: list[TaskTrace] = []
@@ -671,11 +730,15 @@ class AutoHarnessGenerator:
             failure_lines: list[str] = []
             workers = max(1, batch_size)
 
-            print(f"Scoring {candidate_name} ({harness.__class__.__name__}) on {len(test_rows)} tasks (batch={workers})...")
+            print(
+                f"Scoring {candidate_name} ({harness.__class__.__name__}) on {len(test_rows)} tasks (batch={workers})..."
+            )
             for start in range(0, len(test_rows), workers):
                 batch = test_rows[start : start + workers]
                 with ThreadPoolExecutor(max_workers=len(batch)) as pool:
-                    futures = [pool.submit(_eval_single_row, harness, row) for row in batch]
+                    futures = [
+                        pool.submit(_eval_single_row, harness, row) for row in batch
+                    ]
                     batch_results = [fut.result() for fut in futures]
 
                 for row, trace, ok, err in batch_results:
@@ -684,11 +747,17 @@ class AutoHarnessGenerator:
                     # Meta-Harness core: save full uncompressed trace for every task!
                     self.save_task_trace(candidate_name, row, trace, ok, err)
                     if not ok:
-                        failed_tasks.append({"task_id": row.task_id, "error": err[:500]})
+                        failed_tasks.append(
+                            {"task_id": row.task_id, "error": err[:500]}
+                        )
                         if len(failure_lines) < 5:
-                            failure_lines.append(f"- {row.task_id} (libs={parse_libs_field(row.libs)}): {err[:300]}")
+                            failure_lines.append(
+                                f"- {row.task_id} (libs={parse_libs_field(row.libs)}): {err[:300]}"
+                            )
 
-                print(f"  batch {start + len(batch)}/{len(test_rows)} done | running pass={passed}/{start + len(batch)}")
+                print(
+                    f"  batch {start + len(batch)}/{len(test_rows)} done | running pass={passed}/{start + len(batch)}"
+                )
 
             n = max(1, len(test_rows))
             score = round(passed / n, 4)
@@ -706,25 +775,41 @@ class AutoHarnessGenerator:
                 avg_latency_sec=round(sum(t.latency_sec for t in traces) / n, 2),
                 failed_tasks=failed_tasks,
             )
-            self.save_score(record, generation=generation, candidate_name=candidate_name)
+            self.save_score(
+                record, generation=generation, candidate_name=candidate_name
+            )
             return score, avg_out, "\n".join(failure_lines)
 
         # Generation 0: Seed baseline
         best_name = "gen00_seed"
         best_path = self.work_dir / f"{best_name}.py"
         best_path.write_text(SEED_HARNESS_CODE, encoding="utf-8")
-        (self._run_dir(best_name) / "harness.py").write_text(SEED_HARNESS_CODE, encoding="utf-8")
+        (self._run_dir(best_name) / "harness.py").write_text(
+            SEED_HARNESS_CODE, encoding="utf-8"
+        )
 
         best_harness = self.load_and_validate(best_path)
-        best_score, best_out_tok, best_failures = score_harness(0, best_name, best_harness, "Seed baseline (1-shot)")
-        (self.work_dir / "best_harness.py").write_text(SEED_HARNESS_CODE, encoding="utf-8")
-        print(f"[{best_name}] score={100*best_score:.1f}% | avg_out={best_out_tok} ==========================")
+        best_score, best_out_tok, best_failures = score_harness(
+            0,
+            best_name,
+            best_harness,
+            "Seed baseline (1-shot)",
+            random.shuffle(full_rows)[:20],
+        )
+        (self.work_dir / "best_harness.py").write_text(
+            SEED_HARNESS_CODE, encoding="utf-8"
+        )
+        print(
+            f"[{best_name}] score={100*best_score:.1f}% | avg_out={best_out_tok} =========================="
+        )
 
         # Generations 1..N: Meta-Harness Inspect -> Propose -> Validate -> Score -> Keep Best
         for gen in range(1, generations + 1):
             cand_name = f"gen{gen:02d}_candidate"
             goal = goals[(gen - 1) % len(goals)]
-            print(f"\nGenerating {cand_name} (parent={best_name}, goal: {goal[:70]}...)")
+            print(
+                f"\nGenerating {cand_name} (parent={best_name}, goal: {goal[:70]}...)"
+            )
 
             cand_harness, cand_path = self.generate(
                 name=cand_name,
@@ -733,14 +818,18 @@ class AutoHarnessGenerator:
                 failure_summary=best_failures,
                 improvement_goal=goal,
             )
-            cand_score, cand_out_tok, cand_failures = score_harness(gen, cand_name, cand_harness, goal)
+            cand_score, cand_out_tok, cand_failures = score_harness(
+                gen, cand_name, cand_harness, goal, random.shuffle(full_rows)[:20]
+            )
             print(
                 f"[{cand_name}] score={100*cand_score:.1f}% (avg_out={cand_out_tok}) "
                 f"| best={100*best_score:.1f}% ({best_name}) =========================="
             )
 
             # Promote if strictly higher score, or tied score with lower token cost
-            if (cand_score > best_score) or (cand_score == best_score and cand_out_tok < best_out_tok):
+            if (cand_score > best_score) or (
+                cand_score == best_score and cand_out_tok < best_out_tok
+            ):
                 best_name = cand_name
                 best_harness, best_path, best_score, best_out_tok, best_failures = (
                     cand_harness,
@@ -752,6 +841,8 @@ class AutoHarnessGenerator:
                 (self.work_dir / "best_harness.py").write_text(
                     best_path.read_text(encoding="utf-8"), encoding="utf-8"
                 )
-                print(f"  >>> NEW BEST: {cand_name} ({100*best_score:.1f}%, avg_out={best_out_tok})")
+                print(
+                    f"  >>> NEW BEST: {cand_name} ({100*best_score:.1f}%, avg_out={best_out_tok})"
+                )
 
         return best_harness, best_path, best_score

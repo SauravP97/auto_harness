@@ -26,11 +26,13 @@ def _build_sandbox_script(solution: str, test_code: str, libs: list[str]) -> str
         "atexit.register(shutil.rmtree, _tmp_dir, True)",
     ]
     if any(lib in ("matplotlib", "seaborn") for lib in libs):
-        preamble.extend([
-            "os.environ['MPLBACKEND'] = 'Agg'",
-            "import matplotlib",
-            "matplotlib.use('Agg')",
-        ])
+        preamble.extend(
+            [
+                "os.environ['MPLBACKEND'] = 'Agg'",
+                "import matplotlib",
+                "matplotlib.use('Agg')",
+            ]
+        )
     parts = ["\n".join(preamble), solution]
     if test_code.strip():
         parts.append(test_code)
@@ -68,7 +70,9 @@ def _starter_import_aliases(prompt: str) -> set[str]:
     return aliases
 
 
-def _audit_code(solution: str, prompt: str, libs: list[str]) -> tuple[list[str], list[str]]:
+def _audit_code(
+    solution: str, prompt: str, libs: list[str]
+) -> tuple[list[str], list[str]]:
     hard: list[str] = []
     soft: list[str] = []
     try:
@@ -79,15 +83,30 @@ def _audit_code(solution: str, prompt: str, libs: list[str]) -> tuple[list[str],
     fn_match = re.search(r"def\s+(\w+)\s*\(", prompt)
     if fn_match:
         fn_name = fn_match.group(1)
-        fn_node = next((n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == fn_name), None)
+        fn_node = next(
+            (
+                n
+                for n in tree.body
+                if isinstance(n, ast.FunctionDef) and n.name == fn_name
+            ),
+            None,
+        )
         if fn_node is None:
             hard.append(f"Missing required function definition `{fn_name}`.")
         else:
-            loaded = {n.id for n in ast.walk(fn_node) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
-            params = fn_node.args.posonlyargs + fn_node.args.args + fn_node.args.kwonlyargs
+            loaded = {
+                n.id
+                for n in ast.walk(fn_node)
+                if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
+            }
+            params = (
+                fn_node.args.posonlyargs + fn_node.args.args + fn_node.args.kwonlyargs
+            )
             for p in params:
                 if not p.arg.startswith("_") and p.arg not in loaded:
-                    hard.append(f"Function parameter `{p.arg}` is never used in `{fn_name}`.")
+                    hard.append(
+                        f"Function parameter `{p.arg}` is never used in `{fn_name}`."
+                    )
 
     body_loads = {
         n.id
@@ -104,30 +123,48 @@ def _audit_code(solution: str, prompt: str, libs: list[str]) -> tuple[list[str],
         )
 
     if any(lib in ("matplotlib", "seaborn") for lib in libs):
-        if re.search(r"\blabel\s*=", solution) and not re.search(r"(?:\.|plt\.)legend\s*\(", solution):
-            hard.append("Plot sets `label=` on series but never calls `ax.legend()` / `plt.legend()`.")
+        if re.search(r"\blabel\s*=", solution) and not re.search(
+            r"(?:\.|plt\.)legend\s*\(", solution
+        ):
+            hard.append(
+                "Plot sets `label=` on series but never calls `ax.legend()` / `plt.legend()`."
+            )
         if re.search(r"plt\.close\s*\(", solution):
             hard.append("Do not call `plt.close()` on returned figures/axes.")
-        if ("mean" in solution.lower() and "std" in solution.lower()
-                and len(re.findall(r"\.bar\s*\(", solution)) >= 2 and "yerr" not in solution):
-            hard.append("Bar chart of mean and std uses multiple `.bar()` calls; prefer a single `.bar(..., yerr=...)`.")
+        if (
+            "mean" in solution.lower()
+            and "std" in solution.lower()
+            and len(re.findall(r"\.bar\s*\(", solution)) >= 2
+            and "yerr" not in solution
+        ):
+            hard.append(
+                "Bar chart of mean and std uses multiple `.bar()` calls; prefer a single `.bar(..., yerr=...)`."
+            )
 
     if "numpy" in libs and "pandas" in libs:
         if re.search(r"\.std\s*\(\s*\)", solution) and "np.std" not in solution:
-            hard.append("Both `numpy` and `pandas` are imported; prefer `np.std` (ddof=0) unless sample std is requested.")
+            hard.append(
+                "Both `numpy` and `pandas` are imported; prefer `np.std` (ddof=0) unless sample std is requested."
+            )
 
     if "pandas" in libs:
         if re.search(r"numeric_cols\s*\[\s*0\s*\]|df\.columns\s*\[\s*0\s*\]", solution):
-            hard.append("Do not fall back to an arbitrary column (`df.columns[0]`/`numeric_cols[0]`); match semantic stems/variants and raise `KeyError` if absent.")
+            hard.append(
+                "Do not fall back to an arbitrary column (`df.columns[0]`/`numeric_cols[0]`); match semantic stems/variants and raise `KeyError` if absent."
+            )
         if re.search(r"in\s+str\([^)]+\)\.lower\(\)|in\s+\w+\.lower\(\)", solution):
-            soft.append("Substring column check detected: ensure word stems and snake_case/spaced variants match (e.g., gerund and root forms).")
+            soft.append(
+                "Substring column check detected: ensure word stems and snake_case/spaced variants match (e.g., gerund and root forms)."
+            )
 
     if "requests" in libs and re.search(r"status_code\s*[!=]=\s*200", solution):
         hard.append("Prefer `response.raise_for_status()` over `status_code != 200`.")
 
     if "socket" in libs and ".bind(" in solution:
         if "SO_REUSEADDR" not in solution or "finally:" not in solution:
-            hard.append("Socket servers must set `SO_REUSEADDR`, cap `select` timeout, handle socket errors, and close all sockets in `finally:`.")
+            hard.append(
+                "Socket servers must set `SO_REUSEADDR`, cap `select` timeout, handle socket errors, and close all sockets in `finally:`."
+            )
 
     return hard, soft
 
@@ -137,17 +174,33 @@ def _compact_error(output: str, max_chars: int = 1600) -> str:
     return text if len(text) <= max_chars else "...[truncated]...\n" + text[-max_chars:]
 
 
-def _rank(syn_ok: bool, tests_ok: bool, smoke_ok: bool, hard: list[str], soft: list[str]) -> tuple:
-    return (int(syn_ok and tests_ok and not hard), int(syn_ok and tests_ok), int(syn_ok and smoke_ok), -len(hard), -len(soft))
+def _rank(
+    syn_ok: bool, tests_ok: bool, smoke_ok: bool, hard: list[str], soft: list[str]
+) -> tuple:
+    return (
+        int(syn_ok and tests_ok and not hard),
+        int(syn_ok and tests_ok),
+        int(syn_ok and smoke_ok),
+        -len(hard),
+        -len(soft),
+    )
 
 
 class DualAuditVerifyRepairHarness(AgenticHarness):
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name=self.__class__.__name__)
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name=self.__class__.__name__,
+        )
         libs = parse_libs_field(row.libs)
         api_docs = (introspect_libs(row.libs, row.instruction_prompt) or "").strip()
-        api_section = f"\nVerified installed library signatures:\n{api_docs[:2400]}\n" if api_docs else ""
+        api_section = (
+            f"\nVerified installed library signatures:\n{api_docs[:2400]}\n"
+            if api_docs
+            else ""
+        )
         calls = 0
 
         # Call 1: Generate spec-aligned solution
@@ -168,7 +221,9 @@ class DualAuditVerifyRepairHarness(AgenticHarness):
             "- Return ONLY one ```python ... ``` block.\n"
             f"{api_section}\nTask:\n{row.instruction_prompt}\n"
         )
-        solution = extract_python_code(client.generate(draft_prompt, usage=trace.usage, max_output_tokens=4096))
+        solution = extract_python_code(
+            client.generate(draft_prompt, usage=trace.usage, max_output_tokens=4096)
+        )
         calls += 1
         syn_ok, syn_err = _check_syntax(solution)
 
@@ -177,14 +232,20 @@ class DualAuditVerifyRepairHarness(AgenticHarness):
                 f"Fix the Python syntax error and return ONLY one complete ```python ... ``` block.\n"
                 f"Error: {syn_err}\n\nTask:\n{row.instruction_prompt}\n\nCode:\n```python\n{solution}\n```\n"
             )
-            repaired = extract_python_code(client.generate(fix_prompt, usage=trace.usage, max_output_tokens=4096))
+            repaired = extract_python_code(
+                client.generate(fix_prompt, usage=trace.usage, max_output_tokens=4096)
+            )
             calls += 1
             rep_ok, _ = _check_syntax(repaired)
             if rep_ok:
                 solution, syn_ok, syn_err = repaired, True, ""
 
         test_code, tests_ok, smoke_ok, failure_output = "", False, False, syn_err
-        hard, soft = _audit_code(solution, row.instruction_prompt, libs) if syn_ok else ([syn_err], [])
+        hard, soft = (
+            _audit_code(solution, row.instruction_prompt, libs)
+            if syn_ok
+            else ([syn_err], [])
+        )
 
         # Call 2: Independent spec-first verification tests (does not see candidate solution)
         if syn_ok and calls < 4:
@@ -200,12 +261,23 @@ class DualAuditVerifyRepairHarness(AgenticHarness):
                 "- Return ONLY one ```python ... ``` block.\n"
                 f"{api_section[:1400]}\nTask:\n{row.instruction_prompt}\n"
             )
-            raw_tests = client.generate(test_prompt, usage=trace.usage, max_output_tokens=2048)
+            raw_tests = client.generate(
+                test_prompt, usage=trace.usage, max_output_tokens=2048
+            )
             calls += 1
             test_code = _sanitize_tests(extract_python_code(raw_tests))
-            tests_ok, out = run_python_sandbox(_build_sandbox_script(solution, test_code, libs), timeout_sec=10)
-            smoke_ok = tests_ok or run_python_sandbox(_build_sandbox_script(solution, "", libs), timeout_sec=10)[0]
-            failure_output = "" if tests_ok else (out or "Sandbox execution failed without output.")
+            tests_ok, out = run_python_sandbox(
+                _build_sandbox_script(solution, test_code, libs), timeout_sec=10
+            )
+            smoke_ok = (
+                tests_ok
+                or run_python_sandbox(
+                    _build_sandbox_script(solution, "", libs), timeout_sec=10
+                )[0]
+            )
+            failure_output = (
+                "" if tests_ok else (out or "Sandbox execution failed without output.")
+            )
 
         best_solution = solution
         best_rank = _rank(syn_ok, tests_ok, smoke_ok, hard, soft)
@@ -225,19 +297,36 @@ class DualAuditVerifyRepairHarness(AgenticHarness):
                 f"{notes}\n{api_section[:1400]}\nTask:\n{row.instruction_prompt}\n\n"
                 f"Candidate solution:\n```python\n{solution}\n```\n"
             )
-            raw_audit = client.generate(audit_prompt, usage=trace.usage, max_output_tokens=4096)
+            raw_audit = client.generate(
+                audit_prompt, usage=trace.usage, max_output_tokens=4096
+            )
             calls += 1
             audited = extract_python_code(raw_audit)
             aud_syn_ok, aud_syn_err = _check_syntax(audited)
             if aud_syn_ok and audited.strip() != solution.strip():
                 aud_hard, aud_soft = _audit_code(audited, row.instruction_prompt, libs)
-                aud_tests_ok, aud_out = run_python_sandbox(_build_sandbox_script(audited, test_code, libs), timeout_sec=10)
-                aud_smoke_ok = aud_tests_ok or run_python_sandbox(_build_sandbox_script(audited, "", libs), timeout_sec=10)[0]
+                aud_tests_ok, aud_out = run_python_sandbox(
+                    _build_sandbox_script(audited, test_code, libs), timeout_sec=10
+                )
+                aud_smoke_ok = (
+                    aud_tests_ok
+                    or run_python_sandbox(
+                        _build_sandbox_script(audited, "", libs), timeout_sec=10
+                    )[0]
+                )
                 aud_rank = _rank(True, aud_tests_ok, aud_smoke_ok, aud_hard, aud_soft)
                 if aud_rank >= best_rank:
                     best_solution, best_rank = audited, aud_rank
-                solution, syn_ok, tests_ok, hard, soft = audited, True, aud_tests_ok, aud_hard, aud_soft
-                failure_output = "" if aud_tests_ok else (aud_out or "Sandbox execution failed.")
+                solution, syn_ok, tests_ok, hard, soft = (
+                    audited,
+                    True,
+                    aud_tests_ok,
+                    aud_hard,
+                    aud_soft,
+                )
+                failure_output = (
+                    "" if aud_tests_ok else (aud_out or "Sandbox execution failed.")
+                )
             elif not aud_syn_ok:
                 failure_output = aud_syn_err
 
@@ -246,7 +335,9 @@ class DualAuditVerifyRepairHarness(AgenticHarness):
             err_tail = _compact_error(failure_output)
             audit_block = ""
             if hard or soft:
-                audit_block = "Static audit findings:\n- " + "\n- ".join(hard + soft) + "\n\n"
+                audit_block = (
+                    "Static audit findings:\n- " + "\n- ".join(hard + soft) + "\n\n"
+                )
             repair_prompt = (
                 "Diagnose and fix all bugs in the candidate Python solution below.\n"
                 f"{audit_block}"
@@ -256,10 +347,20 @@ class DualAuditVerifyRepairHarness(AgenticHarness):
                 "- Return ONLY one ```python ... ``` block with the complete corrected solution (no test code).\n"
                 f"{api_section[:1600]}\nTask:\n{row.instruction_prompt}\n\n"
                 f"Current solution:\n```python\n{solution}\n```\n\n"
-                + (f"Independent spec tests:\n```python\n{test_code}\n```\n\n" if test_code else "")
-                + (f"Sandbox traceback / output:\n```\n{err_tail}\n```\n" if err_tail else "")
+                + (
+                    f"Independent spec tests:\n```python\n{test_code}\n```\n\n"
+                    if test_code
+                    else ""
+                )
+                + (
+                    f"Sandbox traceback / output:\n```\n{err_tail}\n```\n"
+                    if err_tail
+                    else ""
+                )
             )
-            raw_rep = client.generate(repair_prompt, usage=trace.usage, max_output_tokens=4096)
+            raw_rep = client.generate(
+                repair_prompt, usage=trace.usage, max_output_tokens=4096
+            )
             calls += 1
             repaired = extract_python_code(raw_rep)
             rep_syn_ok, rep_syn_err = _check_syntax(repaired)
@@ -267,13 +368,28 @@ class DualAuditVerifyRepairHarness(AgenticHarness):
                 failure_output = rep_syn_err
                 continue
             rep_hard, rep_soft = _audit_code(repaired, row.instruction_prompt, libs)
-            rep_tests_ok, rep_out = run_python_sandbox(_build_sandbox_script(repaired, test_code, libs), timeout_sec=10)
-            rep_smoke_ok = rep_tests_ok or run_python_sandbox(_build_sandbox_script(repaired, "", libs), timeout_sec=10)[0]
+            rep_tests_ok, rep_out = run_python_sandbox(
+                _build_sandbox_script(repaired, test_code, libs), timeout_sec=10
+            )
+            rep_smoke_ok = (
+                rep_tests_ok
+                or run_python_sandbox(
+                    _build_sandbox_script(repaired, "", libs), timeout_sec=10
+                )[0]
+            )
             rep_rank = _rank(True, rep_tests_ok, rep_smoke_ok, rep_hard, rep_soft)
             if rep_rank >= best_rank:
                 best_solution, best_rank = repaired, rep_rank
-            solution, syn_ok, tests_ok, hard, soft = repaired, True, rep_tests_ok, rep_hard, rep_soft
-            failure_output = "" if rep_tests_ok else (rep_out or "Sandbox execution failed.")
+            solution, syn_ok, tests_ok, hard, soft = (
+                repaired,
+                True,
+                rep_tests_ok,
+                rep_hard,
+                rep_soft,
+            )
+            failure_output = (
+                "" if rep_tests_ok else (rep_out or "Sandbox execution failed.")
+            )
 
         trace.final_solution = best_solution
         trace.turns_used = calls

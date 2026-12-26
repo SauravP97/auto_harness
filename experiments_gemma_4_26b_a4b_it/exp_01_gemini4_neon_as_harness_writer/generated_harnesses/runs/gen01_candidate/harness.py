@@ -6,7 +6,6 @@ from harness_interface import AgenticHarness
 from utils import extract_python_code, run_python_sandbox
 from auto_harness_with_tools import introspect_libs, parse_libs_field
 
-
 _SANDBOX_PRELUDE = (
     "import os, tempfile, atexit\n"
     "os.environ['MPLBACKEND'] = 'Agg'\n"
@@ -19,7 +18,9 @@ _SANDBOX_PRELUDE = (
 class IntrospectTestRepairHarness(AgenticHarness):
     """Introspects installed library APIs, generates solution + targeted self-tests, and runs 1 repair turn on failure."""
 
-    def _run_sandbox(self, solution: str, tests: str = "", timeout_sec: int = 10) -> tuple[bool, str]:
+    def _run_sandbox(
+        self, solution: str, tests: str = "", timeout_sec: int = 10
+    ) -> tuple[bool, str]:
         script = f"{_SANDBOX_PRELUDE}\n{solution}\n"
         if tests:
             script += f"\n# --- SELF-TESTS ---\n{tests}\n"
@@ -39,7 +40,9 @@ class IntrospectTestRepairHarness(AgenticHarness):
         )
 
         libs = parse_libs_field(row.libs)
-        api_docs = (introspect_libs(row.libs, row.instruction_prompt) or "").strip()[:3500]
+        api_docs = (introspect_libs(row.libs, row.instruction_prompt) or "").strip()[
+            :3500
+        ]
         api_section = (
             f"\nInstalled library API reference (use these exact signatures & return types):\n{api_docs}\n"
             if api_docs
@@ -76,7 +79,9 @@ class IntrospectTestRepairHarness(AgenticHarness):
             f"Task:\n{row.instruction_prompt}\n\n"
             f"Solution:\n```python\n{solution}\n```\n"
         )
-        raw_tests = client.generate(test_prompt, usage=trace.usage, max_output_tokens=1024)
+        raw_tests = client.generate(
+            test_prompt, usage=trace.usage, max_output_tokens=1024
+        )
         tests = extract_python_code(raw_tests)
         turns = 2
 
@@ -85,7 +90,9 @@ class IntrospectTestRepairHarness(AgenticHarness):
         # Turn 3: Compact traceback repair turn if sandbox failed
         if not ok:
             trace.errors.append(f"turn2_fail: {self._tail(output, 600)}")
-            compact_api = f"\nInstalled API reference:\n{api_docs[:2000]}\n" if api_docs else ""
+            compact_api = (
+                f"\nInstalled API reference:\n{api_docs[:2000]}\n" if api_docs else ""
+            )
             repair_prompt = (
                 "The solution failed sandbox self-tests. Diagnose the traceback and fix all bugs in the solution\n"
                 "(e.g., API signature/version mismatches, wrong return order/type, missing edge cases, or overbroad except blocks).\n"
@@ -98,7 +105,9 @@ class IntrospectTestRepairHarness(AgenticHarness):
                 f"Self-test script:\n```python\n{tests}\n```\n\n"
                 f"Sandbox traceback:\n{self._tail(output, 1500)}\n"
             )
-            raw_repair = client.generate(repair_prompt, usage=trace.usage, max_output_tokens=2048)
+            raw_repair = client.generate(
+                repair_prompt, usage=trace.usage, max_output_tokens=2048
+            )
             repaired = extract_python_code(raw_repair) or raw_repair.strip()
             turns = 3
 

@@ -67,7 +67,9 @@ def _extract_code(raw: str) -> str:
 
 def _probe_apis(instruction: str, libs: list[str]) -> str:
     mods: list[str] = []
-    for a, b in re.findall(r"(?m)^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", instruction):
+    for a, b in re.findall(
+        r"(?m)^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))", instruction
+    ):
         name = a or b
         if name and name.split(".")[0] not in _UTIL_MODS and name not in mods:
             mods.append(name)
@@ -115,25 +117,40 @@ def _static_audit(solution: str, instruction: str) -> list[str]:
         for line in blocks[-1].splitlines():
             s = line.strip()
             if s.startswith("import "):
-                syms = [p.strip().split(" as ")[-1].split(".")[0] for p in s[7:].split(",")]
+                syms = [
+                    p.strip().split(" as ")[-1].split(".")[0] for p in s[7:].split(",")
+                ]
             elif s.startswith("from ") and " import " in s:
-                syms = [p.strip().split(" as ")[-1] for p in s.split(" import ", 1)[1].split(",")]
+                syms = [
+                    p.strip().split(" as ")[-1]
+                    for p in s.split(" import ", 1)[1].split(",")
+                ]
             else:
                 continue
             syms = [x for x in syms if x and x not in _UTIL_MODS]
             if syms and not any(x in used for x in syms):
-                warns.append(f"Starter import unused: `{s}` (verify the intended library/API is used).")
+                warns.append(
+                    f"Starter import unused: `{s}` (verify the intended library/API is used)."
+                )
     if not re.search(r"Exception:|error occurs|issue generating", instruction, re.I):
         for node in ast.walk(tree):
             if isinstance(node, ast.Try) and len(node.body) > 6:
-                if any(h.type is None or (isinstance(h.type, ast.Name) and h.type.id == "Exception") for h in node.handlers):
-                    warns.append("Broad `except Exception` wraps large core logic and may hide API bugs.")
+                if any(
+                    h.type is None
+                    or (isinstance(h.type, ast.Name) and h.type.id == "Exception")
+                    for h in node.handlers
+                ):
+                    warns.append(
+                        "Broad `except Exception` wraps large core logic and may hide API bugs."
+                    )
                     break
     return warns
 
 
 class IntrospectVerifyAuditRepairHarness(AgenticHarness):
-    def _eval(self, solution: str, tests: str) -> tuple[tuple[int, int, int, int], bool, str]:
+    def _eval(
+        self, solution: str, tests: str
+    ) -> tuple[tuple[int, int, int, int], bool, str]:
         if not solution.strip():
             return (-1, 0, 0, -1), False, "Empty solution."
         try:
@@ -144,7 +161,11 @@ class IntrospectVerifyAuditRepairHarness(AgenticHarness):
         if not ok_sol:
             return (1, 0, 0, -1), False, out_sol or "Import/load error."
         if not tests.strip():
-            return (2, 0, 0, 0), False, "NO_TESTS_EXECUTED: empty or invalid self-tests."
+            return (
+                (2, 0, 0, 0),
+                False,
+                "NO_TESTS_EXECUTED: empty or invalid self-tests.",
+            )
         defs = re.findall(r"(?m)^def\s+(\w+)\s*\(", solution)
         target = "task_func" if "task_func" in defs else (defs[0] if defs else "")
         wrap = (
@@ -157,8 +178,12 @@ class IntrospectVerifyAuditRepairHarness(AgenticHarness):
             "    globals()[_TARGET] = _wrap\n"
             "_PRE_KEYS = set(globals())\n"
         )
-        ok_t, out_t = run_python_sandbox(f"{_PRELUDE}\n{solution}\n{wrap}\n{tests}\n{_RUNNER}", timeout_sec=10)
-        m = re.search(r"__RES__ passed=(\d+) total=(\d+) crashes=(\d+) calls=(\d+)", out_t or "")
+        ok_t, out_t = run_python_sandbox(
+            f"{_PRELUDE}\n{solution}\n{wrap}\n{tests}\n{_RUNNER}", timeout_sec=10
+        )
+        m = re.search(
+            r"__RES__ passed=(\d+) total=(\d+) crashes=(\d+) calls=(\d+)", out_t or ""
+        )
         if ok_t:
             return (3, 1, int(m.group(1)) if m else 1, 0), True, out_t or ""
         if m:
@@ -168,13 +193,19 @@ class IntrospectVerifyAuditRepairHarness(AgenticHarness):
 
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name=self.__class__.__name__)
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name=self.__class__.__name__,
+        )
         libs = parse_libs_field(row.libs)
         try:
             lib_docs = (introspect_libs(row.libs, row.instruction_prompt) or "")[:2400]
         except Exception:
             lib_docs = ""
-        docs_block = f"\n=== INSTALLED LIBRARY DOCS ===\n{lib_docs}\n" if lib_docs else ""
+        docs_block = (
+            f"\n=== INSTALLED LIBRARY DOCS ===\n{lib_docs}\n" if lib_docs else ""
+        )
         calls = 0
 
         # Call 1: Concise, API-grounded, spec-faithful solution
@@ -225,7 +256,12 @@ class IntrospectVerifyAuditRepairHarness(AgenticHarness):
         probe_block = ""
 
         # If tests failed to compile or never invoked the target while solution loaded cleanly, regenerate tests once
-        if not all_ok and score[0] >= 2 and "NO_TESTS_EXECUTED" in err_out and calls < 4:
+        if (
+            not all_ok
+            and score[0] >= 2
+            and "NO_TESTS_EXECUTED" in err_out
+            and calls < 4
+        ):
             tests = _gen_tests()
             score, all_ok, err_out = self._eval(solution, tests)
             if score > best_score:
@@ -235,8 +271,18 @@ class IntrospectVerifyAuditRepairHarness(AgenticHarness):
         while not all_ok and calls < 4:
             if not probe_block:
                 probe = _probe_apis(row.instruction_prompt, libs)
-                probe_block = f"\n=== LIVE INSTALLED API PROBE ===\n{probe}\n" if probe else ""
-            audit_block = ("\n=== STATIC AUDIT ===\n" + "\n".join(f"- {w}" for w in audits) + "\n") if audits else ""
+                probe_block = (
+                    f"\n=== LIVE INSTALLED API PROBE ===\n{probe}\n" if probe else ""
+                )
+            audit_block = (
+                (
+                    "\n=== STATIC AUDIT ===\n"
+                    + "\n".join(f"- {w}" for w in audits)
+                    + "\n"
+                )
+                if audits
+                else ""
+            )
             strategy = (
                 "Diagnose the sandbox failure below and fix ALL root causes in the solution."
                 if calls == 2
@@ -259,13 +305,17 @@ class IntrospectVerifyAuditRepairHarness(AgenticHarness):
             solution = cand
             score, all_ok, err_out = self._eval(solution, tests)
             audits = _static_audit(solution, row.instruction_prompt)
-            if score > best_score or (score == best_score and len(audits) < best_audits):
+            if score > best_score or (
+                score == best_score and len(audits) < best_audits
+            ):
                 best_sol, best_score, best_audits = solution, score, len(audits)
 
         # If tests passed but high-confidence static hazards remain (e.g. unused starter lib or plt.show), refine safely
         if all_ok and audits and calls < 4:
             probe = _probe_apis(row.instruction_prompt, libs)
-            probe_block = f"\n=== LIVE INSTALLED API PROBE ===\n{probe}\n" if probe else ""
+            probe_block = (
+                f"\n=== LIVE INSTALLED API PROBE ===\n{probe}\n" if probe else ""
+            )
             refine_prompt = (
                 "The solution passed self-tests, but static audit flagged potential spec/API issues:\n"
                 + "\n".join(f"- {w}" for w in audits)

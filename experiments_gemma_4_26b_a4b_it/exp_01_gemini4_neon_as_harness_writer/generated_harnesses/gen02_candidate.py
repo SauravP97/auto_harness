@@ -18,20 +18,33 @@ def _extract_signatures(code: str) -> str:
 def _diagnose_error(output: str, code: str) -> str:
     hints: list[str] = []
     if re.search(r"timeout|timed out", output, re.I):
-        hints.append("Timed out: remove blocking calls (e.g. plt.show()), slow network I/O, or infinite loops.")
+        hints.append(
+            "Timed out: remove blocking calls (e.g. plt.show()), slow network I/O, or infinite loops."
+        )
     if "AttributeError" in output:
-        hints.append("AttributeError: verify object types, tuple unpacking order (e.g. pub, priv = rsa.newkeys(...)), and installed APIs.")
+        hints.append(
+            "AttributeError: verify object types, tuple unpacking order (e.g. pub, priv = rsa.newkeys(...)), and installed APIs."
+        )
     if any(k in output for k in ("ValueError", "TypeError", "KeyError")):
-        hints.append("API/data mismatch: check installed library signatures, pandas/statsmodels freq/period params, dtypes, and validation.")
+        hints.append(
+            "API/data mismatch: check installed library signatures, pandas/statsmodels freq/period params, dtypes, and validation."
+        )
     if "AssertionError" in output:
-        hints.append("Contract/behavior test failed: re-check exact spec for dtypes (int vs float), RNG (random vs numpy.random), column names, ordering, and math/trend invariants.")
+        hints.append(
+            "Contract/behavior test failed: re-check exact spec for dtypes (int vs float), RNG (random vs numpy.random), column names, ordering, and math/trend invariants."
+        )
     if any(k in output for k in ("ImportError", "ModuleNotFoundError")):
-        hints.append("Import error: use only stdlib and the task's installed libraries.")
+        hints.append(
+            "Import error: use only stdlib and the task's installed libraries."
+        )
     if any(k in output for k in ("SyntaxError", "IndentationError")):
         hints.append("Syntax error: ensure clean, complete, valid Python.")
     if re.search(r"(?m)^\s*plt\.show\s*\(", code):
         hints.append("Remove plt.show() so headless execution never hangs.")
-    return " ".join(hints) or "Inspect the traceback carefully and fix the root cause in the solution."
+    return (
+        " ".join(hints)
+        or "Inspect the traceback carefully and fix the root cause in the solution."
+    )
 
 
 class ContractVerifiedHarness(AgenticHarness):
@@ -43,18 +56,26 @@ class ContractVerifiedHarness(AgenticHarness):
             return 0, out_sol
         if not tests.strip():
             return 2, ""
-        ok_test, out_test = run_python_sandbox(f"{_PREAMBLE}{solution}\n\n{tests}", timeout_sec=10)
+        ok_test, out_test = run_python_sandbox(
+            f"{_PREAMBLE}{solution}\n\n{tests}", timeout_sec=10
+        )
         return (2, "") if ok_test else (1, out_test)
 
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name="ContractVerifiedHarness")
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name="ContractVerifiedHarness",
+        )
         libs = parse_libs_field(row.libs)
         try:
             lib_docs = (introspect_libs(row.libs, row.instruction_prompt) or "")[:4000]
         except Exception:
             lib_docs = ""
-        docs_block = f"\n=== INSTALLED LIBRARY API DOCS ===\n{lib_docs}\n" if lib_docs else ""
+        docs_block = (
+            f"\n=== INSTALLED LIBRARY API DOCS ===\n{lib_docs}\n" if lib_docs else ""
+        )
         calls = 0
 
         # Call 1: Spec- & API-grounded solution generation
@@ -109,7 +130,9 @@ class ContractVerifiedHarness(AgenticHarness):
                 f"=== SANDBOX OUTPUT ===\n{err_out[-2500:]}\n"
             )
             calls += 1
-            candidate = extract_python_code(client.generate(repair_prompt, usage=trace.usage))
+            candidate = extract_python_code(
+                client.generate(repair_prompt, usage=trace.usage)
+            )
             if not candidate.strip():
                 break
             solution = candidate

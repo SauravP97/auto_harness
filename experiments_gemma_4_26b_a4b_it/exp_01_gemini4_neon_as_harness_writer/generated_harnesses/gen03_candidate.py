@@ -54,7 +54,9 @@ def _extract_code(raw: str) -> str:
 def _gather_api_docs(row: DataSetRow, libs: list[str]) -> str:
     if not libs:
         return ""
-    ordered = [l for l in libs if l not in _BASIC_STDLIB] + [l for l in libs if l in _BASIC_STDLIB]
+    ordered = [l for l in libs if l not in _BASIC_STDLIB] + [
+        l for l in libs if l in _BASIC_STDLIB
+    ]
     budget = max(700, 3600 // max(1, len(ordered)))
     parts: list[str] = []
     for lib in ordered:
@@ -103,18 +105,30 @@ def _audit_solution(solution: str, instruction: str) -> list[str]:
     if re.search(r"(?m)^\s*plt\.show\s*\(", solution):
         warnings.append("Calls plt.show(), which blocks headless execution.")
     if re.search(r"engine\s*=\s*['\"]xlwt['\"]", solution):
-        warnings.append("Uses deprecated pandas engine='xlwt'; use xlwt.Workbook() directly.")
+        warnings.append(
+            "Uses deprecated pandas engine='xlwt'; use xlwt.Workbook() directly."
+        )
     if "urllib.request" in instruction and "urllib.request.Request(" in solution:
-        warnings.append("Wraps URL in urllib.request.Request(...); prefer direct urllib.request.urlopen(url) for mock compatibility.")
+        warnings.append(
+            "Wraps URL in urllib.request.Request(...); prefer direct urllib.request.urlopen(url) for mock compatibility."
+        )
     try:
         tree = ast.parse(solution)
     except SyntaxError:
         return warnings
     for node in ast.walk(tree):
         if isinstance(node, ast.ExceptHandler):
-            is_broad = node.type is None or (isinstance(node.type, ast.Name) and node.type.id == "Exception")
-            if is_broad and any(isinstance(p, ast.Try) and len(p.body) > 6 for p in ast.walk(tree) if node in getattr(p, "handlers", [])):
-                warnings.append("Broad `except Exception` wraps large core logic and may mask API/AttributeError bugs.")
+            is_broad = node.type is None or (
+                isinstance(node.type, ast.Name) and node.type.id == "Exception"
+            )
+            if is_broad and any(
+                isinstance(p, ast.Try) and len(p.body) > 6
+                for p in ast.walk(tree)
+                if node in getattr(p, "handlers", [])
+            ):
+                warnings.append(
+                    "Broad `except Exception` wraps large core logic and may mask API/AttributeError bugs."
+                )
                 break
     blocks = re.findall(r"```(?:python)?\s*\n(.*?)```", instruction, re.S)
     if blocks:
@@ -123,19 +137,29 @@ def _audit_solution(solution: str, instruction: str) -> list[str]:
         for line in starter.splitlines():
             line = line.strip()
             if line.startswith("import "):
-                syms = [p.strip().split(" as ")[-1].split(".")[0] for p in line[7:].split(",")]
+                syms = [
+                    p.strip().split(" as ")[-1].split(".")[0]
+                    for p in line[7:].split(",")
+                ]
             elif line.startswith("from ") and " import " in line:
-                syms = [p.strip().split(" as ")[-1] for p in line.split(" import ", 1)[1].split(",")]
+                syms = [
+                    p.strip().split(" as ")[-1]
+                    for p in line.split(" import ", 1)[1].split(",")
+                ]
             else:
                 continue
             syms = [s for s in syms if s and s not in _BASIC_STDLIB]
             if syms and not any(s in used_names for s in syms):
-                warnings.append(f"Starter import unused in solution: `{line}` (verify you are using the intended library).")
+                warnings.append(
+                    f"Starter import unused in solution: `{line}` (verify you are using the intended library)."
+                )
     return warnings
 
 
 class IntrospectAuditRepairHarness(AgenticHarness):
-    def _eval_candidate(self, solution: str, tests: str) -> tuple[tuple[int, int, int, int], bool, str]:
+    def _eval_candidate(
+        self, solution: str, tests: str
+    ) -> tuple[tuple[int, int, int, int], bool, str]:
         if not solution.strip():
             return (0, 0, 0, -1), False, "Empty solution."
         try:
@@ -147,7 +171,9 @@ class IntrospectAuditRepairHarness(AgenticHarness):
             return (0, 0, 0, -1), False, out_sol
         if not tests.strip():
             return (1, 1, 0, 0), False, "No runnable self-tests."
-        script = f"{_PRELUDE}\n{solution}\n_PRE_KEYS = set(globals())\n{tests}\n{_RUNNER}"
+        script = (
+            f"{_PRELUDE}\n{solution}\n_PRE_KEYS = set(globals())\n{tests}\n{_RUNNER}"
+        )
         ok_t, out_t = run_python_sandbox(script, timeout_sec=10)
         m = re.search(r"__SUMMARY__ passed=(\d+) total=(\d+) crashes=(\d+)", out_t)
         if m:
@@ -157,15 +183,25 @@ class IntrospectAuditRepairHarness(AgenticHarness):
             return (1, no_crash, passed, -crashes), all_ok, out_t
         if ok_t:
             return (1, 1, 1, 0), True, out_t
-        is_assert = "AssertionError" in out_t and not any(k in out_t for k in ("AttributeError", "TypeError", "NameError", "Timeout"))
+        is_assert = "AssertionError" in out_t and not any(
+            k in out_t for k in ("AttributeError", "TypeError", "NameError", "Timeout")
+        )
         return (1, 1 if is_assert else 0, 0, 0 if is_assert else -1), False, out_t
 
     def solve(self, client: GemmaClient, row: DataSetRow) -> TaskTrace:
         t0 = time.time()
-        trace = TaskTrace(task_id=row.task_id, model=client.model, harness_name=self.__class__.__name__)
+        trace = TaskTrace(
+            task_id=row.task_id,
+            model=client.model,
+            harness_name=self.__class__.__name__,
+        )
         libs = parse_libs_field(row.libs)
         api_docs = _gather_api_docs(row, libs)
-        docs_block = f"\n=== INSTALLED LIBRARY API REFERENCE ===\n{api_docs}\n" if api_docs else ""
+        docs_block = (
+            f"\n=== INSTALLED LIBRARY API REFERENCE ===\n{api_docs}\n"
+            if api_docs
+            else ""
+        )
         calls = 0
 
         # Call 1: API-grounded, mock-friendly, spec-faithful solution generation
@@ -213,8 +249,18 @@ class IntrospectAuditRepairHarness(AgenticHarness):
         # Calls 3-4: Dynamic-probe diagnostic repair loop (if failed) OR targeted audit refinement (if warnings)
         while not all_ok and calls < 4:
             probe_info = _probe_runtime_apis(libs, err_out) if calls == 2 else ""
-            probe_block = f"\n=== LIVE INSTALLED API PROBE ===\n{probe_info}\n" if probe_info else ""
-            audit_block = f"\n=== STATIC AUDIT WARNINGS ===\n" + "\n".join(f"- {w}" for w in audits) + "\n" if audits else ""
+            probe_block = (
+                f"\n=== LIVE INSTALLED API PROBE ===\n{probe_info}\n"
+                if probe_info
+                else ""
+            )
+            audit_block = (
+                f"\n=== STATIC AUDIT WARNINGS ===\n"
+                + "\n".join(f"- {w}" for w in audits)
+                + "\n"
+                if audits
+                else ""
+            )
             mode = (
                 "Diagnose the sandbox failures below and fix all root causes in the solution."
                 if calls == 2
@@ -237,7 +283,9 @@ class IntrospectAuditRepairHarness(AgenticHarness):
             audits = _audit_solution(solution, row.instruction_prompt)
             if not all_ok:
                 trace.errors.append(f"call{calls}_eval: {err_out[-400:]}")
-            if score > best_score or (score == best_score and len(audits) < best_audits):
+            if score > best_score or (
+                score == best_score and len(audits) < best_audits
+            ):
                 best_sol, best_score, best_audits = solution, score, len(audits)
 
         if all_ok and audits and calls < 4:
