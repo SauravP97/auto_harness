@@ -789,12 +789,13 @@ class AutoHarnessGenerator:
         )
 
         best_harness = self.load_and_validate(best_path)
+        random.shuffle(full_rows)
         best_score, best_out_tok, best_failures = score_harness(
             0,
             best_name,
             best_harness,
             "Seed baseline (1-shot)",
-            random.shuffle(full_rows)[:20],
+            full_rows[:20],
         )
         (self.work_dir / "best_harness.py").write_text(
             SEED_HARNESS_CODE, encoding="utf-8"
@@ -818,8 +819,9 @@ class AutoHarnessGenerator:
                 failure_summary=best_failures,
                 improvement_goal=goal,
             )
+            random.shuffle(full_rows)
             cand_score, cand_out_tok, cand_failures = score_harness(
-                gen, cand_name, cand_harness, goal, random.shuffle(full_rows)[:20]
+                gen, cand_name, cand_harness, goal, full_rows[:20]
             )
             print(
                 f"[{cand_name}] score={100*cand_score:.1f}% (avg_out={cand_out_tok}) "
