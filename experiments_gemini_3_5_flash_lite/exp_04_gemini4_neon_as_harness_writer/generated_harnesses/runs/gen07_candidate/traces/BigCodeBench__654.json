@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/654",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "scipy"
+  ],
+  "instruction_prompt": "Fit an exponential decay function to the indices in the array where the first column matches the target value.\nThe function should output with:\n    tuple: Containing the optimized parameters of the fitting function (popt) and the matplotlib Axes object.\nYou should write self-contained code starting with:\n```\nimport matplotlib.pyplot as plt\nimport scipy.optimize as optimize\nimport numpy as np\ndef task_func(array, target_value):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9idxcmeb/check.py\", line 81, in test_target_value_not_found\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=3, errors=2)",
+  "final_solution": "import matplotlib.pyplot as plt\nimport scipy.optimize as optimize\nimport numpy as np\n\ndef task_func(array, target_value):\n    \"\"\"\n    Fit an exponential decay function to the indices in the array where the first column matches the target value.\n    \n    Parameters:\n    - array: numpy array or array-like, shape (N, M)\n    - target_value: scalar, the value to match in the first column of the array.\n    \n    Returns:\n    - tuple: (popt, ax), where popt is a tuple of optimized parameters for the exponential decay function,\n             and ax is the matplotlib Axes object containing the plot.\n    \"\"\"\n    arr = np.array(array)\n    \n    # Handle empty or degenerate array inputs safely\n    if arr.size == 0 or arr.ndim < 2:\n        fig, ax = plt.subplots()\n        return (np.array([]), np.array([])), ax\n\n    # Find indices where the first column matches the target value\n    matching_indices = np.where(arr[:, 0] == target_value)[0]\n    \n    # Extract corresponding values for y (e.g., from the second column if available, else indices themselves)\n    if arr.shape[1] > 1:\n        ydata = arr[matching_indices, 1].astype(float)\n    else:\n        ydata = matching_indices.astype(float)\n    \n    xdata = matching_indices.astype(float)\n    \n    # Define exponential decay function: a * exp(-b * x) + c\n    def exp_decay(x, a, b, c):\n        return a * np.exp(-b * x) + c\n\n    fig, ax = plt.subplots()\n    \n    # Fit or fallback if not enough points\n    if len(xdata) >= 3:\n        try:\n            p0 = [ydata[0] - ydata[-1], 0.1, ydata[-1]]\n            popt, _ = optimize.curve_fit(exp_decay, xdata, ydata, p0=p0)\n        except Exception:\n            popt = (0.0, 0.0, 0.0)\n    else:\n        popt = (0.0, 0.0, 0.0)\n\n    ax.scatter(xdata, ydata, label='Data')\n    if len(xdata) >= 3 and not np.array_equal(popt, (0.0, 0.0, 0.0)):\n        ax.plot(xdata, exp_decay(xdata, *popt), label='Fit', color='red')\n    \n    ax.legend()\n    \n    return tuple(popt), ax",
+  "turns_used": 2,
+  "latency_sec": 6.95,
+  "api_calls": 2,
+  "prompt_tokens": 1388,
+  "output_tokens": 1142,
+  "error_history": []
+}

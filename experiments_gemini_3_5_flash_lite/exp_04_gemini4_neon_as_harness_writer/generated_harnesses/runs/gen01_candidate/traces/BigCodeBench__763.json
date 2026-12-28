@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/763",
+  "libs": [
+    "collections",
+    "csv",
+    "numpy",
+    "json"
+  ],
+  "instruction_prompt": "Read a list of dictionaries from a JSON file, calculate the mean and median for each key, and write the results to a CSV file.\nThe function should output with:\n    dict: A dictionary where each key is a field from the input JSON and each value is another dictionary with the mean and median of that field.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nfrom collections import defaultdict\nimport json\nimport csv\n# Constants\ndef task_func(input_file, output_file):\n```",
+  "passed": false,
+  "grader_error": "    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpa8vz_rn8/check.py\", line 116, in validate_data\n    key = row[\"key\"]\n          ~~~^^^^^^^\nKeyError: 'key'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.039s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nfrom collections import defaultdict\nimport json\nimport csv\n\n# Constants\n\ndef task_func(input_file, output_file):\n    \"\"\"\n    Read a list of dictionaries from a JSON file, calculate the mean and median for each \n    numeric key, and write the results to a CSV file.\n\n    Parameters:\n    - input_file (str): Path to the input JSON file containing a list of dictionaries.\n    - output_file (str): Path to the output CSV file where results will be written.\n\n    Returns:\n    - dict: A dictionary where each key is a field from the input JSON and each value \n            is another dictionary with the mean and median of that field, e.g., \n            {'field_name': {'mean': value, 'median': value}}.\n    \"\"\"\n    # Read the JSON file\n    with open(input_file, 'r', encoding='utf-8') as f:\n        data = json.load(f)\n\n    if not isinstance(data, list):\n        raise TypeError(\"JSON data must be a list of dictionaries.\")\n\n    # Group values by key\n    columns = defaultdict(list)\n    for row in data:\n        if not isinstance(row, dict):\n            continue\n        for key, value in row.items():\n            if isinstance(value, (int, float)) and not isinstance(value, bool):\n                columns[key].append(value)\n\n    results = {}\n\n    # Calculate mean and median for numeric columns\n    for key, values in columns.items():\n        if values:\n            arr = np.array(values, dtype=float)\n            mean_val = float(np.mean(arr))\n            median_val = float(np.median(arr))\n            results[key] = {\n                'mean': mean_val,\n                'median': median_val\n            }\n        else:\n            results[key] = {\n                'mean': 0.0,\n                'median': 0.0\n            }\n\n    # Write results to CSV file\n    with open(output_file, 'w', newline='', encoding='utf-8') as csvfile:\n        writer = csv.writer(csvfile)\n        # Write header\n        writer.writerow(['Field', 'Mean', 'Median'])\n        # Write rows\n        for key, stats in results.items():\n            writer.writerow([key, stats['mean'], stats['median']])\n\n    return results",
+  "turns_used": 2,
+  "latency_sec": 4.69,
+  "api_calls": 2,
+  "prompt_tokens": 1265,
+  "output_tokens": 1108,
+  "error_history": []
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/211",
+  "libs": [
+    "zipfile",
+    "requests",
+    "os"
+  ],
+  "instruction_prompt": "Download and keep a zip file from a URL, extract its contents to the specified directory, and return the list of extracted files.\nThe function should output with:\n    list: A list of filenames of the extracted files.\nYou should write self-contained code starting with:\n```\nimport requests\nimport os\nimport zipfile\ndef task_func(url, destination_directory, headers=None):\n```",
+  "passed": false,
+  "grader_error": "    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen os>\", line 217, in makedirs\n  File \"<frozen os>\", line 217, in makedirs\n  File \"<frozen os>\", line 227, in makedirs\nOSError: [Errno 30] Read-only file system: '/path'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nFAILED (errors=5)",
+  "final_solution": "import requests\nimport os\nimport zipfile\nimport io\n\ndef task_func(url, destination_directory, headers=None):\n    \"\"\"\n    Download and keep a zip file from a URL, extract its contents to the specified directory, \n    and return the list of extracted files.\n\n    Parameters:\n    - url (str): The URL to download the zip file from.\n    - destination_directory (str): The directory where the contents should be extracted.\n    - headers (dict, optional): Optional HTTP headers for the request.\n\n    Returns:\n    - list: A list of filenames (absolute or relative paths depending on extraction) of the extracted files.\n    \n    Raises:\n    - TypeError: If parameters are of invalid types.\n    - ValueError: If the downloaded content is not a valid zip file.\n    - requests.exceptions.RequestException: If the network request fails.\n    \"\"\"\n    if not isinstance(url, str):\n        raise TypeError(\"url must be a string\")\n    if not isinstance(destination_directory, str):\n        raise TypeError(\"destination_directory must be a string\")\n    if headers is not None and not isinstance(headers, dict):\n        raise TypeError(\"headers must be a dictionary or None\")\n\n    # Ensure destination directory exists\n    os.makedirs(destination_directory, exist_ok=True)\n\n    # Download the file\n    response = requests.get(url, headers=headers)\n    response.raise_for_status()\n\n    # Open and extract the zip file\n    try:\n        with zipfile.ZipFile(io.BytesIO(response.content)) as zip_ref:\n            zip_ref.extractall(destination_directory)\n            extracted_files = zip_ref.namelist()\n    except zipfile.BadZipFile as e:\n        raise ValueError(\"The downloaded content is not a valid zip file.\") from e\n\n    # Return the list of extracted files\n    return extracted_files",
+  "turns_used": 2,
+  "latency_sec": 5.35,
+  "api_calls": 2,
+  "prompt_tokens": 1052,
+  "output_tokens": 1197,
+  "error_history": []
+}

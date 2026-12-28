@@ -1,0 +1,82 @@
+{
+  "class_name": "CompactIntrospectVerifyHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Inspect real failures in the archive; add `introspect_libs(row.libs, row.instruction_prompt)` and targeted self-tests + 1 compact traceback repair turn."
+  ],
+  "passed": 4,
+  "total": 20,
+  "score": 0.2,
+  "avg_api_calls": 2.05,
+  "avg_output_tokens": 1110.4,
+  "avg_latency_sec": 8.97,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/399",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpyyw_hfh3/check.py\", line 50, in test_case_1\n    self.assertTrue(all(label in [line.get_label() for line in ax.lines] for label in ['sin', 'cos']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9cyemsd2/check.py\", line 110, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'Duplicate Rows Frequency'}, xlabel='Duplicate Rows', ylabel='Count'> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.058s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Unable to fetch the content of the URL: https://www.notitle.com' != 'No title tag found in the webpage.'\n- Unable to fetch the content of the URL: https://www.notitle.com\n+ No title tag found in the webpage.\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nFAILED (failures=1, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/1022",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpxa7nlq50/check.py\", line 85, in test_valid_input\n    self.assertFalse(df.empty)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/1012",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9z4jbxvw/check.py\", line 62, in test_successful_download_and_extraction\n    self.assertIn(\"Download and extraction successful\", result[0])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Download and extraction successful' not found in 'Success'\n\n----------------------------------------------------------------------\nRan 6 tests in 6.375s\n\nFAILED (failures=1, errors=2"
+    },
+    {
+      "task_id": "BigCodeBench/93",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmphk2l1m_r/check.py\", line 99, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected output\")\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.7443809528732189 != 0.36270132751314693 within 7 places (0.381679625360072 difference) : DataFrame co"
+    },
+    {
+      "task_id": "BigCodeBench/942",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Sales Report by Category Over Time' != 'Category-wise Sales Trends'\n- Sales Report by Category Over Time\n+ Category-wise Sales Trends\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.106s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/594",
+      "error": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'output/backup' != 'output'\n- output/backup\n+ output\n : Expected output/backup, got output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.023s\n\nFAILED (failures=2, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/654",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9idxcmeb/check.py\", line 81, in test_target_value_not_found\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=3, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/502",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpxpiathm1/check.py\", line 105, in test_case_5\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.327s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/985",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmps7_wy3tj/check.py\", line 114, in test_case_3\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 9 tests in 0.015s\n\nFAILED (failures=1, errors=6)"
+    },
+    {
+      "task_id": "BigCodeBench/101",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/579",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmplv29tij9/check.py\", line 108, in test_normalized_text\n    self.assertIn(('Cafe', 2), most_common_words)  # Directly check most_common_words\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Cafe', 2) not found in [('cafe', 2), ('nino', 2)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/458",
+      "error": "AssertionError: DataFrame are different\n\nDataFrame shape mismatch\n[left]:  (0, 0)\n[right]: (1, 3)\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/567",
+      "error": "-  np.float64(6.800000000000001),\n-  np.float64(7.0),\n-  np.float64(7.2),\n-  np.float64(7.4),\n-  np.float64(7.6000000000000005)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nFAILED (failures=1, errors=4)"
+    }
+  ],
+  "timestamp_utc": "2026-12-26T04:58:12.210743+00:00",
+  "generation": 7,
+  "candidate_name": "gen07_candidate"
+}

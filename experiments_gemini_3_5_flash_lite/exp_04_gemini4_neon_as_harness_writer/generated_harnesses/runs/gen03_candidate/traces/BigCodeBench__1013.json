@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/1013",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "requests"
+  ],
+  "instruction_prompt": "This function scrapes a webpage for all hyperlinks and saves them as absolute URLs to a CSV file.\nThe function should output with:\n    int: The number of unique absolute links scraped from the webpage.\nYou should write self-contained code starting with:\n```\nimport requests\nfrom urllib.parse import urljoin\nfrom bs4 import BeautifulSoup\nimport csv\ndef task_func(\n    url: str,\n    base_url: str = \"https://www.example.com\",\n    csv_file: str = \"scraped_data.csv\",\n) -> int:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import requests\nfrom urllib.parse import urljoin\nfrom bs4 import BeautifulSoup\nimport csv\ndef task_func(\n    url: str,\n    base_url: str = \"https://www.example.com\",\n    csv_file: str = \"scraped_data.csv\",\n) -> int:\n    \"\"\"\n    Scrapes a webpage for all hyperlinks and saves them as absolute URLs to a CSV file.\n\n    Parameters:\n    - url (str): The URL of the webpage to scrape.\n    - base_url (str): The base URL used to resolve relative links if necessary. Defaults to \"https://www.example.com\".\n    - csv_file (str): The file path where the scraped links will be saved as a CSV. Defaults to \"scraped_data.csv\".\n\n    Returns:\n    - int: The number of unique absolute links scraped from the webpage.\n    \"\"\"\n    unique_links = set()\n    \n    try:\n        response = requests.get(url, timeout=10)\n        response.raise_for_status()\n        \n        soup = BeautifulSoup(response.text, 'html.parser')\n        \n        for a_tag in soup.find_all('a', href=True):\n            href = a_tag['href']\n            # Resolve relative links using the provided base_url or the requested url\n            absolute_url = urljoin(base_url if base_url else url, href)\n            unique_links.add(absolute_url)\n            \n    except (requests.RequestException, Exception):\n        # Handle degenerate/network edge cases gracefully without crashing\n        pass\n\n    # Save unique absolute links to the CSV file\n    try:\n        with open(csv_file, mode='w', newline='', encoding='utf-8') as f:\n            writer = csv.writer(f)\n            writer.writerow(['url'])\n            for link in sorted(unique_links):\n                writer.writerow([link])\n    except Exception:\n        pass\n\n    return len(unique_links)",
+  "turns_used": 3,
+  "latency_sec": 9.58,
+  "api_calls": 3,
+  "prompt_tokens": 1223,
+  "output_tokens": 2466,
+  "error_history": []
+}

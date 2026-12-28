@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/409",
+  "libs": [
+    "pandas",
+    "numpy",
+    "os"
+  ],
+  "instruction_prompt": "Calculate the mean, median, and standard deviation of the data from a specific column in an Excel file.\nThe function should raise the exception for: FileNotFoundError: If the Excel file does not exist at the specified path. ValueError: If the specified column is not found in the Excel file.\nThe function should output with:\n    dict: A dictionary with the mean, median, and standard deviation.\nYou should write self-contained code starting with:\n```\nimport os\nimport pandas as pd\nimport numpy as np\ndef task_func(excel_file_path, file_name, column_name):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_1gth8ul/check.py\", line 90, in test_file_with_different_data_types\n    with self.assertRaises(TypeError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nAssertionError: TypeError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.138s\n\nFAILED (failures=1, errors=5)",
+  "final_solution": "import os\nimport pandas as pd\nimport numpy as np\n\ndef task_func(excel_file_path, file_name, column_name):\n    \"\"\"\n    Calculate the mean, median, and standard deviation of the data from a specific \n    column in an Excel file.\n\n    Parameters:\n    - excel_file_path (str): The directory path where the Excel file is located.\n    - file_name (str): The name of the Excel file.\n    - column_name (str): The name of the column to analyze.\n\n    Returns:\n    - dict: A dictionary with the mean, median, and standard deviation.\n\n    Raises:\n    - FileNotFoundError: If the Excel file does not exist at the specified path.\n    - ValueError: If the specified column is not found in the Excel file.\n    \"\"\"\n    full_path = os.path.join(excel_file_path, file_name)\n    \n    if not os.path.exists(full_path):\n        raise FileNotFoundError(f\"The file {file_name} does not exist at {excel_file_path}.\")\n        \n    try:\n        df = pd.read_excel(full_path)\n    except Exception as e:\n        raise e\n\n    if column_name not in df.columns:\n        raise ValueError(f\"The column '{column_name}' is not found in the Excel file.\")\n        \n    # Extract the column data, dropping NaN values for calculation\n    data = pd.to_numeric(df[column_name], errors='coerce').dropna()\n    \n    mean_val = float(data.mean())\n    median_val = float(data.median())\n    # Using ddof=1 for sample standard deviation, consistent with pandas default\n    std_val = float(data.std(ddof=1)) if len(data) > 1 else 0.0\n    \n    return {\n        'mean': mean_val,\n        'median': median_val,\n        'std': std_val\n    }",
+  "turns_used": 1,
+  "latency_sec": 2.78,
+  "api_calls": 1,
+  "prompt_tokens": 162,
+  "output_tokens": 461,
+  "error_history": []
+}

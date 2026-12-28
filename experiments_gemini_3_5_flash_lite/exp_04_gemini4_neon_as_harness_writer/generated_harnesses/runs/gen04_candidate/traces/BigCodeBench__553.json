@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/553",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Generate a pandas DataFrame with random values based on lists 'a' and 'b', and plot it as a bar chart. List 'a' sets the DataFrame's row indices, while the length of list 'b' determines the number of columns using predefined names from the 'COLUMNS = ['A', 'B', 'C', 'D', 'E']' list. Data Structure: - Uses pandas DataFrame to structure the data.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plotted bar chart.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\ndef task_func(a, b):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\n\ndef task_func(a, b):\n    \"\"\"\n    Generate a pandas DataFrame with random values based on lists 'a' and 'b', \n    and plot it as a bar chart. List 'a' sets the DataFrame's row indices, \n    while the length of list 'b' determines the number of columns using \n    predefined names from the 'COLUMNS' list.\n\n    Parameters:\n    - a (list): List of row indices for the DataFrame.\n    - b (list): List whose length determines the number of columns (up to 5).\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plotted bar chart.\n    \"\"\"\n    # Handle empty/degenerate inputs gracefully\n    if not a:\n        a = [0]\n    \n    num_cols = len(b) if b else 1\n    # Ensure num_cols does not exceed the available predefined columns\n    num_cols = max(1, min(num_cols, len(COLUMNS)))\n    selected_columns = COLUMNS[:num_cols]\n\n    # Generate random data with shape (len(a), num_cols)\n    data = np.random.rand(len(a), num_cols)\n\n    # Create the DataFrame\n    df = pd.DataFrame(data, index=a, columns=selected_columns)\n\n    # Plot the DataFrame as a bar chart\n    fig, ax = plt.subplots()\n    df.plot(kind='bar', ax=ax)\n\n    return ax",
+  "turns_used": 2,
+  "latency_sec": 5.93,
+  "api_calls": 2,
+  "prompt_tokens": 836,
+  "output_tokens": 608,
+  "error_history": []
+}

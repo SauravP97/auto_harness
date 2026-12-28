@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/93",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Perform Principal Component Analysis (PCA) on a dataset and record the result. Also, generates a scatter plot of the transformed data.\nThe function should raise the exception for: ValueError: If n_components is not a positive integer.\nThe function should output with:\n    DataFrame: The transformed data with principal components.\n    Axes: The matplotlib Axes object containing the scatter plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.decomposition import PCA\ndef task_func(data, n_components=2):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpxkbcl158/check.py\", line 89, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected output\")\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.5585375176670815 != 0.36270132751314693 within 7 places (0.19583619015393455 difference) : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.023s\n\nFAILED (failures=1)",
+  "final_solution": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.decomposition import PCA\n\ndef task_func(data, n_components=2):\n    \"\"\"\n    Perform Principal Component Analysis (PCA) on a dataset and record the result. \n    Also, generates a scatter plot of the transformed data.\n\n    Parameters:\n    - data: array-like or pd.DataFrame, the input data to perform PCA on.\n    - n_components: int, number of principal components to keep. Must be a positive integer.\n\n    Returns:\n    - tuple: (DataFrame of the transformed data, matplotlib Axes object containing the scatter plot)\n\n    Raises:\n    - ValueError: If n_components is not a positive integer.\n    \"\"\"\n    # Check if n_components is an integer and strictly positive\n    if not isinstance(n_components, (int, np.integer)) or isinstance(n_components, bool) or n_components <= 0:\n        raise ValueError(\"n_components must be a positive integer.\")\n\n    # Initialize and fit PCA\n    pca = PCA(n_components=n_components)\n    transformed_array = pca.fit_transform(data)\n\n    # Create column names for the principal components\n    column_names = [f'PC{i+1}' for i in range(n_components)]\n    transformed_df = pd.DataFrame(transformed_array, columns=column_names)\n\n    # Generate scatter plot\n    fig, ax = plt.subplots()\n    \n    if n_components >= 2:\n        ax.scatter(transformed_df.iloc[:, 0], transformed_df.iloc[:, 1])\n        ax.set_xlabel('Principal Component 1')\n        ax.set_ylabel('Principal Component 2')\n    elif n_components == 1:\n        # If only 1 component, plot against zeros or index\n        ax.scatter(transformed_df.iloc[:, 0], np.zeros_like(transformed_df.iloc[:, 0]))\n        ax.set_xlabel('Principal Component 1')\n        ax.set_ylabel('')\n        ax.set_yticks([])\n\n    ax.set_title('PCA Transformed Data')\n\n    return transformed_df, ax",
+  "turns_used": 3,
+  "latency_sec": 15.43,
+  "api_calls": 3,
+  "prompt_tokens": 2538,
+  "output_tokens": 1695,
+  "error_history": []
+}

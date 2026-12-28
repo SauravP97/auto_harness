@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/368",
+  "libs": [
+    "shutil",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Moves a random file from the source directory to the specified destination directory.\nThe function should output with:\n    str: The name of the file moved. Format: 'filename.extension' (e.g., 'file1.txt').\nYou should write self-contained code starting with:\n```\nimport os\nimport shutil\nimport random\ndef task_func(src_dir: str, dest_dir: str, seed:int = 100) -> str:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport shutil\nimport random\n\ndef task_func(src_dir: str, dest_dir: str, seed: int = 100) -> str:\n    \"\"\"\n    Moves a random file from the source directory to the specified destination directory.\n\n    Parameters:\n    - src_dir (str): The source directory containing files.\n    - dest_dir (str): The destination directory where the file will be moved.\n    - seed (int): Seed for the random number generator to ensure reproducibility.\n\n    Returns:\n    - str: The name of the file moved. Format: 'filename.extension' (e.g., 'file1.txt').\n\n    Raises:\n    - FileNotFoundError: If src_dir or dest_dir does not exist, or if src_dir contains no files.\n    \"\"\"\n    if not os.path.exists(src_dir):\n        raise FileNotFoundError(f\"Source directory does not exist: {src_dir}\")\n    if not os.path.exists(dest_dir):\n        raise FileNotFoundError(f\"Destination directory does not exist: {dest_dir}\")\n\n    # List all entries in the source directory and filter out directories to get only files\n    files = [f for f in os.listdir(src_dir) if os.path.isfile(os.path.join(src_dir, f))]\n\n    if not files:\n        raise FileNotFoundError(f\"No files found in source directory: {src_dir}\")\n\n    # Set random seed and select a random file\n    rng = random.Random(seed)\n    filename = rng.choice(files)\n\n    src_path = os.path.join(src_dir, filename)\n    dest_path = os.path.join(dest_dir, filename)\n\n    # Move the file\n    shutil.move(src_path, dest_path)\n\n    return filename",
+  "turns_used": 2,
+  "latency_sec": 4.44,
+  "api_calls": 2,
+  "prompt_tokens": 1374,
+  "output_tokens": 1031,
+  "error_history": []
+}

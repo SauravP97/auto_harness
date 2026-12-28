@@ -1,0 +1,78 @@
+{
+  "class_name": "DualVerifyRepairHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Synthesize the strongest mechanisms across the archive (e.g., API introspection + 2-candidate generation or verification + targeted repair) within the call budget."
+  ],
+  "passed": 5,
+  "total": 20,
+  "score": 0.25,
+  "avg_api_calls": 3.0,
+  "avg_output_tokens": 1877.9,
+  "avg_latency_sec": 19.23,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/147",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpg02whjof/check.py\", line 60, in test_open_port\n    self.assertTrue(any(result.values()), \"At least one port should be open for the test range.\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : At least one port should be open for the test range.\n\n------------------------------------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/93",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpxkbcl158/check.py\", line 89, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected output\")\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.5585375176670815 != 0.36270132751314693 within 7 places (0.19583619015393455 difference) : DataFrame "
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/120",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6aww_gbw/check.py\", line 69, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/594",
+      "error": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'output/backup' != 'output'\n- output/backup\n+ output\n : Expected output/backup, got output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=2, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/273",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/http/server.py\", line 554, in log_request\n    self.requestline, str(code), str(size))\n    ^^^^^^^^^^^^^^^^\nAttributeError: 'DataHandler' object has no attribute 'requestline'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpe592msyp/check.py\", line 105, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.029s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/267",
+      "error": "- FFT of the signal\n?            ^\n+ FFT of the Signal\n?            ^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (failures=5)"
+    },
+    {
+      "task_id": "BigCodeBench/917",
+      "error": "    forecast5, ax5 = task_func(df5)\n                     ~~~~~~~~~^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpyh5bf519/check.py\", line 20, in task_func\n    raise ValueError(\"DataFrame must contain a 'Close' column.\")\nValueError: DataFrame must contain a 'Close' column.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (errors=5)"
+    },
+    {
+      "task_id": "BigCodeBench/1022",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpvvk4c2lc/check.py\", line 86, in test_valid_input\n    self.assertFalse(df.empty)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/124",
+      "error": "    self.assertEqual(ax.get_title(), 'Histogram of Random Numbers')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' != 'Histogram of Random Numbers'\n+ Histogram of Random Numbers\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.068s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/82",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmprim6jo9t/check.py\", line 174, in test_logout_route_redirects_to_login\n    self.assertIn('Logged in as: testuser', response.data.decode())\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Logged in as: testuser' not found in \"Hello, <MagicMock name='_get_user().username' id='4409907520'>! This is a protected page.\"\n\n----------------------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/865",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpxh098ncz/check.py\", line 97, in test_case_5\n    self.assertTrue(result['Normalized Count'].isna()[0])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true\n\n----------------------------------------------------------------------\nRan 7 tests in 0.079s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/560",
+      "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv09747kk/check.py\", line 55, in test_partial_year_data\n    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv09747kk/check.py\", line 21, in task_func\n    raise TypeError(\"Input data must be a pandas DataFrame.\")\nTypeError: Input data must be a pandas DataFrame.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)"
+    },
+    {
+      "task_id": "BigCodeBench/417",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0txctxwn/check.py\", line 93, in test_model_weights\n    self.assertEqual(len(weights), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nAssertionError: 4 != 2\n\n----------------------------------------------------------------------\nRan 9 tests in 9.333s\n\nFAILED (failures=1)"
+    }
+  ],
+  "timestamp_utc": "2026-12-26T04:53:56.031891+00:00",
+  "generation": 6,
+  "candidate_name": "gen06_candidate"
+}

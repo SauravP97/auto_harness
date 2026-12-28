@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/313",
+  "libs": [
+    "shutil",
+    "datetime",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Organize files in a directory based on the first text that is not enclosed in square brackets. Move the files to subdirectories named after this text. If no matching text is found, the file is not moved.\nThe function should output with:\n    tuple:\n    str: The directory path with organized files.\n    dict: A dictionary where keys are the created subdirectories and values are lists of files moved to them.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nimport shutil\nfrom datetime import datetime\ndef task_func(directory):\n```",
+  "passed": false,
+  "grader_error": "    self.assertEqual(moved_files, {})\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nAssertionError: {'test_file1': ['test_file1.txt']} != {}\n- {'test_file1': ['test_file1.txt']}\n+ {}\n\n----------------------------------------------------------------------\nRan 5 tests in 0.029s\n\nFAILED (failures=3)",
+  "final_solution": "import re\nimport os\nimport shutil\nfrom datetime import datetime\n\ndef task_func(directory):\n    \"\"\"\n    Organize files in a directory based on the first text that is not enclosed in square brackets.\n    Move the files to subdirectories named after this text. If no matching text is found, the file is not moved.\n\n    Parameters:\n    directory (str): The path to the directory containing the files to organize.\n\n    Returns:\n    tuple:\n        str: The directory path with organized files.\n        dict: A dictionary where keys are the created subdirectories and values are lists of files moved to them.\n    \"\"\"\n    moved_files = {}\n    \n    if not directory or not os.path.exists(directory) or not os.path.isdir(directory):\n        return directory, moved_files\n\n    # Pattern to find the first text not enclosed in square brackets.\n    # It splits or matches text outside of [...] brackets.\n    # A simple approach is to remove all [...] and find the first continuous word/text chunk.\n    for filename in os.listdir(directory):\n        file_path = os.path.join(directory, filename)\n        \n        # Only process files, skip directories\n        if not os.path.isfile(file_path):\n            continue\n            \n        # Remove all text inside square brackets (including the brackets themselves)\n        text_outside_brackets = re.sub(r'\\[.*?\\]', '', filename)\n        \n        # Find the first sequence of alphanumeric characters (or general non-whitespace text)\n        match = re.search(r'([A-Za-z0-9\\-_]+)', text_outside_brackets)\n        \n        if match:\n            folder_name = match.group(1).strip()\n            if folder_name:\n                sub_dir = os.path.join(directory, folder_name)\n                \n                # Create subdirectory if it doesn't exist\n                if not os.path.exists(sub_dir):\n                    os.makedirs(sub_dir, exist_ok=True)\n                \n                dest_path = os.path.join(sub_dir, filename)\n                shutil.move(file_path, dest_path)\n                \n                if folder_name not in moved_files:\n                    moved_files[folder_name] = []\n                moved_files[folder_name].append(filename)\n\n    return directory, moved_files",
+  "turns_used": 2,
+  "latency_sec": 6.52,
+  "api_calls": 2,
+  "prompt_tokens": 693,
+  "output_tokens": 1013,
+  "error_history": []
+}

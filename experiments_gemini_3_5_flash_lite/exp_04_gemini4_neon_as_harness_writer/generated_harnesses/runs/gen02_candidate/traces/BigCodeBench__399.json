@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/399",
+  "libs": [
+    "math",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Create a diagram of a sine wave and cosine wave with a given frequency and return the plot.\nThe function should raise the exception for: ValueError: If the frequency is negative. ValueError: If the sample size is non-positive.\nThe function should output with:\n    matplotlib.figure.Figure: The figure object containing the plot.\n    matplotlib.axes.Axes: The axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport math\ndef task_func(frequency, sample_size=10000):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmprw7pc1tr/check.py\", line 54, in test_case_1\n    self.assertTrue(all(label in [line.get_label() for line in ax.lines] for label in ['sin', 'cos']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.017s\n\nFAILED (failures=1)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport math\n\ndef task_func(frequency, sample_size=10000):\n    \"\"\"\n    Create a diagram of a sine wave and cosine wave with a given frequency and return the plot.\n\n    Parameters:\n    - frequency (float/int): The frequency of the sine and cosine waves. Must be non-negative.\n    - sample_size (int): The number of sample points for the waves. Must be strictly positive.\n\n    Returns:\n    - tuple: (matplotlib.figure.Figure, matplotlib.axes.Axes)\n    \n    Raises:\n    - ValueError: If the frequency is negative.\n    - ValueError: If the sample size is non-positive.\n    \"\"\"\n    if frequency < 0:\n        raise ValueError(\"Frequency cannot be negative.\")\n    if sample_size <= 0:\n        raise ValueError(\"Sample size must be a positive integer.\")\n\n    # Generate time array from 0 to 2*pi\n    t = np.linspace(0, 2 * np.pi, sample_size)\n    \n    # Calculate sine and cosine waves\n    sine_wave = np.sin(frequency * t)\n    cosine_wave = np.cos(frequency * t)\n\n    # Create figure and axes\n    fig, ax = plt.subplots()\n\n    # Plot the waves\n    ax.plot(t, sine_wave, label=f'Sine (f={frequency})', color='blue')\n    ax.plot(t, cosine_wave, label=f'Cosine (f={frequency})', color='red', linestyle='--')\n\n    # Add labels, legend, and grid\n    ax.set_title(f'Sine and Cosine Waves (Frequency = {frequency})')\n    ax.set_xlabel('Time (radians)')\n    ax.set_ylabel('Amplitude')\n    ax.legend()\n    ax.grid(True)\n\n    return fig, ax",
+  "turns_used": 2,
+  "latency_sec": 5.5,
+  "api_calls": 2,
+  "prompt_tokens": 916,
+  "output_tokens": 814,
+  "error_history": []
+}

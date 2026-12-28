@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/17",
+  "libs": [
+    "psutil",
+    "subprocess",
+    "time"
+  ],
+  "instruction_prompt": "Check if a particular process is running based on its name. If it is not running, start it using the process name as a command. If it is running, terminate the process and restart it by executing the process name as a command.\nThe function should output with:\n    str: A message indicating the action taken:\n    \"Process not found. Starting <process_name>.\"\n    \"Process found. Restarting <process_name>.\"\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport psutil\nimport time\ndef task_func(process_name: str) -> str:\n```",
+  "passed": false,
+  "grader_error": "- Process not found. Starting multi_instance.\n?         ----       ^\n+ Process found. Restarting multi_instance.\n?                ^^^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.003s\n\nFAILED (failures=3)",
+  "final_solution": "import subprocess\nimport psutil\nimport time\n\ndef task_func(process_name: str) -> str:\n    \"\"\"\n    Check if a particular process is running based on its name. If it is not running, \n    start it using the process name as a command. If it is running, terminate the process \n    and restart it by executing the process name as a command.\n    \n    Parameters:\n    - process_name (str): The name/command of the process.\n    \n    Returns:\n    - str: A message indicating the action taken:\n        \"Process not found. Starting <process_name>.\"\n        \"Process found. Restarting <process_name>.\"\n    \"\"\"\n    process_found = False\n    \n    # Iterate through all running processes to check if any match the process_name\n    for proc in psutil.process_iter(['name', 'cmdline']):\n        try:\n            pinfo = proc.info\n            name = pinfo.get('name')\n            cmdline = pinfo.get('cmdline')\n            \n            # Check if process name matches or is part of the command line\n            if (name and process_name in name) or (cmdline and any(process_name in cmd for cmd in cmdline)):\n                process_found = True\n                proc.terminate()\n                try:\n                    proc.wait(timeout=3)\n                except psutil.TimeoutExpired:\n                    proc.kill()\n                break\n        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):\n            continue\n\n    if process_found:\n        # Restart the process\n        subprocess.Popen(process_name, shell=True)\n        return f\"Process found. Restarting {process_name}.\"\n    else:\n        # Start the process\n        subprocess.Popen(process_name, shell=True)\n        return f\"Process not found. Starting {process_name}.\"",
+  "turns_used": 3,
+  "latency_sec": 8.32,
+  "api_calls": 3,
+  "prompt_tokens": 1240,
+  "output_tokens": 2065,
+  "error_history": []
+}

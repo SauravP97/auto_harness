@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/777",
+  "libs": [
+    "zipfile",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Unzip all zip files in a directory whose name matches a certain pattern by splitting the filename the last time \"-\" occurs and using the prefix part of the filename as the directory to extract.\nThe function should output with:\n    list: A list of directories where the files were extracted.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nimport zipfile\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n```",
+  "passed": false,
+  "grader_error": "    mock_zipfile_class.assert_called_once_with(expected_zip_path, 'r')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 988, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'ZipFile' to be called once. Called 0 times.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (failures=4)",
+  "final_solution": "import re\nimport os\nimport zipfile\n\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n    \"\"\"\n    Unzip all zip files in a directory whose name matches a certain pattern by \n    splitting the filename the last time \"-\" occurs and using the prefix part \n    of the filename as the directory to extract.\n\n    Parameters:\n    - directory (str): The directory containing the zip files.\n    - pattern (str): Regular expression pattern to match zip filenames and capture the prefix.\n\n    Returns:\n    - list: A list of directories where the files were extracted.\n    \"\"\"\n    extracted_dirs = []\n    \n    if not os.path.isdir(directory):\n        return extracted_dirs\n\n    compiled_pattern = re.compile(pattern)\n    \n    for filename in os.listdir(directory):\n        match = compiled_pattern.match(filename)\n        if match:\n            prefix = match.group(1)\n            zip_path = os.path.join(directory, filename)\n            \n            if os.path.isfile(zip_path) and zipfile.is_zipfile(zip_path):\n                extract_dir = os.path.join(directory, prefix)\n                os.makedirs(extract_dir, exist_ok=True)\n                \n                with zipfile.ZipFile(zip_path, 'r') as zip_ref:\n                    zip_ref.extractall(extract_dir)\n                \n                extracted_dirs.append(extract_dir)\n                \n    return extracted_dirs",
+  "turns_used": 2,
+  "latency_sec": 4.67,
+  "api_calls": 2,
+  "prompt_tokens": 1314,
+  "output_tokens": 1143,
+  "error_history": []
+}

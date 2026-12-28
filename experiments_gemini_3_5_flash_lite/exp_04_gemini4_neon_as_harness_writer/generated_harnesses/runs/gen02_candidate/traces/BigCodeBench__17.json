@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/17",
+  "libs": [
+    "psutil",
+    "subprocess",
+    "time"
+  ],
+  "instruction_prompt": "Check if a particular process is running based on its name. If it is not running, start it using the process name as a command. If it is running, terminate the process and restart it by executing the process name as a command.\nThe function should output with:\n    str: A message indicating the action taken:\n    \"Process not found. Starting <process_name>.\"\n    \"Process found. Restarting <process_name>.\"\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport psutil\nimport time\ndef task_func(process_name: str) -> str:\n```",
+  "passed": false,
+  "grader_error": "- Process not found. Starting multi_instance.\n?         ----       ^\n+ Process found. Restarting multi_instance.\n?                ^^^\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.002s\n\nFAILED (failures=2)",
+  "final_solution": "import subprocess\nimport psutil\nimport time\n\ndef task_func(process_name: str) -> str:\n    \"\"\"\n    Check if a particular process is running based on its name. If it is not running, \n    start it using the process name as a command. If it is running, terminate the \n    process and restart it by executing the process name as a command.\n\n    Parameters:\n    process_name (str): The name of the process to check and manage.\n\n    Returns:\n    str: A message indicating the action taken:\n        \"Process not found. Starting <process_name>.\"\n        \"Process found. Restarting <process_name>.\"\n    \"\"\"\n    process_found = False\n    \n    # Iterate over all running processes to check if any match the given process_name\n    for proc in psutil.process_iter(['name']):\n        try:\n            if proc.info['name'] == process_name:\n                process_found = True\n                proc.terminate()\n                try:\n                    proc.wait(timeout=3)  # Wait for the process to terminate\n                except psutil.TimeoutExpired:\n                    proc.kill()  # Force kill if it doesn't terminate gracefully\n        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):\n            pass\n\n    if process_found:\n        # Start the process again\n        subprocess.Popen(process_name)\n        return f\"Process found. Restarting {process_name}.\"\n    else:\n        # Start the process since it wasn't running\n        subprocess.Popen(process_name)\n        return f\"Process not found. Starting {process_name}.\"",
+  "turns_used": 2,
+  "latency_sec": 5.87,
+  "api_calls": 2,
+  "prompt_tokens": 783,
+  "output_tokens": 1167,
+  "error_history": []
+}

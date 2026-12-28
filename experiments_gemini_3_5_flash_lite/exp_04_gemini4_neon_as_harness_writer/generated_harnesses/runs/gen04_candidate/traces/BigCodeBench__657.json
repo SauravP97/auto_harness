@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/657",
+  "libs": [
+    "nltk",
+    "gensim",
+    "re"
+  ],
+  "instruction_prompt": "Generate word vectors from a list of texts using the gensim Word2Vec model and nltk.corpus.stopwords. The texts are first cleaned by removing all non-alphanumeric characters except space, lowercased, and stop words are removed.\nThe function should output with:\n    Word2Vec: A trained Word2Vec model.\nYou should write self-contained code starting with:\n```\nimport re\nimport nltk\nfrom gensim.models import Word2Vec\n# Constants\nALPHANUMERIC = re.compile('[\\W_]+')\ndef task_func(texts, stopwords=None):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import re\nimport nltk\nfrom gensim.models import Word2Vec\nnltk.download('stopwords', quiet=True)\nfrom nltk.corpus import stopwords as nltk_stopwords\n\n# Constants\nALPHANUMERIC = re.compile('[\\W_]+')\n\ndef task_func(texts, stopwords=None):\n    \"\"\"\n    Generate word vectors from a list of texts using the gensim Word2Vec model and nltk.corpus.stopwords.\n    The texts are first cleaned by removing all non-alphanumeric characters except space, lowercased, \n    and stop words are removed.\n\n    Parameters:\n    - texts (list of str): A list of text documents.\n    - stopwords (list of str, optional): Custom stopwords. If None, uses nltk English stopwords.\n\n    Returns:\n    - Word2Vec: A trained Word2Vec model.\n    \"\"\"\n    if stopwords is None:\n        try:\n            stopwords = set(nltk_stopwords.words('english'))\n        except LookupError:\n            nltk.download('stopwords')\n            stopwords = set(nltk_stopwords.words('english'))\n    else:\n        stopwords = set(stopwords)\n\n    processed_texts = []\n    if texts:\n        for text in texts:\n            if not isinstance(text, str):\n                continue\n            # Remove non-alphanumeric characters except space, and lowercase\n            cleaned = ALPHANUMERIC.sub(' ', text).lower()\n            # Tokenize and remove stopwords\n            tokens = [word for word in cleaned.split() if word not in stopwords]\n            if tokens:\n                processed_texts.append(tokens)\n\n    # Train Word2Vec model. If processed_texts is empty, initialize with empty sentences or dummy data to avoid crash.\n    if not processed_texts:\n        processed_texts = [[\"\"]]\n\n    model = Word2Vec(sentences=processed_texts, vector_size=100, window=5, min_count=1, workers=1)\n    return model",
+  "turns_used": 3,
+  "latency_sec": 13.1,
+  "api_calls": 3,
+  "prompt_tokens": 1460,
+  "output_tokens": 1139,
+  "error_history": []
+}

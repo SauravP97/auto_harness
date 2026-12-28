@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv09747kk/check.py\", line 55, in test_partial_year_data\n    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv09747kk/check.py\", line 21, in task_func\n    raise TypeError(\"Input data must be a pandas DataFrame.\")\nTypeError: Input data must be a pandas DataFrame.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n\n    Parameters:\n    data (pd.DataFrame): A DataFrame containing the columns 'month' and 'value'. \n                         The 'month' column should represent months (e.g., integers 1-12, or month names/abbreviations) \n                         and 'value' represents the corresponding numerical data.\n                         It is assumed the data corresponds to a single year.\n\n    Returns:\n    matplotlib.axes.Axes: An Axes object representing the plot.\n\n    Raises:\n    ValueError: If the input DataFrame does not contain 'month' and 'value' columns.\n    \"\"\"\n    if not isinstance(data, pd.DataFrame):\n        raise TypeError(\"Input data must be a pandas DataFrame.\")\n    \n    required_columns = {'month', 'value'}\n    if not required_columns.issubset(data.columns):\n        raise ValueError(\"DataFrame must contain 'month' and 'value' columns.\")\n\n    fig, ax = plt.subplots()\n    \n    # Plot bar chart\n    ax.bar(data['month'], data['value'])\n    \n    # Format the plot\n    current_year = datetime.now().year\n    ax.set_title(f'Monthly Data for {current_year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 12.06,
+  "api_calls": 3,
+  "prompt_tokens": 2065,
+  "output_tokens": 1510,
+  "error_history": []
+}

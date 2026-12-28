@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/917",
+  "libs": [
+    "pandas",
+    "typing",
+    "matplotlib",
+    "statsmodels"
+  ],
+  "instruction_prompt": "Forecasts the share closing prices for the next 7 days using the ARIMA model and plots the forecast.\nThe function should output with:\n    Tuple[List[float], Axes]: A tuple containing:\n    A list with forecasted prices for the next 7 days.\n    A matplotlib Axes object containing the subplot.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom matplotlib.axes import Axes\nfrom statsmodels.tsa.arima.model import ARIMA\nfrom typing import List, Tuple\ndef task_func(df: pd.DataFrame) -> Tuple[List[float], Axes]:\n```",
+  "passed": false,
+  "grader_error": "    forecast5, ax5 = task_func(df5)\n                     ~~~~~~~~~^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpyh5bf519/check.py\", line 20, in task_func\n    raise ValueError(\"DataFrame must contain a 'Close' column.\")\nValueError: DataFrame must contain a 'Close' column.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (errors=5)",
+  "final_solution": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom matplotlib.axes import Axes\nfrom statsmodels.tsa.arima.model import ARIMA\nfrom typing import List, Tuple\n\ndef task_func(df: pd.DataFrame) -> Tuple[List[float], Axes]:\n    \"\"\"\n    Forecasts the share closing prices for the next 7 days using the ARIMA model and plots the forecast.\n    \n    Parameters:\n    df (pd.DataFrame): A DataFrame containing at least a 'Close' column with historical closing prices.\n    \n    Returns:\n    Tuple[List[float], Axes]: A tuple containing:\n        - A list with forecasted prices for the next 7 days.\n        - A matplotlib Axes object containing the plot.\n    \"\"\"\n    if 'Close' not in df.columns:\n        raise ValueError(\"DataFrame must contain a 'Close' column.\")\n    \n    # Extract the 'Close' prices series\n    close_prices = df['Close'].astype(float)\n    \n    if len(close_prices) == 0:\n        raise ValueError(\"The 'Close' column cannot be empty.\")\n\n    # Fit an ARIMA model (using a simple default order, e.g., (1, 1, 1))\n    model = ARIMA(close_prices, order=(1, 1, 1))\n    model_fit = model.fit()\n    \n    # Forecast the next 7 days\n    forecast_result = model_fit.forecast(steps=7)\n    \n    # Depending on statsmodels version, forecast_result can be a Series or numpy array\n    if hasattr(forecast_result, 'tolist'):\n        forecast_list = forecast_result.tolist()\n    else:\n        forecast_list = list(forecast_result)\n\n    # Create the plot\n    fig, ax = plt.subplots()\n    ax.plot(range(len(close_prices)), close_prices, label='Historical Close')\n    \n    # Plot forecast starting from the end of historical data\n    forecast_index = range(len(close_prices), len(close_prices) + 7)\n    ax.plot(forecast_index, forecast_list, label='7-Day Forecast', linestyle='--', color='orange')\n    \n    ax.set_title('Share Closing Price Forecast')\n    ax.set_xlabel('Time')\n    ax.set_ylabel('Price')\n    ax.legend()\n    \n    return forecast_list, ax",
+  "turns_used": 3,
+  "latency_sec": 18.92,
+  "api_calls": 3,
+  "prompt_tokens": 2639,
+  "output_tokens": 2030,
+  "error_history": []
+}

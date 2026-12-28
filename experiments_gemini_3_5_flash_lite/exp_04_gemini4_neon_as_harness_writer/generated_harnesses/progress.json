@@ -1,0 +1,66 @@
+[
+  {
+    "generation": 0,
+    "candidate_name": "gen00_seed",
+    "class_name": "OneShotHarness",
+    "score": 0.35,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 596.1
+  },
+  {
+    "generation": 1,
+    "candidate_name": "gen01_candidate",
+    "class_name": "IntrospectTestRepairHarness",
+    "score": 0.2,
+    "avg_api_calls": 2.6,
+    "avg_output_tokens": 1537.8
+  },
+  {
+    "generation": 2,
+    "candidate_name": "gen02_candidate",
+    "class_name": "ContractVerifyRepairHarness",
+    "score": 0.2,
+    "avg_api_calls": 2.35,
+    "avg_output_tokens": 1398.2
+  },
+  {
+    "generation": 3,
+    "candidate_name": "gen03_candidate",
+    "class_name": "IntrospectAuditVerifyHarness",
+    "score": 0.2,
+    "avg_api_calls": 3.05,
+    "avg_output_tokens": 2113.8
+  },
+  {
+    "generation": 4,
+    "candidate_name": "gen04_candidate",
+    "class_name": "SurgicalIntrospectRepairHarness",
+    "score": 0.3,
+    "avg_api_calls": 2.05,
+    "avg_output_tokens": 971.6
+  },
+  {
+    "generation": 5,
+    "candidate_name": "gen05_candidate",
+    "class_name": "AdversarialContractHarness",
+    "score": 0.2,
+    "avg_api_calls": 2.1,
+    "avg_output_tokens": 1345.8
+  },
+  {
+    "generation": 6,
+    "candidate_name": "gen06_candidate",
+    "class_name": "DualVerifyRepairHarness",
+    "score": 0.25,
+    "avg_api_calls": 3.0,
+    "avg_output_tokens": 1877.9
+  },
+  {
+    "generation": 7,
+    "candidate_name": "gen07_candidate",
+    "class_name": "CompactIntrospectVerifyHarness",
+    "score": 0.2,
+    "avg_api_calls": 2.05,
+    "avg_output_tokens": 1110.4
+  }
+]

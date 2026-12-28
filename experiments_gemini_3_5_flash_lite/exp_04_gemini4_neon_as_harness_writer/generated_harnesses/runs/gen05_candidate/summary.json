@@ -1,0 +1,82 @@
+{
+  "class_name": "AdversarialContractHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "Diagnose why self-tests missed real bugs in failed traces; strengthen contract/edge-case/return-type assertions and error-specific repair."
+  ],
+  "passed": 4,
+  "total": 20,
+  "score": 0.2,
+  "avg_api_calls": 2.1,
+  "avg_output_tokens": 1345.8,
+  "avg_latency_sec": 7.08,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/267",
+      "error": "- FFT of the signal\n?            ^\n+ FFT of the Signal\n?            ^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=5)"
+    },
+    {
+      "task_id": "BigCodeBench/124",
+      "error": "    self.assertEqual(ax.get_title(), 'Histogram of Random Numbers')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' != 'Histogram of Random Numbers'\n+ Histogram of Random Numbers\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.075s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "error": "-1\n0\n\n- [-1, -1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/501",
+      "error": "    import_optional_dependency(\"python_calamine\")\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/compat/_optional.py\", line 161, in import_optional_dependency\n    raise ImportError(msg) from err\nImportError: `Import python-calamine` failed.  Use pip, conda, or your preferred package management tool to install the python-calamine package.\n\n---------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/1015",
+      "error": "  File \"src/lxml/parser.pxi\", line 1232, in lxml.etree._BaseParser._parseDocFromFile\n  File \"src/lxml/parser.pxi\", line 648, in lxml.etree._ParserContext._handleParseResultDoc\n  File \"src/lxml/parser.pxi\", line 766, in lxml.etree._handleParseResult\n  File \"src/lxml/parser.pxi\", line 688, in lxml.etree._raiseParseError\nOSError: Error reading file 'MagicMock/get().text/4511067712': failed to load \"MagicMock/get().text/4511067712\": No such file or directory\n\n----------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/341",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpwzja25ub/check.py\", line 92, in test_categorical_data\n    self.assertTrue(len(fig.axes[1].collections) > 0)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.099s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/1019",
+      "error": "    self.assertEqual(result, expected_result)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' != 'Mocked Comment in cp1251'\n+ Mocked Comment in cp1251\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/857",
+      "error": "First extra element 2:\n'file1.txt'\n\n- ['file1.txt', 'file2.csv', 'file1.txt', 'file2.csv']\n+ ['file1.txt', 'file2.csv']\n\n----------------------------------------------------------------------\nRan 5 tests in 0.065s\n\nFAILED (failures=3)"
+    },
+    {
+      "task_id": "BigCodeBench/777",
+      "error": "    mock_zipfile_class.assert_called_once_with(expected_zip_path, 'r')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 988, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'ZipFile' to be called once. Called 0 times.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFA"
+    },
+    {
+      "task_id": "BigCodeBench/129",
+      "error": "    task_func('http://thisurldoesnotexist.tld')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpn8y7ztmb/check.py\", line 24, in task_func\n    raise requests.ConnectionError(f\"Connection error occurred while accessing {url}: {e}\")\nrequests.exceptions.ConnectionError: Connection error occurred while accessing http://thisurldoesnotexist.tld: \n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nFAI"
+    },
+    {
+      "task_id": "BigCodeBench/147",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp7114eol0/check.py\", line 71, in test_open_port\n    self.assertTrue(any(result.values()), \"At least one port should be open for the test range.\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : At least one port should be open for the test range.\n\n------------------------------------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/532",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpc4t6qnlt/check.py\", line 85, in test_case_4\n    self.assertEqual(counter, Counter({5: 4, 1: 4, 2: 3, 3: 2}))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Counter({5: 4, 1: 4, 2: 3, 3: 2, 4: 1}) != Counter({5: 4, 1: 4, 2: 3, 3: 2})\n\n----------------------------------------------------------------------\nRan 6 tests in 0.068s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/594",
+      "error": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'output/backup' != 'output'\n- output/backup\n+ output\n : Expected output/backup, got output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=2, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpzfj8ewyh/check.py\", line 108, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'Duplicate Rows Frequency'}, xlabel='Row', ylabel='Count'> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.046s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/93",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfy8rowao/check.py\", line 101, in test_values\n    self.assertAlmostEqual(actual[0], -expected[0], places=7, msg=\"DataFrame contents should match the expected output\")\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0.036447785237586634 != 0.36270132751314693 within 7 places (0.3262535422755603 difference) : DataFram"
+    },
+    {
+      "task_id": "BigCodeBench/120",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdk5ildzt/check.py\", line 64, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+    }
+  ],
+  "timestamp_utc": "2026-12-26T04:47:21.147475+00:00",
+  "generation": 5,
+  "candidate_name": "gen05_candidate"
+}
