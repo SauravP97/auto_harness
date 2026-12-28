@@ -67,6 +67,6 @@ def run_python_sandbox(code: str, timeout_sec: int = 10) -> tuple[bool, str]:
         except subprocess.TimeoutExpired:
             return False, f"TimeoutError: exceeded {timeout_sec}s"
         if proc.returncode == 0:
-            return True, ""
+            return True, proc.stdout.strip()
         err = (proc.stderr or proc.stdout).strip()
         return False, "\n".join(err.splitlines()[-10:])[:1000]

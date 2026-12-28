@@ -274,6 +274,8 @@ class AutoHarnessGenerator:
                 "score": r["score"],
                 "avg_api_calls": r.get("avg_api_calls", 0),
                 "avg_output_tokens": r.get("avg_output_tokens", 0),
+                "dev_score": r.get("dev_score", 0.0),
+                "validation_score": r.get("validation_score", 0.0),
             }
             for idx, r in enumerate(all_records)
         ]
@@ -717,13 +719,44 @@ class AutoHarnessGenerator:
                     f"HarnessCrash: {type(exc).__name__}: {exc}",
                 )
 
+        def score_validation_set(
+            candidate_name: str,
+            harness: AgenticHarness,
+            test_rows: list[DataSetRow],
+        ) -> float:
+            passed = 0
+            workers = max(1, batch_size)
+
+            print(
+                f"Scoring Validation Set {candidate_name} ({harness.__class__.__name__}) on {len(test_rows)} tasks (batch={workers})..."
+            )
+            for start in range(0, len(test_rows), workers):
+                batch = test_rows[start : start + workers]
+                with ThreadPoolExecutor(max_workers=len(batch)) as pool:
+                    futures = [
+                        pool.submit(_eval_single_row, harness, row) for row in batch
+                    ]
+                    batch_results = [fut.result() for fut in futures]
+
+                for row, trace, ok, err in batch_results:
+                    passed += int(ok)
+
+                print(
+                    f"Validation batch {start + len(batch)}/{len(test_rows)} done | running pass={passed}/{start + len(batch)}"
+                )
+
+            n = max(1, len(test_rows))
+            score = round(passed / n, 4)
+            return score
+
         def score_harness(
             generation: int,
             candidate_name: str,
             harness: AgenticHarness,
             goal_used: str,
             test_rows: list[DataSetRow],
-        ) -> tuple[float, float, str]:
+            validation_rows: list[DataSetRow],
+        ) -> tuple[float, float, float, float, str]:
             passed = 0
             traces: list[TaskTrace] = []
             failed_tasks: list[dict[str, str]] = []
@@ -761,6 +794,8 @@ class AutoHarnessGenerator:
 
             n = max(1, len(test_rows))
             score = round(passed / n, 4)
+            validation_score = score_validation_set(candidate_name, harness, validation_rows)
+            overall_score = score + (2.0*validation_score)
             avg_out = round(sum(t.usage.output_tokens for t in traces) / n, 1)
 
             record = HarnessScoreRecord(
@@ -769,16 +804,18 @@ class AutoHarnessGenerator:
                 goals=[goal_used],
                 passed=passed,
                 total=len(test_rows),
-                score=score,
+                score=overall_score,
                 avg_api_calls=round(sum(t.usage.api_calls for t in traces) / n, 2),
                 avg_output_tokens=avg_out,
                 avg_latency_sec=round(sum(t.latency_sec for t in traces) / n, 2),
                 failed_tasks=failed_tasks,
+                dev_score=score,
+                validation_score=validation_score,
             )
             self.save_score(
                 record, generation=generation, candidate_name=candidate_name
             )
-            return score, avg_out, "\n".join(failure_lines)
+            return score, validation_score, overall_score, avg_out, "\n".join(failure_lines)
 
         # Generation 0: Seed baseline
         best_name = "gen00_seed"
@@ -789,19 +826,31 @@ class AutoHarnessGenerator:
         )
 
         best_harness = self.load_and_validate(best_path)
-        random.shuffle(full_rows)
-        best_score, best_out_tok, best_failures = score_harness(
+
+        rng = random.Random(42)
+        rows = list(full_rows)
+        rng.shuffle(rows)
+
+        # Freeze once, before evolution.
+        search_rows = rows[:20]
+        validation_rows = rows[20:30]
+        test_rows = rows[80:]
+
+        base_score, validation_score, best_score, best_out_tok, best_failures = score_harness(
             0,
             best_name,
             best_harness,
             "Seed baseline (1-shot)",
-            full_rows[:20],
+            search_rows,
+            validation_rows,
         )
         (self.work_dir / "best_harness.py").write_text(
             SEED_HARNESS_CODE, encoding="utf-8"
         )
         print(
-            f"[{best_name}] score={100*best_score:.1f}% | avg_out={best_out_tok} =========================="
+            f"[BASE] [{best_name}] score={100*base_score:.1f}% | avg_out={best_out_tok} "
+            f"| validation_score={100*validation_score:.1f}% "
+            f"| overall_score={100*best_score:.1f}% =========================="
         )
 
         # Generations 1..N: Meta-Harness Inspect -> Propose -> Validate -> Score -> Keep Best
@@ -819,24 +868,25 @@ class AutoHarnessGenerator:
                 failure_summary=best_failures,
                 improvement_goal=goal,
             )
-            random.shuffle(full_rows)
-            cand_score, cand_out_tok, cand_failures = score_harness(
-                gen, cand_name, cand_harness, goal, full_rows[:20]
+            cand_score, validation_score, overall_score, cand_out_tok, cand_failures = score_harness(
+                gen, cand_name, cand_harness, goal, search_rows, validation_rows
             )
             print(
                 f"[{cand_name}] score={100*cand_score:.1f}% (avg_out={cand_out_tok}) "
+                f"| validation_score={100*validation_score:.1f}% "
+                f"| overall_score={100*overall_score:.1f}%"
                 f"| best={100*best_score:.1f}% ({best_name}) =========================="
             )
 
             # Promote if strictly higher score, or tied score with lower token cost
-            if (cand_score > best_score) or (
-                cand_score == best_score and cand_out_tok < best_out_tok
+            if (overall_score > best_score) or (
+                overall_score == best_score and cand_out_tok < best_out_tok
             ):
                 best_name = cand_name
                 best_harness, best_path, best_score, best_out_tok, best_failures = (
                     cand_harness,
                     cand_path,
-                    cand_score,
+                    overall_score,
                     cand_out_tok,
                     cand_failures,
                 )

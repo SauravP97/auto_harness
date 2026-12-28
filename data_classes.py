@@ -64,3 +64,5 @@ class HarnessScoreRecord:
     avg_latency_sec: float
     failed_tasks: list[dict[str, str]] = field(default_factory=list)
     timestamp_utc: str = ""
+    dev_score: float = 0.0
+    validation_score: float = 0.0
