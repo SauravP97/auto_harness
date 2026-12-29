@@ -1027,9 +1027,8 @@ class AutoHarnessGenerator:
         rng.shuffle(rows)
 
         # Freeze once, before evolution.
-        search_rows = rows[:20]
-        validation_rows = rows[20:30]
-        test_rows = rows[80:]
+        search_rows = rows[:40]
+        validation_rows = rows[40:80]
 
         base_score, validation_score, best_score, best_out_tok, best_failures = (
             score_harness(
