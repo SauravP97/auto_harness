@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/592",
+  "libs": [
+    "csv",
+    "datetime",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Create sensor data for the specified number of hours and save it in a CSV file with coloumns 'Time', 'Temperature', 'Humidity' and 'Pressure'.\nThe function should output with:\n    hours (int): Number of hours to generate data for.\nYou should write self-contained code starting with:\n```\nimport csv\nimport os\nfrom datetime import datetime\nfrom random import randint\n# Constants\nSENSORS = ['Temperature', 'Humidity', 'Pressure']\nOUTPUT_DIR = './output'\ndef task_func(hours, output_dir=OUTPUT_DIR):\n```",
+  "passed": false,
+  "grader_error": "AssertionError: './output/sensor_data_20261229_000103.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_000103.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=2, errors=3)",
+  "final_solution": "import csv\nimport os\nfrom datetime import datetime, timedelta\nfrom random import randint\n\n# Constants\nSENSORS = ['Temperature', 'Humidity', 'Pressure']\nOUTPUT_DIR = './output'\n\ndef task_func(hours, output_dir=OUTPUT_DIR):\n    \"\"\"\n    Generate sensor data for the specified number of hours and save it in a CSV file \n    with columns 'Time', 'Temperature', 'Humidity' and 'Pressure'.\n    \n    Parameters:\n        hours (int): Number of hours to generate data for.\n        output_dir (str, optional): Directory path where the CSV file will be saved. \n                                    Defaults to OUTPUT_DIR ('./output').\n                                    \n    Returns:\n        str: The file path of the generated CSV file.\n    \"\"\"\n    # Ensure the output directory exists\n    os.makedirs(output_dir, exist_ok=True)\n    \n    # Generate a unique filename based on the current timestamp\n    timestamp_str = datetime.now().strftime('%Y%m%d_%H%M%S')\n    file_name = f\"sensor_data_{timestamp_str}.csv\"\n    file_path = os.path.join(output_dir, file_name)\n    \n    # Define CSV headers\n    headers = ['Time'] + SENSORS\n    \n    # Start time for the sensor data generation\n    start_time = datetime.now()\n    \n    # Open file and write data\n    with open(file_path, mode='w', newline='') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerow(headers)\n        \n        for i in range(hours):\n            current_time = start_time + timedelta(hours=i)\n            time_str = current_time.strftime('%Y-%m-%d %H:%M:%S')\n            \n            # Generate random values for the sensors\n            # Temperature: e.g., 15 to 30 \u00b0C\n            # Humidity: e.g., 30 to 90 %\n            # Pressure: e.g., 950 to 1050 hPa\n            temperature = randint(15, 30)\n            humidity = randint(30, 90)\n            pressure = randint(950, 1050)\n            \n            writer.writerow([time_str, temperature, humidity, pressure])\n            \n    return file_path",
+  "turns_used": 3,
+  "latency_sec": 6.74,
+  "api_calls": 3,
+  "prompt_tokens": 2647,
+  "output_tokens": 1467,
+  "error_history": [
+    "Module load/import error in sandbox: SyntaxError (line 6): invalid syntax",
+    "Module load/import error in sandbox: SyntaxError (line 6): invalid syntax"
+  ]
+}

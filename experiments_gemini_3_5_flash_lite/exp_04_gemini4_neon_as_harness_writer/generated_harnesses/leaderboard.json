@@ -1,0 +1,1053 @@
+{
+  "best": {
+    "class_name": "RegressionAwareRepairHarness",
+    "target_model": "gemini-3.5-flash-lite",
+    "goals": [
+      "\n            Design a regression-aware harness that preserves the original draft.\n\n            When a defect is identified, generate a minimally modified solution.\n            Accept the repaired solution only when it resolves the identified\n            defect without breaking previously satisfied requirements.\n\n            Prefer the original draft when evidence is inconclusive.\n            "
+    ],
+    "passed": 4,
+    "total": 20,
+    "score": 0.3333333333333333,
+    "avg_api_calls": 2.2,
+    "avg_output_tokens": 1514.8,
+    "avg_latency_sec": 7.43,
+    "failed_tasks": [
+      {
+        "task_id": "BigCodeBench/945",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpwl3ca36y/check.py\", line 72, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+      },
+      {
+        "task_id": "BigCodeBench/187",
+        "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=1)"
+      },
+      {
+        "task_id": "BigCodeBench/214",
+        "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.419s\n\nFAILED (failures=1)"
+      },
+      {
+        "task_id": "BigCodeBench/636",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp1ej9y_9e/check.py\", line 44, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.037s\n\nFAILED (failures=1, errors=1)"
+      },
+      {
+        "task_id": "BigCodeBench/655",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp75htm2ah/check.py\", line 93, in test_invalid_num_topics\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=1, errors=2)"
+      },
+      {
+        "task_id": "BigCodeBench/1040",
+        "error": "TimeoutError: exceeded 20s"
+      },
+      {
+        "task_id": "BigCodeBench/765",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpkogu2awr/check.py\", line 91, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.026s\n\nFAILED (failures=3)"
+      },
+      {
+        "task_id": "BigCodeBench/657",
+        "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+      },
+      {
+        "task_id": "BigCodeBench/528",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9o_caln_/check.py\", line 102, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.051s\n\nFAILED (failures=2)"
+      },
+      {
+        "task_id": "BigCodeBench/120",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv4z8_jzr/check.py\", line 62, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+      },
+      {
+        "task_id": "BigCodeBench/239",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp2e3yp5jn/check.py\", line 100, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' is not true : Histogram with PDF\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=5)"
+      },
+      {
+        "task_id": "BigCodeBench/592",
+        "error": "AssertionError: './output/sensor_data_20261229_002827.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_002827.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (failures=2, errors=3)"
+      },
+      {
+        "task_id": "BigCodeBench/553",
+        "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.042s\n\nFAILED (errors=3)"
+      },
+      {
+        "task_id": "BigCodeBench/15",
+        "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmppohyr3w5/check.py\", line 136, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in \"Command 'exit 1' returned non-zero exit status 1.\\nCommand failed with exit code 1\"\n\n----------------------------------------------------------------------\nRan 6 t"
+      },
+      {
+        "task_id": "BigCodeBench/501",
+        "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+      },
+      {
+        "task_id": "BigCodeBench/486",
+        "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+      }
+    ],
+    "timestamp_utc": "2026-12-28T18:58:59.463712+00:00",
+    "dev_score": 0.2,
+    "validation_score": 0.4,
+    "generation": 7,
+    "candidate_name": "gen07_candidate"
+  },
+  "total_evaluated": 11,
+  "ranked_candidates": [
+    {
+      "class_name": "RegressionAwareRepairHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Design a regression-aware harness that preserves the original draft.\n\n            When a defect is identified, generate a minimally modified solution.\n            Accept the repaired solution only when it resolves the identified\n            defect without breaking previously satisfied requirements.\n\n            Prefer the original draft when evidence is inconclusive.\n            "
+      ],
+      "passed": 4,
+      "total": 20,
+      "score": 0.3333333333333333,
+      "avg_api_calls": 2.2,
+      "avg_output_tokens": 1514.8,
+      "avg_latency_sec": 7.43,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpwl3ca36y/check.py\", line 72, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.419s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp1ej9y_9e/check.py\", line 44, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.037s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp75htm2ah/check.py\", line 93, in test_invalid_num_topics\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=1, errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpkogu2awr/check.py\", line 91, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.026s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9o_caln_/check.py\", line 102, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.051s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv4z8_jzr/check.py\", line 62, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp2e3yp5jn/check.py\", line 100, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' is not true : Histogram with PDF\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=5)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261229_002827.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_002827.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.042s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmppohyr3w5/check.py\", line 136, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in \"Command 'exit 1' returned non-zero exit status 1.\\nCommand failed with exit code 1\"\n\n----------------------------------------------------------------------\nRan 6 t"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T18:58:59.463712+00:00",
+      "dev_score": 0.2,
+      "validation_score": 0.4,
+      "generation": 7,
+      "candidate_name": "gen07_candidate"
+    },
+    {
+      "class_name": "MinimalistOneShotHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Design a minimalist harness that improves upon the OneShotHarness.\n            Focus on simplifying the instruction prompt, eliminating unnecessary\n            constraints, and preserving the target model's natural coding ability.\n            Use exactly one model call. Do not generate self-tests.\n            "
+      ],
+      "passed": 3,
+      "total": 20,
+      "score": 0.3166666666666667,
+      "avg_api_calls": 1.0,
+      "avg_output_tokens": 531.7,
+      "avg_latency_sec": 2.25,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpiwtq1q4r/check.py\", line 73, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.007s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.449s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_pe771o3/check.py\", line 44, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.041s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpznwutda8/check.py\", line 96, in test_invalid_num_topics\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=1, errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp2dwsglml/check.py\", line 93, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp1u4plqg3/check.py\", line 76, in test_case_5\n    model = task_func(texts, stopwords=stopwords_mock)\nTypeError: task_func() got an unexpected keyword argument 'stopwords'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)"
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8fcgpy9y/check.py\", line 107, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.051s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpt8_5qian/check.py\", line 63, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_6ksypp0/check.py\", line 101, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' is not true : Histogram with PDF\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=5)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261228_235028.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261228_235028.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/952",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp1mph6efw/check.py\", line 103, in test_case_6\n    df = task_func([], 2, seed=self.default_seed)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp1mph6efw/check.py\", line 35, in task_func\n    raise ValueError(\"Cannot sample tasks from an empty task_list.\")\nValueError: Cannot sample tasks from an empty task_list.\n\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nFAILED (errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.045s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpe8m9f3ho/check.py\", line 141, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in \"Command failed with exit code 1.\\nError message:\\nCommand 'exit 1' returned non-zero exit status 1.\"\n\n-------------------------------------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_mv9qdth/check.py\", line 65, in test_valid_json\n    file_path = task_func(json_str, 'test_valid.xls')\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_mv9qdth/check.py\", line 57, in task_func\n    raise Exception(f\"Failed to write Excel file: {e}\")\nException: Failed to write Excel file: No Excel writer 'xlwt'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nFAILED (errors=4)"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T18:20:39.859005+00:00",
+      "dev_score": 0.15,
+      "validation_score": 0.4,
+      "generation": 1,
+      "candidate_name": "gen01_candidate"
+    },
+    {
+      "class_name": "MultiCandidateRankHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Design a harness that generates multiple independent candidate\n            solutions and ranks them using deterministic checks and\n            specification compliance.\n\n            Select the strongest existing candidate rather than generating\n            another rewritten solution.\n\n            Consider syntax validity, signature preservation and explicit\n            functional requirements. Avoid preference based on verbosity.\n            "
+      ],
+      "passed": 4,
+      "total": 20,
+      "score": 0.26666666666666666,
+      "avg_api_calls": 4.0,
+      "avg_output_tokens": 2362.4,
+      "avg_latency_sec": 12.82,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8048, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7809, in pandas._libs.tslibs.offsets.raise_invalid_freq\nValueError: Invalid frequency: Q. Failed to parse with error message: ValueError(\"'Q' is no longer supported for offsets. Please use 'QE' instead.\")\n\n--------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.406s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv4_pcwz6/check.py\", line 43, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.038s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmprcl1ozp6/check.py\", line 98, in test_invalid_num_topics\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.025s\n\nFAILED (failures=1, errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_fy9tlje/check.py\", line 85, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    model = task_func(texts, stopwords=stopwords_mock)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_lizt6e9/check.py\", line 23, in task_func\n    default_stopwords = set(stopwords.words('english'))\n                            ^^^^^^^^^^^^^^^\nAttributeError: 'list' object has no attribute 'words'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)"
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmplv55gbvq/check.py\", line 102, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.055s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmppz2h825j/check.py\", line 65, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261229_004555.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_004555.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/952",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmphxkopht2/check.py\", line 104, in test_case_6\n    df = task_func([], 2, seed=self.default_seed)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmphxkopht2/check.py\", line 36, in task_func\n    raise ValueError(\"task_list is empty, cannot assign tasks.\")\nValueError: task_list is empty, cannot assign tasks.\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nFAILED (errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.041s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpet0foip2/check.py\", line 135, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in 'Command failed with exit code 1.\\nError:'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.106s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3s6dsc2l/check.py\", line 68, in test_valid_json\n    file_path = task_func(json_str, 'test_valid.xls')\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3s6dsc2l/check.py\", line 60, in task_func\n    raise Exception(f\"Failed to write Excel file: {e}\")\nException: Failed to write Excel file: No Excel writer 'xlwt'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (errors=4)"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T19:16:43.996485+00:00",
+      "dev_score": 0.2,
+      "validation_score": 0.3,
+      "generation": 9,
+      "candidate_name": "gen09_candidate"
+    },
+    {
+      "class_name": "GenerateCritiqueRefineHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Implement a generate-critique-refine strategy.\n\n            Generate an initial solution and independently review it against\n            the original specification using a separate model call.\n\n            The reviewer must identify concrete correctness violations.\n            Do not rewrite a solution merely to improve style or readability.\n            Preserve the original solution if no violation is identified.\n            "
+      ],
+      "passed": 3,
+      "total": 20,
+      "score": 0.25,
+      "avg_api_calls": 2.0,
+      "avg_output_tokens": 520.0,
+      "avg_latency_sec": 3.39,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp4sqte6ph/check.py\", line 77, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.007s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.435s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpxfyd8x45/check.py\", line 44, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.037s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpeiq7_8s8/check.py\", line 92, in test_invalid_num_topics\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (failures=1, errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp031aztz_/check.py\", line 88, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5_r3cvax/check.py\", line 106, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.053s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp4ypw09xk/check.py\", line 62, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.007s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpwy_luixn/check.py\", line 104, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' is not true : Histogram with PDF\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=5)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261229_001403.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_001403.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/952",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpgekvtcek/check.py\", line 76, in test_case_1\n    self.assertTrue(all(df[\"Due Date\"] == self.today_str))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.038s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3eyxd9ed/check.py\", line 136, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in \"Command 'exit 1' returned non-zero exit status 1.\\nCommand failed with exit code 1\"\n\n----------------------------------------------------------------------\nRan 6 t"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3326t8pr/check.py\", line 60, in test_valid_json\n    file_path = task_func(json_str, 'test_valid.xls')\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3326t8pr/check.py\", line 50, in task_func\n    raise Exception(f\"Error writing to file: {e}\")\nException: Error writing to file: No Excel writer 'xlwt'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (errors=4)"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "        any([\"1970\" in label.get_text() for label in ax.get_xticklabels()])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 8 tests in 0.030s\n\nFAILED (failures=2)"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T18:44:17.862283+00:00",
+      "dev_score": 0.15,
+      "validation_score": 0.3,
+      "generation": 5,
+      "candidate_name": "gen05_candidate"
+    },
+    {
+      "class_name": "SelectiveAPIIntrospectionHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Design a harness that selectively retrieves relevant library API\n            signatures using introspect_libs.\n\n            Supply only APIs directly relevant to the current problem.\n            Avoid injecting unrelated documentation or universal library\n            usage rules. Fall back to ordinary generation when API\n            information is unavailable or inconclusive.\n            "
+      ],
+      "passed": 3,
+      "total": 20,
+      "score": 0.25,
+      "avg_api_calls": 1.0,
+      "avg_output_tokens": 548.6,
+      "avg_latency_sec": 3.1,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv7txiyuu/check.py\", line 71, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "    gdf = task_func()\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpplwvc_u8/check.py\", line 38, in task_func\n    gdf = gpd.DataFrame({\n          ^^^^^^^^^^^^^\nAttributeError: module 'geopandas' has no attribute 'DataFrame'. Did you mean: 'GeoDataFrame'?\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (errors=4)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.420s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpkd9rrf5d/check.py\", line 44, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.041s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmph42zhh8z/check.py\", line 94, in test_invalid_num_topics\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=1, errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpb1a21les/check.py\", line 88, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5jhvcf49/check.py\", line 98, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'Duplicate Rows Frequency'}, xlabel='Duplicate Rows', ylabel='Count'> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.054s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpb7o5jisa/check.py\", line 63, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6479jsly/check.py\", line 103, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' is not true : Histogram with PDF\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=5)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261229_000907.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_000907.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/952",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmppkbuwzwv/check.py\", line 105, in test_case_6\n    df = task_func([], 2, seed=self.default_seed)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmppkbuwzwv/check.py\", line 35, in task_func\n    raise ValueError(\"Cannot sample tasks from an empty task_list.\")\nValueError: Cannot sample tasks from an empty task_list.\n\n----------------------------------------------------------------------\nRan 10 tests in 0.004s\n\nFAILED (errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.038s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpscyl62z6/check.py\", line 141, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in '\\nCommand failed with exit code 1.\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.134s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3rt_ps8q/check.py\", line 85, in test_valid_json\n    file_path = task_func(json_str, 'test_valid.xls')\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3rt_ps8q/check.py\", line 75, in task_func\n    raise Exception(f\"Error writing to Excel file: {e}\")\nException: Error writing to Excel file: No Excel writer 'xlwt'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.009s\n\nFAILED (errors=4)"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "        any([\"1970\" in label.get_text() for label in ax.get_xticklabels()])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 8 tests in 0.031s\n\nFAILED (failures=2)"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T18:39:23.518681+00:00",
+      "dev_score": 0.15,
+      "validation_score": 0.3,
+      "generation": 4,
+      "candidate_name": "gen04_candidate"
+    },
+    {
+      "class_name": "OneShotHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "Seed baseline (1-shot)"
+      ],
+      "passed": 3,
+      "total": 20,
+      "score": 0.25,
+      "avg_api_calls": 1.0,
+      "avg_output_tokens": 551.5,
+      "avg_latency_sec": 2.51,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpk2ssvno0/check.py\", line 76, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.008s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.441s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdp2jy9tk/check.py\", line 53, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.075s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/feature_extraction/text.py\", line 1293, in _count_vocab\n    raise ValueError(\n        \"empty vocabulary; perhaps the documents only contain stop words\"\n    )\nValueError: empty vocabulary; perhaps the documents only contain stop words\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfkci7srt/check.py\", line 88, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.032s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpca29xmms/check.py\", line 104, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'Frequency of Duplicate Rows'}, xlabel='Duplicate Rows', ylabel='Count'> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.061s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpudtlv0wm/check.py\", line 65, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv63n3q43/check.py\", line 101, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' is not true : Histogram with PDF\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=5)"
+        },
+        {
+          "task_id": "BigCodeBench/1124",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Unable to fetch the content of the URL: https://www.notitle.com' != 'No title tag found in the webpage.'\n- Unable to fetch the content of the URL: https://www.notitle.com\n+ No title tag found in the webpage.\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nFAILED (failures=1, errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/952",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9hjs70up/check.py\", line 106, in test_case_6\n    df = task_func([], 2, seed=self.default_seed)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9hjs70up/check.py\", line 42, in task_func\n    raise ValueError(\"Cannot assign tasks from an empty task_list.\")\nValueError: Cannot assign tasks from an empty task_list.\n\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nFAILED (errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.039s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpk9g8geb_/check.py\", line 142, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in \"\\nCommand failed with exit code 1.\\nError: Command 'exit 1' returned non-zero exit status 1.\"\n\n--------------------------------------------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T18:17:09.142263+00:00",
+      "dev_score": 0.15,
+      "validation_score": 0.3,
+      "generation": 0,
+      "candidate_name": "gen00_seed"
+    },
+    {
+      "class_name": "ASTStaticVerificationHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Design a harness that performs deterministic static analysis of\n            generated Python code using the ast module.\n\n            Verify syntax, function signatures, parameter names, default\n            arguments and required entry points.\n\n            Request a correction only when a concrete violation is detected.\n            Avoid unnecessary model calls.\n            "
+      ],
+      "passed": 3,
+      "total": 20,
+      "score": 0.25,
+      "avg_api_calls": 1.05,
+      "avg_output_tokens": 578.5,
+      "avg_latency_sec": 2.44,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpe4ug0hm7/check.py\", line 71, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.384s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp4uqjqbt9/check.py\", line 44, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.040s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/129",
+          "error": "    task_func('http://thisurldoesnotexist.tld')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpskrz9dzm/check.py\", line 25, in task_func\n    raise requests.ConnectionError(f\"Failed to connect to URL: {url}\") from e\nrequests.exceptions.ConnectionError: Failed to connect to URL: http://thisurldoesnotexist.tld\n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nFAILED (errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmphv8n4a8n/check.py\", line 95, in test_invalid_num_topics\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=1, errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfj8wlyis/check.py\", line 90, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.029s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpzwy0z07r/check.py\", line 102, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.060s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpg81w0p5m/check.py\", line 64, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbqu_w8fp/check.py\", line 103, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' is not true : Histogram with PDF\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=5)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261229_000554.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_000554.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.009s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.044s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpn3jw9s4p/check.py\", line 141, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in \"\\nCommand failed with exit code 1.\\nError: Command 'exit 1' returned non-zero exit status 1.\"\n\n--------------------------------------------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "        any([\"1970\" in label.get_text() for label in ax.get_xticklabels()])\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 8 tests in 0.028s\n\nFAILED (failures=2)"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T18:36:05.627245+00:00",
+      "dev_score": 0.15,
+      "validation_score": 0.3,
+      "generation": 3,
+      "candidate_name": "gen03_candidate"
+    },
+    {
+      "class_name": "AdaptiveComputeHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Design an adaptive harness that dynamically allocates inference\n            compute based on observable task difficulty and solution uncertainty.\n\n            Start with a single solution.\n            If no concrete risk is detected, return it immediately.\n\n            Otherwise selectively perform one appropriate intervention:\n            static analysis, API lookup, independent critique, verification\n            or targeted repair.\n\n            Maximize correctness while minimizing unnecessary model calls.\n            "
+      ],
+      "passed": 3,
+      "total": 20,
+      "score": 0.25,
+      "avg_api_calls": 1.95,
+      "avg_output_tokens": 917.8,
+      "avg_latency_sec": 5.58,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpr5f3mtjk/check.py\", line 73, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.409s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "    df, ax = task_func(-5)\n             ~~~~~~~~~^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpladg801o/check.py\", line 22, in task_func\n    raise ValueError(\"Number of rows must be a positive integer.\")\nValueError: Number of rows must be a positive integer.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.029s\n\nFAILED (errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "    topics, ax = task_func([], 1)\n                 ~~~~~~~~~^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpqqjthdi_/check.py\", line 32, in task_func\n    raise ValueError(\"Input 'texts' must be a non-empty list of strings.\")\nValueError: Input 'texts' must be a non-empty list of strings.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.024s\n\nFAILED (errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpx1qtpkkx/check.py\", line 93, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.024s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp13uy25fd/check.py\", line 110, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.053s\n\nFAILED (failures=2, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbrw5hv07/check.py\", line 62, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "?                                               ^\n\n+ {'max': 7.5, 'mean': 6.5, 'min': 5.5, 'std': 0.816496580927726}\n?                                              +++ ^^^^^^ ++++++\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (failures=4, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261229_005422.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_005422.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/952",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp69qzaqet/check.py\", line 110, in test_case_9\n    self.assertSetEqual(set(df[\"Task Name\"]), {\"Task_One\", \"Task_Two\"})\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Items in the second set but not the first:\n'Task_Two'\n\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp620uwuct/check.py\", line 57, in test_empty_b_list\n    ax = task_func([1, 2, 3], [])\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp620uwuct/check.py\", line 24, in task_func\n    raise ValueError(\"Lists 'a' and 'b' must not be empty.\")\nValueError: Lists 'a' and 'b' must not be empty.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.026s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpl7okwfvv/check.py\", line 141, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in \"\\nCommand failed with exit code 1.\\nError: Command 'exit 1' returned non-zero exit status 1.\"\n\n--------------------------------------------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T19:24:52.294029+00:00",
+      "dev_score": 0.15,
+      "validation_score": 0.3,
+      "generation": 10,
+      "candidate_name": "gen10_candidate"
+    },
+    {
+      "class_name": "SpecDecompositionHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Design a harness that decomposes the problem specification into\n            explicit functional requirements before generating the solution.\n\n            Identify:\n            - Input types and constraints.\n            - Expected return types and structures.\n            - Explicit exception handling requirements.\n            - Required side effects.\n            - Boundary conditions.\n\n            Generate a solution using this structured specification.\n            Do not invent requirements that are not present in the problem.\n            "
+      ],
+      "passed": 3,
+      "total": 20,
+      "score": 0.25,
+      "avg_api_calls": 3.0,
+      "avg_output_tokens": 1304.7,
+      "avg_latency_sec": 6.6,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpheb0k7rw/check.py\", line 58, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.009s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.411s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpzwx8pnzt/check.py\", line 44, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.038s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/feature_extraction/text.py\", line 1293, in _count_vocab\n    raise ValueError(\n        \"empty vocabulary; perhaps the documents only contain stop words\"\n    )\nValueError: empty vocabulary; perhaps the documents only contain stop words\n\n----------------------------------------------------------------------\nRan 5 tests in 0.025s\n\nFAILED (errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_1oovw30/check.py\", line 91, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.028s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0_rpmq8z/check.py\", line 91, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.061s\n\nFAILED (failures=2, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpshn6bubh/check.py\", line 66, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/239",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpawj38x6b/check.py\", line 97, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' is not true : Histogram with PDF\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=5)"
+        },
+        {
+          "task_id": "BigCodeBench/1124",
+          "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Unable to fetch the content of the URL: https://www.notitle.com' != 'No title tag found in the webpage.'\n- Unable to fetch the content of the URL: https://www.notitle.com\n+ No title tag found in the webpage.\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nFAILED (failures=1, errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261229_000103.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_000103.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.037s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpl315hjce/check.py\", line 123, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in '\\nCommand failed with exit code 1.\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.115s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T18:31:28.395402+00:00",
+      "dev_score": 0.15,
+      "validation_score": 0.3,
+      "generation": 2,
+      "candidate_name": "gen02_candidate"
+    },
+    {
+      "class_name": "IndependentVerifyHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Design a harness that generates verification checks independently\n            from the solution, using only the original specification.\n\n            Distinguish between:\n            - Genuine solution failures.\n            - Incorrect generated tests.\n            - Invalid verification results.\n            - Infrastructure failures.\n\n            Repair only when there is reliable evidence of a solution defect.\n            Do not assume missing test results indicate success.\n            "
+      ],
+      "passed": 2,
+      "total": 20,
+      "score": 0.2333333333333333,
+      "avg_api_calls": 2.35,
+      "avg_output_tokens": 1496.9,
+      "avg_latency_sec": 7.58,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpjbgj5is1/check.py\", line 69, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.007s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.441s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpflvi8ka2/check.py\", line 44, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.039s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/129",
+          "error": "    task_func('http://thisurldoesnotexist.tld')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5gc8gc5z/check.py\", line 25, in task_func\n    raise requests.ConnectionError(f\"Failed to connect to URL: {url}\") from e\nrequests.exceptions.ConnectionError: Failed to connect to URL: http://thisurldoesnotexist.tld\n\n----------------------------------------------------------------------\nRan 6 tests in 0.006s\n\nFAILED (errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdxkrxt01/check.py\", line 94, in test_invalid_num_topics\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (failures=1, errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmppyaq607x/check.py\", line 87, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpmy9wmz8r/check.py\", line 102, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.062s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpetwdccic/check.py\", line 66, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1124",
+          "error": "    result = task_func('Check this out: https://www.google.com')\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0xib55o2/check.py\", line 31, in task_func\n    if not urlstartswith(('http://', 'https://')):\n           ^^^^^^^^^^^^^\nNameError: name 'urlstartswith' is not defined\n\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nFAILED (errors=4)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261229_002235.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_002235.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/952",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpis5f_aah/check.py\", line 71, in test_case_1\n    self.assertTrue(all(df[\"Due Date\"] == self.today_str))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.037s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpj624todr/check.py\", line 144, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in \"\\nCommand failed with exit code 1.\\nError: Command 'exit 1' returned non-zero exit status 1.\"\n\n--------------------------------------------------------------------"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T18:53:02.082494+00:00",
+      "dev_score": 0.1,
+      "validation_score": 0.3,
+      "generation": 6,
+      "candidate_name": "gen06_candidate"
+    },
+    {
+      "class_name": "DualStrategyDiffHarness",
+      "target_model": "gemini-3.5-flash-lite",
+      "goals": [
+        "\n            Generate two independent implementations of the same problem\n            using different solution strategies.\n\n            Compare their behavior on deterministic inputs derived from the\n            specification using the provided isolated execution interface.\n\n            When implementations disagree, resolve the disagreement using\n            explicit requirements. Do not assume either implementation is\n            automatically correct.\n            "
+      ],
+      "passed": 3,
+      "total": 20,
+      "score": 0.18333333333333335,
+      "avg_api_calls": 3.2,
+      "avg_output_tokens": 1888.1,
+      "avg_latency_sec": 10.55,
+      "failed_tasks": [
+        {
+          "task_id": "BigCodeBench/945",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3jqiojo5/check.py\", line 73, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+        },
+        {
+          "task_id": "BigCodeBench/187",
+          "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/214",
+          "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.442s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/636",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmphuctbs0v/check.py\", line 41, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.039s\n\nFAILED (failures=1, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/129",
+          "error": "    task_func('http://thisurldoesnotexist.tld')\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6lzpsz1x/check.py\", line 24, in task_func\n    raise requests.ConnectionError(f\"Failed to connect to URL: {url}\") from e\nrequests.exceptions.ConnectionError: Failed to connect to URL: http://thisurldoesnotexist.tld\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/655",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/feature_extraction/text.py\", line 1293, in _count_vocab\n    raise ValueError(\n        \"empty vocabulary; perhaps the documents only contain stop words\"\n    )\nValueError: empty vocabulary; perhaps the documents only contain stop words\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (errors=2)"
+        },
+        {
+          "task_id": "BigCodeBench/1040",
+          "error": "TimeoutError: exceeded 20s"
+        },
+        {
+          "task_id": "BigCodeBench/765",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6knj_qjh/check.py\", line 94, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.026s\n\nFAILED (failures=3)"
+        },
+        {
+          "task_id": "BigCodeBench/657",
+          "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+        },
+        {
+          "task_id": "BigCodeBench/528",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdx28x_l0/check.py\", line 107, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.059s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/120",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpr54c_iss/check.py\", line 59, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+        },
+        {
+          "task_id": "BigCodeBench/592",
+          "error": "AssertionError: './output/sensor_data_20261229_003738.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_003738.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=2, errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/952",
+          "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmps68hvnn9/check.py\", line 123, in test_case_9\n    self.assertSetEqual(set(df[\"Task Name\"]), {\"Task_One\", \"Task_Two\"})\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Items in the second set but not the first:\n'Task_Two'\n\n----------------------------------------------------------------------\nRan 10 tests in 0.008s\n\nFAILED (failures=2, errors=1)"
+        },
+        {
+          "task_id": "BigCodeBench/553",
+          "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.036s\n\nFAILED (errors=3)"
+        },
+        {
+          "task_id": "BigCodeBench/15",
+          "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp7h6impud/check.py\", line 140, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in 'Command failed with exit code 1.\\nStderr:\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.130s\n\nFAILED (failures=1)"
+        },
+        {
+          "task_id": "BigCodeBench/501",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+        },
+        {
+          "task_id": "BigCodeBench/486",
+          "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+        }
+      ],
+      "timestamp_utc": "2026-12-28T19:08:18.196489+00:00",
+      "dev_score": 0.15,
+      "validation_score": 0.2,
+      "generation": 8,
+      "candidate_name": "gen08_candidate"
+    }
+  ]
+}

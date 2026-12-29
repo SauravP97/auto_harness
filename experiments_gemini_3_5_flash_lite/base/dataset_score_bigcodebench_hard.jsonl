@@ -1,18 +1,18 @@
 {
-  "total_tasks": 137,
-  "passed_tasks": 44,
-  "pass_at_1": 0.3212,
-  "runnable_tasks_excluding_missing_libs": 137,
-  "runnable_pass_at_1": 0.3212,
-  "avg_unit_test_score": 0.6014,
+  "total_tasks": 148,
+  "passed_tasks": 46,
+  "pass_at_1": 0.3108,
+  "runnable_tasks_excluding_missing_libs": 148,
+  "runnable_pass_at_1": 0.3108,
+  "avg_unit_test_score": 0.5951,
   "missing_lib_count": 0,
   "error_breakdown": {
-    "AssertionError": 49,
-    "ValueError": 9,
+    "AssertionError": 52,
+    "ValueError": 10,
     "KeyError": 7,
     "TypeError": 6,
-    "AttributeError": 4,
-    "FileNotFoundError": 4,
+    "AttributeError": 6,
+    "FileNotFoundError": 5,
     "TimeoutError": 2,
     "SyntaxError": 2,
     "IndexError": 2,
@@ -20,6 +20,8 @@
     "RuntimeError": 1,
     "TemplateNotFound": 1,
     "UnicodeDecodeError": 1,
+    "HTTPError": 1,
+    "Exception": 1,
     "TimeoutExpired": 1,
     "CalledProcessError": 1,
     "InvalidSchema": 1
@@ -96,6 +98,15 @@
       "unit_test_score": 0.8889,
       "error_type": "AssertionError",
       "error_detail": "AssertionError: 4 != 2"
+    },
+    {
+      "task_id": "BigCodeBench/945",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 4,
+      "unit_test_score": 0.8,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: True is not false"
     },
     {
       "task_id": "BigCodeBench/129",
@@ -186,6 +197,15 @@
       "unit_test_score": 0.6667,
       "error_type": "AssertionError",
       "error_detail": "AssertionError: Lists differ: [np.float64(0.0), np.float64(0.0), np.floa[1653 chars]0.0)] != [2.0, 2.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0[53 chars] 2.0]\n\nFirst differing element 0:\nnp.float64(0.0)\n2.0\n\nFirst list contains 80 additional elements.\nFirst extra element 20:\nnp.float64(0.0)\n\nDiff is 2160 ch"
+    },
+    {
+      "task_id": "BigCodeBench/511",
+      "all_passed": false,
+      "tests_run": 7,
+      "tests_passed": 1,
+      "unit_test_score": 0.1429,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: {'sum': 0, 'mean': nan, 'min': nan, 'max': nan} != {'sum': 500000, 'mean': 100000.0, 'min': 50000, 'max': 150000}\n- {'max': nan, 'mean': nan, 'min': nan, 'sum': 0}\n+ {'max': 150000, 'mean': 100000.0, 'min': 50000, 'sum': 500000}"
     },
     {
       "task_id": "BigCodeBench/655",
@@ -297,12 +317,12 @@
     },
     {
       "task_id": "BigCodeBench/13",
-      "all_passed": false,
-      "tests_run": 0,
-      "tests_passed": 0,
-      "unit_test_score": 0.0,
-      "error_type": "TimeoutError",
-      "error_detail": "Exceeded 60s timeout"
+      "all_passed": true,
+      "tests_run": 5,
+      "tests_passed": 5,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
     },
     {
       "task_id": "BigCodeBench/486",
@@ -350,6 +370,15 @@
       "error_detail": "AssertionError: 'a' not found in {'key1': 1, 'key2': 2, 'key3': 3}"
     },
     {
+      "task_id": "BigCodeBench/879",
+      "all_passed": true,
+      "tests_run": 8,
+      "tests_passed": 8,
+      "unit_test_score": 1.0,
+      "error_type": "",
+      "error_detail": ""
+    },
+    {
       "task_id": "BigCodeBench/854",
       "all_passed": true,
       "tests_run": 5,
@@ -375,6 +404,15 @@
       "unit_test_score": 0.0,
       "error_type": "UnicodeDecodeError",
       "error_detail": "UnicodeDecodeError: 'utf-16-le' codec can't decode byte 0x6f in position 4: truncated data"
+    },
+    {
+      "task_id": "BigCodeBench/101",
+      "all_passed": false,
+      "tests_run": 4,
+      "tests_passed": 1,
+      "unit_test_score": 0.25,
+      "error_type": "AssertionError",
+      "error_detail": "AssertionError: Tuples differ: (14, 14) != (169,)\n\nFirst differing element 0:\n14\n169\n\nFirst tuple contains 1 additional elements.\nFirst extra element 1:\n14\n\n- (14, 14)\n+ (169,)"
     },
     {
       "task_id": "BigCodeBench/161",
@@ -557,6 +595,15 @@
       "error_detail": "AssertionError: False is not true"
     },
     {
+      "task_id": "BigCodeBench/590",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 5,
+      "unit_test_score": 0.8333,
+      "error_type": "HTTPError",
+      "error_detail": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
       "task_id": "BigCodeBench/942",
       "all_passed": false,
       "tests_run": 5,
@@ -698,7 +745,7 @@
       "tests_passed": 4,
       "unit_test_score": 0.8,
       "error_type": "AssertionError",
-      "error_detail": "AssertionError: -0.5042977906296913 != 0.36270132751314693 within 7 places (0.8669991181428383 difference) : DataFrame contents should match the expected output"
+      "error_detail": "AssertionError: 0.24050431625878976 != 0.36270132751314693 within 7 places (0.12219701125435717 difference) : DataFrame contents should match the expected output"
     },
     {
       "task_id": "BigCodeBench/574",
@@ -737,6 +784,15 @@
       "error_detail": "AssertionError: 0 != 1"
     },
     {
+      "task_id": "BigCodeBench/227",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "FileNotFoundError",
+      "error_detail": "FileNotFoundError: Audio file not found: audio.wav"
+    },
+    {
       "task_id": "BigCodeBench/214",
       "all_passed": false,
       "tests_run": 5,
@@ -744,6 +800,15 @@
       "unit_test_score": 0.8,
       "error_type": "AssertionError",
       "error_detail": "AssertionError: Lists differ: [[[102, 220, 225], [95, 179, 61], [234, 203,[6230 chars]88]]] != [[[57, 12, 140], [125, 114, 71], [52, 44, 21[6305 chars]45]]]\n\nFirst differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] "
+    },
+    {
+      "task_id": "BigCodeBench/501",
+      "all_passed": false,
+      "tests_run": 6,
+      "tests_passed": 2,
+      "unit_test_score": 0.3333,
+      "error_type": "Exception",
+      "error_detail": "Exception: Error writing to Excel file: No engine for filetype: 'xls'"
     },
     {
       "task_id": "BigCodeBench/37",
@@ -807,6 +872,15 @@
       "unit_test_score": 1.0,
       "error_type": "",
       "error_detail": ""
+    },
+    {
+      "task_id": "BigCodeBench/503",
+      "all_passed": false,
+      "tests_run": 8,
+      "tests_passed": 3,
+      "unit_test_score": 0.375,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: 'datetime.date' object has no attribute 'date'"
     },
     {
       "task_id": "BigCodeBench/1019",
@@ -896,7 +970,7 @@
       "tests_passed": 1,
       "unit_test_score": 0.2,
       "error_type": "OSError",
-      "error_detail": "OSError: Error reading file 'MagicMock/get().text/4545777680': failed to load \"MagicMock/get().text/4545777680\": No such file or directory"
+      "error_detail": "OSError: Error reading file 'MagicMock/get().text/4573204496': failed to load \"MagicMock/get().text/4573204496\": No such file or directory"
     },
     {
       "task_id": "BigCodeBench/916",
@@ -908,13 +982,22 @@
       "error_detail": "KeyError: 'Close'"
     },
     {
+      "task_id": "BigCodeBench/1040",
+      "all_passed": false,
+      "tests_run": 0,
+      "tests_passed": 0,
+      "unit_test_score": 0.0,
+      "error_type": "TimeoutError",
+      "error_detail": "Exceeded 60s timeout"
+    },
+    {
       "task_id": "BigCodeBench/461",
       "all_passed": false,
       "tests_run": 10,
       "tests_passed": 8,
       "unit_test_score": 0.8,
       "error_type": "TimeoutExpired",
-      "error_detail": "TimeoutExpired: Command '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpjwpm2siy/script.sh' timed out after 0 seconds"
+      "error_detail": "TimeoutExpired: Command '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_ub_tujp/script.sh' timed out after 0 seconds"
     },
     {
       "task_id": "BigCodeBench/752",
@@ -1052,6 +1135,15 @@
       "error_detail": ""
     },
     {
+      "task_id": "BigCodeBench/108",
+      "all_passed": false,
+      "tests_run": 11,
+      "tests_passed": 6,
+      "unit_test_score": 0.5455,
+      "error_type": "ValueError",
+      "error_detail": "ValueError: Failed to decompose time series with freq='D': freq NS not understood. Please report if you think this is in error."
+    },
+    {
       "task_id": "BigCodeBench/526",
       "all_passed": false,
       "tests_run": 9,
@@ -1115,6 +1207,15 @@
       "error_detail": ""
     },
     {
+      "task_id": "BigCodeBench/187",
+      "all_passed": false,
+      "tests_run": 5,
+      "tests_passed": 1,
+      "unit_test_score": 0.2,
+      "error_type": "AttributeError",
+      "error_detail": "AttributeError: module 'geopandas' has no attribute 'DataFrame'"
+    },
+    {
       "task_id": "BigCodeBench/19",
       "all_passed": true,
       "tests_run": 6,
@@ -1148,7 +1249,7 @@
       "tests_passed": 1,
       "unit_test_score": 0.2,
       "error_type": "AssertionError",
-      "error_detail": "AssertionError: './output/traffic_data_20261219_190005.csv' != './output/traffic_data.csv'\n- ./output/traffic_data_20261219_190005.csv\n?                      ----------------\n+ ./output/traffic_data.csv\n"
+      "error_detail": "AssertionError: './output/traffic_data_20261229_080441.csv' != './output/traffic_data.csv'\n- ./output/traffic_data_20261229_080441.csv\n?                      ----------------\n+ ./output/traffic_data.csv\n"
     },
     {
       "task_id": "BigCodeBench/346",
@@ -1157,7 +1258,7 @@
       "tests_passed": 4,
       "unit_test_score": 0.8,
       "error_type": "CalledProcessError",
-      "error_detail": "CalledProcessError: Command '['/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/bin/python', '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0jk5rsct/test/script2.py']' returned non-zero exit status 1."
+      "error_detail": "CalledProcessError: Command '['/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/bin/python', '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpe5zeyc63/test/script2.py']' returned non-zero exit status 1."
     },
     {
       "task_id": "BigCodeBench/1137",
@@ -1166,7 +1267,7 @@
       "tests_passed": 0,
       "unit_test_score": 0.0,
       "error_type": "InvalidSchema",
-      "error_detail": "InvalidSchema: No connection adapters were found for 'file:///var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpet99x8rm/test_page_1.html'"
+      "error_detail": "InvalidSchema: No connection adapters were found for 'file:///var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpd8g9gsqi/test_page_1.html'"
     },
     {
       "task_id": "BigCodeBench/445",
@@ -1256,7 +1357,7 @@
       "tests_passed": 3,
       "unit_test_score": 0.6,
       "error_type": "AssertionError",
-      "error_detail": "AssertionError: Items in the second set but not the first:\n'192.168.0.0'\n'192.168.0.3' : All IPs in the range should be checked."
+      "error_detail": "AssertionError: Items in the second set but not the first:\n'192.168.0.3'\n'192.168.0.0' : All IPs in the range should be checked."
     }
   ]
 }

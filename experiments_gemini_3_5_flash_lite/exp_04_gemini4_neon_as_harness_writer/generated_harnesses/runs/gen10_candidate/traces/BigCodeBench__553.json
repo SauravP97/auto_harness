@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/553",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Generate a pandas DataFrame with random values based on lists 'a' and 'b', and plot it as a bar chart. List 'a' sets the DataFrame's row indices, while the length of list 'b' determines the number of columns using predefined names from the 'COLUMNS = ['A', 'B', 'C', 'D', 'E']' list. Data Structure: - Uses pandas DataFrame to structure the data.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plotted bar chart.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\ndef task_func(a, b):\n```",
+  "passed": false,
+  "grader_error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp620uwuct/check.py\", line 57, in test_empty_b_list\n    ax = task_func([1, 2, 3], [])\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp620uwuct/check.py\", line 24, in task_func\n    raise ValueError(\"Lists 'a' and 'b' must not be empty.\")\nValueError: Lists 'a' and 'b' must not be empty.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.026s\n\nFAILED (errors=3)",
+  "final_solution": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\n\ndef task_func(a, b):\n    \"\"\"\n    Generate a pandas DataFrame with random values based on lists 'a' and 'b', \n    and plot it as a bar chart.\n\n    Parameters:\n    - a (list): List used for row indices.\n    - b (list): List whose length determines the number of columns (up to 5).\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plotted bar chart.\n    \"\"\"\n    if not isinstance(a, list) or not isinstance(b, list):\n        raise TypeError(\"Inputs 'a' and 'b' must be lists.\")\n    \n    if len(a) == 0 or len(b) == 0:\n        raise ValueError(\"Lists 'a' and 'b' must not be empty.\")\n\n    num_rows = len(a)\n    num_cols = len(b)\n    \n    if num_cols > len(COLUMNS):\n        raise ValueError(f\"Length of 'b' exceeds the maximum allowed columns ({len(COLUMNS)}).\")\n\n    # Generate random data with a fixed seed for reproducibility (optional, but good practice)\n    np.random.seed(42)\n    data = np.random.rand(num_rows, num_cols)\n\n    # Create DataFrame\n    df = pd.DataFrame(data, index=a, columns=COLUMNS[:num_cols])\n\n    # Plot as a bar chart\n    ax = df.plot(kind='bar')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 3.65,
+  "api_calls": 2,
+  "prompt_tokens": 1049,
+  "output_tokens": 388,
+  "error_history": []
+}

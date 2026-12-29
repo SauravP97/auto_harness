@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/592",
+  "libs": [
+    "csv",
+    "datetime",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Create sensor data for the specified number of hours and save it in a CSV file with coloumns 'Time', 'Temperature', 'Humidity' and 'Pressure'.\nThe function should output with:\n    hours (int): Number of hours to generate data for.\nYou should write self-contained code starting with:\n```\nimport csv\nimport os\nfrom datetime import datetime\nfrom random import randint\n# Constants\nSENSORS = ['Temperature', 'Humidity', 'Pressure']\nOUTPUT_DIR = './output'\ndef task_func(hours, output_dir=OUTPUT_DIR):\n```",
+  "passed": false,
+  "grader_error": "AssertionError: './output/sensor_data_20261228_235028.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261228_235028.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=2, errors=3)",
+  "final_solution": "import csv\nimport os\nfrom datetime import datetime, timedelta\nfrom random import randint, uniform\n\n# Constants\nSENSORS = ['Temperature', 'Humidity', 'Pressure']\nOUTPUT_DIR = './output'\n\ndef task_func(hours, output_dir=OUTPUT_DIR):\n    \"\"\"\n    Generate sensor data for the specified number of hours and save it in a CSV file \n    with columns 'Time', 'Temperature', 'Humidity' and 'Pressure'.\n\n    Parameters:\n    - hours (int): Number of hours to generate data for.\n    - output_dir (str): Directory to save the output CSV file.\n\n    Returns:\n    - str: The file path of the generated CSV file.\n    \"\"\"\n    if not os.path.exists(output_dir):\n        os.makedirs(output_dir, exist_ok=True)\n        \n    timestamp_str = datetime.now().strftime('%Y%m%d_%H%M%S')\n    filename = f\"sensor_data_{timestamp_str}.csv\"\n    file_path = os.path.join(output_dir, filename)\n    \n    start_time = datetime.now() - timedelta(hours=hours) if hours > 0 else datetime.now()\n    \n    with open(file_path, mode='w', newline='') as csv_file:\n        writer = csv.writer(csv_file)\n        # Write header\n        writer.writerow(['Time', 'Temperature', 'Humidity', 'Pressure'])\n        \n        # Generate data point for each hour (or empty if hours <= 0)\n        for i in range(max(0, hours)):\n            current_time = start_time + timedelta(hours=i)\n            time_str = current_time.strftime('%Y-%m-%d %H:%M:%S')\n            \n            # Simulated sensor values\n            temperature = round(uniform(15.0, 30.0), 2)\n            humidity = round(uniform(30.0, 90.0), 2)\n            pressure = round(uniform(990.0, 1030.0), 2)\n            \n            writer.writerow([time_str, temperature, humidity, pressure])\n            \n    return file_path",
+  "turns_used": 1,
+  "latency_sec": 2.15,
+  "api_calls": 1,
+  "prompt_tokens": 189,
+  "output_tokens": 512,
+  "error_history": []
+}

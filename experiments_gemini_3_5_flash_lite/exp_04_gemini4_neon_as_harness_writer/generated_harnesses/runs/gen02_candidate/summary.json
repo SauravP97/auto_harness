@@ -1,0 +1,88 @@
+{
+  "class_name": "SpecDecompositionHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "goals": [
+    "\n            Design a harness that decomposes the problem specification into\n            explicit functional requirements before generating the solution.\n\n            Identify:\n            - Input types and constraints.\n            - Expected return types and structures.\n            - Explicit exception handling requirements.\n            - Required side effects.\n            - Boundary conditions.\n\n            Generate a solution using this structured specification.\n            Do not invent requirements that are not present in the problem.\n            "
+  ],
+  "passed": 3,
+  "total": 20,
+  "score": 0.25,
+  "avg_api_calls": 3.0,
+  "avg_output_tokens": 1304.7,
+  "avg_latency_sec": 6.6,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/945",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpheb0k7rw/check.py\", line 58, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+    },
+    {
+      "task_id": "BigCodeBench/187",
+      "error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.009s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/214",
+      "error": "First differing element 0:\n[[102, 220, 225], [95, 179, 61], [234, 203,[269 chars]221]]\n[[57, 12, 140], [125, 114, 71], [52, 44, 21[266 chars] 36]]\n\nDiff is 16643 characters long. Set self.maxDiff to None to see it. : DataFrame contents should match the expected output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.411s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/636",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpzwx8pnzt/check.py\", line 44, in test_case_1\n    self.assertEqual(len(ax.patches), 0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: 5 != 0\n\n----------------------------------------------------------------------\nRan 5 tests in 0.038s\n\nFAILED (failures=1, errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/655",
+      "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/feature_extraction/text.py\", line 1293, in _count_vocab\n    raise ValueError(\n        \"empty vocabulary; perhaps the documents only contain stop words\"\n    )\nValueError: empty vocabulary; perhaps the documents only contain stop words\n\n----------------------------------------------------------------------\nRan 5 tests in 0.025s\n\nFAILED (errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/765",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_1oovw30/check.py\", line 91, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.028s\n\nFAILED (failures=3)"
+    },
+    {
+      "task_id": "BigCodeBench/657",
+      "error": "    self._check_training_sanity(epochs=epochs, total_examples=total_examples, total_words=total_words)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/gensim/models/word2vec.py\", line 1554, in _check_training_sanity\n    raise RuntimeError(\"you must first build vocabulary before training the model\")\nRuntimeError: you must first build "
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0_rpmq8z/check.py\", line 91, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.061s\n\nFAILED (failures=2, errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/120",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpshn6bubh/check.py\", line 66, in test_series_length\n    self.assertEqual(len(dates), (end_date - start_date).days)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 10 != 9\n\n----------------------------------------------------------------------\nRan 6 tests in 0.004s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/239",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpawj38x6b/check.py\", line 97, in test_case_5\n    self.assertTrue(ax.get_title(), 'Histogram with PDF')\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' is not true : Histogram with PDF\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=5)"
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Unable to fetch the content of the URL: https://www.notitle.com' != 'No title tag found in the webpage.'\n- Unable to fetch the content of the URL: https://www.notitle.com\n+ No title tag found in the webpage.\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.003s\n\nFAILED (failures=1, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/592",
+      "error": "AssertionError: './output/sensor_data_20261229_000103.csv' != './output/sensor_data.csv'\n- ./output/sensor_data_20261229_000103.csv\n?                     ----------------\n+ ./output/sensor_data.csv\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=2, errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/553",
+      "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.037s\n\nFAILED (errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/15",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpl315hjce/check.py\", line 123, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in '\\nCommand failed with exit code 1.\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.115s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/501",
+      "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_base.py\", line 1241, in __new__\n    cls = get_writer(engine)  # type: ignore[assignment]\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/io/excel/_util.py\", line 102, in get_writer\n    raise ValueError(f\"No Excel writer '{engine_name}'\") from err\nValueError: No Excel writer 'xlwt'\n\n---------------------"
+    },
+    {
+      "task_id": "BigCodeBench/486",
+      "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+    }
+  ],
+  "timestamp_utc": "2026-12-28T18:31:28.395402+00:00",
+  "dev_score": 0.15,
+  "validation_score": 0.3,
+  "generation": 2,
+  "candidate_name": "gen02_candidate"
+}

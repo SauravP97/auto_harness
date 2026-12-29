@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/187",
+  "libs": [
+    "shapely",
+    "numpy",
+    "geopandas"
+  ],
+  "instruction_prompt": "Create a GeoPandas DataFrame for a list of cities with randomly generated coordinates based on specified ranges.\nThe function should raise the exception for: ValueError: If 'Lon' or 'Lat' keys are missing in the dictionary, or if their values are not tuples.\nThe function should output with:\n    GeoDataFrame: A GeoPandas DataFrame containing 'City' and 'Coordinates' (Point objects).\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport geopandas as gpd\nfrom shapely.geometry import Point\ndef task_func(dic={'Lon': (-180, 180), 'Lat': (-90, 90)}, cities=['New York', 'London', 'Beijing', 'Tokyo', 'Sydney']):\n```",
+  "passed": false,
+  "grader_error": "First differing element 0:\n'New York,POINT (-45.1655572149495 -61.92098633948353)'\n'New York,POINT (-45.1655572149495 81.12857515378491)'\n\nDiff is 773 characters long. Set self.maxDiff to None to see it.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.007s\n\nFAILED (failures=1)",
+  "final_solution": "import numpy as np\nimport geopandas as gpd\nfrom shapely.geometry import Point\n\ndef task_func(dic={'Lon': (-180, 180), 'Lat': (-90, 90)}, cities=['New York', 'London', 'Beijing', 'Tokyo', 'Sydney']):\n    \"\"\"\n    Create a GeoPandas DataFrame for a list of cities with randomly generated coordinates based on specified ranges.\n\n    Parameters:\n    - dic (dict): A dictionary with keys 'Lon' and 'Lat', where values are tuples of (min, max) ranges.\n    - cities (list): A list of city names.\n\n    Returns:\n    - GeoDataFrame: A GeoPandas DataFrame containing 'City' and 'Coordinates' (Point objects), with 'Coordinates' as the geometry column.\n\n    Raises:\n    - ValueError: If 'Lon' or 'Lat' keys are missing in the dictionary, or if their values are not tuples.\n    \"\"\"\n    # Validate dictionary keys\n    if 'Lon' not in dic or 'Lat' not in dic:\n        raise ValueError(\"Dictionary must contain 'Lon' and 'Lat' keys.\")\n    \n    # Validate dictionary values are tuples\n    if not isinstance(dic['Lon'], tuple) or not isinstance(dic['Lat'], tuple):\n        raise ValueError(\"'Lon' and 'Lat' values in the dictionary must be tuples.\")\n\n    num_cities = len(cities)\n    \n    # Generate random coordinates within the specified ranges\n    lons = np.random.uniform(dic['Lon'][0], dic['Lon'][1], num_cities)\n    lats = np.random.uniform(dic['Lat'][0], dic['Lat'][1], num_cities)\n    \n    # Create shapely Point objects\n    points = [Point(lon, lat) for lon, lat in zip(lons, lats)]\n    \n    # Create GeoDataFrame\n    gdf = gpd.GeoDataFrame({\n        'City': cities,\n        'Coordinates': points\n    }, geometry='Coordinates')\n    \n    return gdf",
+  "turns_used": 3,
+  "latency_sec": 7.59,
+  "api_calls": 3,
+  "prompt_tokens": 1527,
+  "output_tokens": 1175,
+  "error_history": []
+}

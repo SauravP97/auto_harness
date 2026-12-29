@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/945",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Generates a time series of sales data starting from a specified date, then use linear regression to forecast future sales based on the provided or generated sales data.\nThe function should output with:\n    A numpy array containing the forecasted future sales for the same number of periods as the input data.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpheb0k7rw/check.py\", line 58, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (failures=1)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n    # Determine the sales data and number of periods\n    if sales_data is None:\n        # Generate dummy sales data (e.g., a simple linear trend with some noise)\n        np.random.seed(42)\n        sales_values = np.linspace(100, 200, periods) + np.random.normal(0, 5, periods)\n        sales = pd.Series(sales_values)\n    else:\n        sales = pd.Series(sales_data)\n        periods = len(sales)\n\n    # Prepare data for linear regression\n    # X represents the time steps (0, 1, 2, ..., periods - 1)\n    X = np.arange(periods).reshape(-1, 1)\n    y = sales.values.reshape(-1, 1)\n\n    # Fit the linear regression model\n    model = LinearRegression()\n    model.fit(X, y)\n\n    # Forecast future sales for the same number of periods\n    # Future time steps will be from `periods` to `2 * periods - 1`\n    X_future = np.arange(periods, 2 * periods).reshape(-1, 1)\n    forecast = model.predict(X_future)\n\n    # Return as a 1D numpy array\n    return forecast.flatten()",
+  "turns_used": 3,
+  "latency_sec": 7.92,
+  "api_calls": 3,
+  "prompt_tokens": 2738,
+  "output_tokens": 1176,
+  "error_history": [
+    "Module load/import error in sandbox: SyntaxError (line 6): invalid syntax",
+    "Module load/import error in sandbox: SyntaxError (line 6): invalid syntax"
+  ]
+}

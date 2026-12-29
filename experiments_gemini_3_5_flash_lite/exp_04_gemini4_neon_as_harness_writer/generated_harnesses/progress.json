@@ -1,0 +1,112 @@
+[
+  {
+    "generation": 0,
+    "candidate_name": "gen00_seed",
+    "class_name": "OneShotHarness",
+    "score": 0.25,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 551.5,
+    "dev_score": 0.15,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 1,
+    "candidate_name": "gen01_candidate",
+    "class_name": "MinimalistOneShotHarness",
+    "score": 0.3166666666666667,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 531.7,
+    "dev_score": 0.15,
+    "validation_score": 0.4
+  },
+  {
+    "generation": 2,
+    "candidate_name": "gen02_candidate",
+    "class_name": "SpecDecompositionHarness",
+    "score": 0.25,
+    "avg_api_calls": 3.0,
+    "avg_output_tokens": 1304.7,
+    "dev_score": 0.15,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 3,
+    "candidate_name": "gen03_candidate",
+    "class_name": "ASTStaticVerificationHarness",
+    "score": 0.25,
+    "avg_api_calls": 1.05,
+    "avg_output_tokens": 578.5,
+    "dev_score": 0.15,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 4,
+    "candidate_name": "gen04_candidate",
+    "class_name": "SelectiveAPIIntrospectionHarness",
+    "score": 0.25,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 548.6,
+    "dev_score": 0.15,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 5,
+    "candidate_name": "gen05_candidate",
+    "class_name": "GenerateCritiqueRefineHarness",
+    "score": 0.25,
+    "avg_api_calls": 2.0,
+    "avg_output_tokens": 520.0,
+    "dev_score": 0.15,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 6,
+    "candidate_name": "gen06_candidate",
+    "class_name": "IndependentVerifyHarness",
+    "score": 0.2333333333333333,
+    "avg_api_calls": 2.35,
+    "avg_output_tokens": 1496.9,
+    "dev_score": 0.1,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 7,
+    "candidate_name": "gen07_candidate",
+    "class_name": "RegressionAwareRepairHarness",
+    "score": 0.3333333333333333,
+    "avg_api_calls": 2.2,
+    "avg_output_tokens": 1514.8,
+    "dev_score": 0.2,
+    "validation_score": 0.4
+  },
+  {
+    "generation": 8,
+    "candidate_name": "gen08_candidate",
+    "class_name": "DualStrategyDiffHarness",
+    "score": 0.18333333333333335,
+    "avg_api_calls": 3.2,
+    "avg_output_tokens": 1888.1,
+    "dev_score": 0.15,
+    "validation_score": 0.2
+  },
+  {
+    "generation": 9,
+    "candidate_name": "gen09_candidate",
+    "class_name": "MultiCandidateRankHarness",
+    "score": 0.26666666666666666,
+    "avg_api_calls": 4.0,
+    "avg_output_tokens": 2362.4,
+    "dev_score": 0.2,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 10,
+    "candidate_name": "gen10_candidate",
+    "class_name": "AdaptiveComputeHarness",
+    "score": 0.25,
+    "avg_api_calls": 1.95,
+    "avg_output_tokens": 917.8,
+    "dev_score": 0.15,
+    "validation_score": 0.3
+  }
+]

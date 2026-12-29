@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/765",
+  "libs": [
+    "shutil",
+    "pathlib",
+    "os"
+  ],
+  "instruction_prompt": "Process files from a dictionary by checking if the file exists, and if it has content, then copies it to a target directory.\nThe function should output with:\n    copied_files (list): A list of full file paths that were copied.\nYou should write self-contained code starting with:\n```\nimport os\nfrom pathlib import Path\nimport shutil\ndef task_func(kwargs, target_dir=\"non_none_files\"):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmppyaq607x/check.py\", line 87, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=3)",
+  "final_solution": "import os\nfrom pathlib import Path\nimport shutil\n\ndef task_func(kwargs, target_dir=\"non_none_files\"):\n    \"\"\"\n    Process files from a dictionary by checking if the file exists, \n    and if it has content, then copies it to a target directory.\n\n    Parameters:\n    - kwargs (dict): A dictionary where values represent file paths (str or Path).\n    - target_dir (str or Path): The directory where non-empty files should be copied.\n\n    Returns:\n    - copied_files (list): A list of full file paths (as strings) that were copied.\n    \"\"\"\n    target_path = Path(target_dir)\n    target_path.mkdir(parents=True, exist_ok=True)\n    \n    copied_files = []\n    \n    for file_path in kwargs.values():\n        if not file_path:\n            continue\n            \n        path = Path(file_path)\n        \n        # Check if the file exists and is a file (not a directory)\n        if path.is_file():\n            # Check if the file has content (size > 0)\n            if path.stat().st_size > 0:\n                dest_path = target_path / path.name\n                shutil.copy2(path, dest_path)\n                copied_files.append(str(dest_path.resolve()))\n                \n    return copied_files",
+  "turns_used": 3,
+  "latency_sec": 7.11,
+  "api_calls": 3,
+  "prompt_tokens": 2420,
+  "output_tokens": 1321,
+  "error_history": []
+}

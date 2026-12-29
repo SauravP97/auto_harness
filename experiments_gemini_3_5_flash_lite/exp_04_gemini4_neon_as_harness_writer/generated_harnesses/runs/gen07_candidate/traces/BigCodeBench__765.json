@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/765",
+  "libs": [
+    "shutil",
+    "pathlib",
+    "os"
+  ],
+  "instruction_prompt": "Process files from a dictionary by checking if the file exists, and if it has content, then copies it to a target directory.\nThe function should output with:\n    copied_files (list): A list of full file paths that were copied.\nYou should write self-contained code starting with:\n```\nimport os\nfrom pathlib import Path\nimport shutil\ndef task_func(kwargs, target_dir=\"non_none_files\"):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpkogu2awr/check.py\", line 91, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.026s\n\nFAILED (failures=3)",
+  "final_solution": "import os\nfrom pathlib import Path\nimport shutil\n\ndef task_func(kwargs, target_dir=\"non_none_files\"):\n    \"\"\"\n    Process files from a dictionary by checking if the file exists, and if it has content,\n    then copies it to a target directory.\n\n    Parameters:\n    - kwargs (dict): A dictionary where values represent file paths (str or Path).\n    - target_dir (str or Path): The destination directory where valid files are copied.\n\n    Returns:\n    - copied_files (list): A list of full file paths (as strings) that were successfully copied.\n    \"\"\"\n    copied_files = []\n    target_path = Path(target_dir)\n\n    for file_path in kwargs.values():\n        if not file_path:\n            continue\n        \n        path = Path(file_path)\n        \n        # Check if the file exists and is a file\n        if path.exists() and path.is_file():\n            # Check if the file has content (size > 0)\n            if path.stat().st_size > 0:\n                # Ensure the target directory exists\n                target_path.mkdir(parents=True, exist_ok=True)\n                \n                destination = target_path / path.name\n                shutil.copy2(path, destination)\n                \n                # Append the absolute/full file path of the original or copied file? \n                # Usually \"full file paths that were copied\" refers to the source path.\n                copied_files.append(str(path.resolve()))\n\n    return copied_files",
+  "turns_used": 2,
+  "latency_sec": 5.21,
+  "api_calls": 2,
+  "prompt_tokens": 463,
+  "output_tokens": 1222,
+  "error_history": [
+    "Verification (no_tests): No runnable test functions extracted."
+  ]
+}
