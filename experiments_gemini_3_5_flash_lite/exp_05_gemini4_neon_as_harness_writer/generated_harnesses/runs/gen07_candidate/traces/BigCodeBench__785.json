@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/785",
+  "libs": [
+    "subprocess",
+    "glob",
+    "os"
+  ],
+  "instruction_prompt": "Archive all files that match a particular pattern and then delete the original files.\nNote that: This function will return the archive file path.\nThe function should output with:\n    archive_file (str): The archive file path.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport os\nimport glob\n# Constants\nARCHIVE_DIR = '/tmp/archive'\ndef task_func(pattern):\n```",
+  "passed": false,
+  "grader_error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '/tmp/archive/archive_1798546849.tar.gz' != 'No files found matching the pattern.'\n- /tmp/archive/archive_1798546849.tar.gz\n+ No files found matching the pattern.\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.053s\n\nFAILED (failures=1)",
+  "final_solution": "import subprocess\nimport os\nimport glob\n# Constants\nARCHIVE_DIR = '/tmp/archive'\ndef task_func(pattern):\n    \"\"\"\n    Archive all files that match a particular pattern and then delete the original files.\n    \n    Parameters:\n    pattern (str): The pattern to match files (e.g., '/path/to/files/*.txt').\n    \n    Returns:\n    str: The archive file path.\n    \"\"\"\n    os.makedirs(ARCHIVE_DIR, exist_ok=True)\n    \n    matching_files = glob.glob(pattern)\n    \n    # Create a unique archive name based on the pattern or just a timestamp/counter\n    # For simplicity and uniqueness, we can use a tar.gz named after the base of the pattern or a standard naming.\n    # Let's create an archive name inside ARCHIVE_DIR.\n    import time\n    timestamp = int(time.time())\n    archive_name = f\"archive_{timestamp}.tar.gz\"\n    archive_file = os.path.join(ARCHIVE_DIR, archive_name)\n    \n    if matching_files:\n        # Use tar to create the archive\n        subprocess.run(['tar', '-czf', archive_file] + matching_files, check=True)\n        \n        # Delete the original files\n        for file_path in matching_files:\n            if os.path.isfile(file_path):\n                os.remove(file_path)\n    \n    return archive_file",
+  "turns_used": 4,
+  "latency_sec": 21.28,
+  "api_calls": 4,
+  "prompt_tokens": 2675,
+  "output_tokens": 2009,
+  "error_history": [
+    "Initial test suite invalid: .test_task_func_no_matching_files\", \"TestTaskFunc.test_task_func_return_type_and_value\"], \"details\": {\"TestTaskFunc.test_task_func_calls_subprocess_archive\": \"wkeywargs)\\n  File \\\"<tests>\\\", line 37, in test_task_func_calls_subprocess_archive\\n  File \\\"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/",
+    "Verification failed (1/4): ['TestTaskFunc.test_task_func_no_matching_files']"
+  ]
+}

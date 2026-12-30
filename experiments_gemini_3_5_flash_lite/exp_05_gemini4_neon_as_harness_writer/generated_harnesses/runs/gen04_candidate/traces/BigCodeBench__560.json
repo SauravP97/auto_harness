@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp4973z9kn/check.py\", line 22, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis \n    and 'value' on the y-axis.\n\n    Parameters:\n    data (pd.DataFrame): A DataFrame containing at least two columns: a datetime or string \n                         column representing dates, and a numeric column representing values. \n                         Alternatively, it can have 'month' and 'value' columns, or be indexed by date.\n                         To be robust, this function extracts month and value appropriately.\n                         Expected format based on standard usage: a DataFrame with columns \n                         like ['date', 'value'] or ['month', 'value'] for a single year.\n\n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    # Create a copy to avoid modifying the original DataFrame\n    df = data.copy()\n    \n    # Standardize column names to lowercase for easier matching\n    df.columns = [str(col).lower() for col in df.columns]\n    \n    # Determine the year for the title\n    year = \"YYYY\"\n    if 'date' in df.columns:\n        df['date'] = pd.to_datetime(df['date'])\n        if not df['date'].empty:\n            year = str(df['date'].dt.year.iloc[0])\n        df['month'] = df['date'].dt.month\n    elif 'month' not in df.columns and isinstance(df.index, pd.DatetimeIndex):\n        if not df.index.empty:\n            year = str(df.index.year[0])\n        df['month'] = df.index.month\n        df = df.reset_index(drop=True)\n\n    # Ensure we have 'month' and 'value' columns\n    value_col = [col for col in df.columns if col not in ['date', 'month']][0]\n    \n    # Group by month just in case there are multiple entries per month, taking the sum or mean\n    monthly_data = df.groupby('month')[value_col].sum().reindex(range(1, 13), fill_value=0)\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.bar(monthly_data.index, monthly_data.values, color='skyblue', edgecolor='black')\n\n    # Formatting\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    ax.set_xticks(range(1, 13))\n    ax.set_xticklabels(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'])\n\n    return ax",
+  "turns_used": 1,
+  "latency_sec": 38.15,
+  "api_calls": 1,
+  "prompt_tokens": 155,
+  "output_tokens": 660,
+  "error_history": []
+}

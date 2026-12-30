@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/313",
+  "libs": [
+    "shutil",
+    "datetime",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Organize files in a directory based on the first text that is not enclosed in square brackets. Move the files to subdirectories named after this text. If no matching text is found, the file is not moved.\nThe function should output with:\n    tuple:\n    str: The directory path with organized files.\n    dict: A dictionary where keys are the created subdirectories and values are lists of files moved to them.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nimport shutil\nfrom datetime import datetime\ndef task_func(directory):\n```",
+  "passed": false,
+  "grader_error": "    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/shutil.py\", line 262, in copyfile\n    with open(dst, 'wb') as fdst:\n         ~~~~^^^^^^^^^^^\nNotADirectoryError: [Errno 20] Not a directory: '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpt_nval5l/test/test_file1.txt/test_file1.txt'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (errors=5)",
+  "final_solution": "import re\nimport os\nimport shutil\nfrom datetime import datetime\n\ndef task_func(directory):\n    \"\"\"\n    Organize files in a directory based on the first text that is not enclosed in \n    square brackets. Move the files to subdirectories named after this text. \n    If no matching text is found, the file is not moved.\n\n    Parameters:\n    directory (str): The path to the directory containing the files to organize.\n\n    Returns:\n    tuple:\n        str: The directory path with organized files.\n        dict: A dictionary where keys are the created subdirectories and values are lists of files moved to them.\n    \"\"\"\n    moved_files_dict = {}\n    \n    if not os.path.exists(directory):\n        return directory, moved_files_dict\n\n    # Regex to find the first text not enclosed in square brackets.\n    # It matches parts of the filename that are outside of [...] blocks.\n    pattern = re.compile(r'(?:^|\\])([^\\[\\]]+)')\n\n    for filename in os.listdir(directory):\n        file_path = os.path.join(directory, filename)\n        \n        # Only process files, skip directories\n        if not os.path.isfile(file_path):\n            continue\n\n        # Search for the first text outside square brackets\n        match = pattern.search(filename)\n        if match:\n            # Extract the text and clean up leading/trailing whitespace\n            subfolder_name = match.group(1).strip()\n            \n            # If the extracted text is empty after stripping, skip\n            if not subfolder_name:\n                continue\n                \n            subfolder_path = os.path.join(directory, subfolder_name)\n            \n            # Create the subdirectory if it doesn't exist\n            if not os.path.exists(subfolder_path):\n                os.makedirs(subfolder_path)\n                \n            destination_path = os.path.join(subfolder_path, filename)\n            \n            # Move the file\n            shutil.move(file_path, destination_path)\n            \n            # Track moved files\n            if subfolder_name not in moved_files_dict:\n                moved_files_dict[subfolder_name] = []\n            moved_files_dict[subfolder_name].append(filename)\n\n    return directory, moved_files_dict",
+  "turns_used": 1,
+  "latency_sec": 3.38,
+  "api_calls": 1,
+  "prompt_tokens": 157,
+  "output_tokens": 537,
+  "error_history": []
+}

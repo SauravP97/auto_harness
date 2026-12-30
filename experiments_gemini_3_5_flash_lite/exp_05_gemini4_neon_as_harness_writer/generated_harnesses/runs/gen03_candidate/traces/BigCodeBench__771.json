@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/771",
+  "libs": [
+    "csv",
+    "pathlib",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Processes CSV files in a directory based on a specified pattern and creates new files with altered names while preserving the content, you've laid out a solid foundation with your initial tests.\nThe function should output with:\n    new_files (list): A list of strings, where each string is the filename of a new CSV file created by the function.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nfrom pathlib import Path\nimport csv\ndef task_func(directory: str, pattern: str = r'^(.*?)-\\d+\\.csv$') -> list:\n```",
+  "passed": false,
+  "grader_error": "First extra element 0:\n'Shan.csv'\n\n- []\n+ ['Shan.csv']\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (failures=3)",
+  "final_solution": "import re\nimport os\nfrom pathlib import Path\nimport csv\n\ndef task_func(directory: str, pattern: str = r'^(.*?)-\\d+\\.csv$') -> list:\n    \"\"\"\n    Processes CSV files in a specified directory that match a given regular expression pattern.\n    Creates new files with altered names (derived from the regex match group) while \n    preserving the original content.\n\n    Parameters:\n    - directory (str): The path to the directory containing the CSV files.\n    - pattern (str): A regular expression pattern with at least one capturing group \n                     to match and extract a part of the filename. Defaults to r'^(.*?)-\\d+\\.csv$'.\n\n    Returns:\n    - new_files (list): A list of strings, where each string is the filename (not the full path)\n                        of a new CSV file created by the function.\n    \"\"\"\n    dir_path = Path(directory)\n    compiled_pattern = re.compile(pattern)\n    new_files = []\n\n    if not dir_path.is_dir():\n        return new_files\n\n    for file_path in dir_path.iterdir():\n        if file_path.is_file() and file_path.suffix.lower() == '.csv':\n            filename = file_path.name\n            match = compiled_pattern.match(filename)\n            if match:\n                # Extract the first capture group to form the new base name\n                prefix = match.group(1)\n                new_filename = f\"{prefix}-processed.csv\"\n                new_file_path = dir_path / new_filename\n\n                # Read the content of the original CSV and write it to the new CSV\n                try:\n                    with open(file_path, mode='r', newline='', encoding='utf-8') as infile:\n                        reader = csv.reader(infile)\n                        rows = list(reader)\n\n                    with open(new_file_path, mode='w', newline='', encoding='utf-8') as outfile:\n                        writer = csv.writer(outfile)\n                        writer.writerows(rows)\n\n                    new_files.append(new_filename)\n                except Exception:\n                    # Handle or ignore read/write errors if any occur during file processing\n                    pass\n\n    return new_files",
+  "turns_used": 1,
+  "latency_sec": 2.36,
+  "api_calls": 1,
+  "prompt_tokens": 301,
+  "output_tokens": 514,
+  "error_history": []
+}

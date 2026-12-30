@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/313",
+  "libs": [
+    "shutil",
+    "datetime",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Organize files in a directory based on the first text that is not enclosed in square brackets. Move the files to subdirectories named after this text. If no matching text is found, the file is not moved.\nThe function should output with:\n    tuple:\n    str: The directory path with organized files.\n    dict: A dictionary where keys are the created subdirectories and values are lists of files moved to them.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nimport shutil\nfrom datetime import datetime\ndef task_func(directory):\n```",
+  "passed": false,
+  "grader_error": "    self.assertEqual(moved_files, {})\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nAssertionError: {'test_file1': ['test_file1.txt']} != {}\n- {'test_file1': ['test_file1.txt']}\n+ {}\n\n----------------------------------------------------------------------\nRan 5 tests in 0.036s\n\nFAILED (failures=3)",
+  "final_solution": "import re\nimport os\nimport shutil\nfrom datetime import datetime\n\ndef task_func(directory):\n    \"\"\"\n    Organize files in a directory based on the first text that is not enclosed in square brackets.\n    Move the files to subdirectories named after this text. If no matching text is found, the file is not moved.\n\n    Parameters:\n    directory (str): The path of the directory containing the files to organize.\n\n    Returns:\n    tuple:\n        str: The directory path with organized files.\n        dict: A dictionary where keys are the created subdirectories and values are lists of files moved to them.\n    \"\"\"\n    moved_files_dict = {}\n\n    if not os.path.isdir(directory):\n        return directory, moved_files_dict\n\n    # List all files in the given directory (ignoring subdirectories)\n    for filename in os.listdir(directory):\n        file_path = os.path.join(directory, filename)\n        if not os.path.isfile(file_path):\n            continue\n\n        # Regex to find the first text not enclosed in square brackets.\n        # We can split or find text outside of [...] brackets.\n        # A simple approach: remove all text inside [...] and take the first remaining token/word or strip.\n        # Alternatively, find all chunks not inside brackets.\n        \n        # Remove all bracketed substrings [...]\n        text_without_brackets = re.sub(r'\\[.*?\\]', '', filename)\n        \n        # Find the first meaningful text chunk (e.g., alphanumeric words or trimmed text)\n        # Let's strip leading/trailing whitespace and punctuation if appropriate, \n        # or just extract the first sequence of non-whitespace characters outside brackets.\n        cleaned = text_without_brackets.strip()\n        if not cleaned:\n            continue\n\n        # Extract the first word or token as the category name\n        # Let's use the first contiguous block of non-whitespace characters, \n        # or the entire stripped string depending on convention. Usually, file categorization \n        # uses the first word or words. Let's take the first word (split by whitespace/punctuation).\n        # Wait, the prompt says: \"based on the first text that is not enclosed in square brackets.\"\n        # If filename is \"[tag] Category Name - file.txt\", text_without_brackets is \" Category Name - file.txt\".\n        # Stripped: \"Category Name - file.txt\". The first text could be \"Category\".\n        # Let's use the first word or alphanumeric sequence outside brackets.\n        match = re.search(r'([a-zA-Z0-9_-]+)', cleaned)\n        if not match:\n            continue\n        \n        category = match.group(1)\n\n        # Create subdirectory path\n        sub_dir = os.path.join(directory, category)\n        if not os.path.exists(sub_dir):\n            os.makedirs(sub_dir)\n\n        dest_path = os.path.join(sub_dir, filename)\n        shutil.move(file_path, dest_path)\n\n        if category not in moved_files_dict:\n            moved_files_dict[category] = []\n        moved_files_dict[category].append(filename)\n\n    return directory, moved_files_dict",
+  "turns_used": 4,
+  "latency_sec": 21.11,
+  "api_calls": 4,
+  "prompt_tokens": 4006,
+  "output_tokens": 2396,
+  "error_history": [
+    "Verification failed (1/4): ['TestTaskFunc.test_no_matching_text']",
+    "Rejected repair: did not strictly improve verified test outcomes."
+  ]
+}

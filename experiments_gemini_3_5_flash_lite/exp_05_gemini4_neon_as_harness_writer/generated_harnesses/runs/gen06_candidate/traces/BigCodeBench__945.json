@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/945",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Generates a time series of sales data starting from a specified date, then use linear regression to forecast future sales based on the provided or generated sales data.\nThe function should output with:\n    A numpy array containing the forecasted future sales for the same number of periods as the input data.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpv_jxacgj/check.py\", line 70, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=1)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n    \"\"\"\n    Generates a time series of sales data starting from a specified date, then uses linear regression\n    to forecast future sales based on the provided or generated sales data.\n\n    Parameters:\n    - start_date (str): The start date for the time series index. Default is '2016-01-01'.\n    - periods (int): The number of periods to generate if sales_data is None, or the number of periods\n      to forecast if sales_data is provided. Default is 13.\n    - freq (str): The frequency of the date range. Default is 'WOM-2FRI'.\n    - sales_data (array-like or None): Optional pre-existing sales data. If None, synthetic sales data\n      is generated using a linear trend with some noise. Default is None.\n\n    Returns:\n    - numpy.ndarray: A numpy array containing the forecasted future sales for the same number of periods\n      as the input/generated data.\n    \"\"\"\n    if sales_data is None:\n        # Generate a date range and synthetic sales data\n        dates = pd.date_range(start=start_date, periods=periods, freq=freq)\n        # Generate some synthetic deterministic sales data with a trend\n        np.random.seed(42)\n        sales_data = np.arange(periods) * 2.5 + 100 + np.random.normal(0, 5, periods)\n    else:\n        sales_data = np.array(sales_data, dtype=float)\n        periods = len(sales_data)\n\n    # Prepare features (X) as time indices (0, 1, 2, ..., n-1) and target (y) as sales_data\n    X = np.arange(periods).reshape(-1, 1)\n    y = sales_data\n\n    # Fit Linear Regression model\n    model = LinearRegression()\n    model.fit(X, y)\n\n    # Forecast for the next 'periods' steps\n    future_X = np.arange(periods, 2 * periods).reshape(-1, 1)\n    forecast = model.predict(future_X)\n\n    return forecast",
+  "turns_used": 2,
+  "latency_sec": 13.38,
+  "api_calls": 2,
+  "prompt_tokens": 899,
+  "output_tokens": 1196,
+  "error_history": []
+}

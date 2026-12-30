@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/785",
+  "libs": [
+    "subprocess",
+    "glob",
+    "os"
+  ],
+  "instruction_prompt": "Archive all files that match a particular pattern and then delete the original files.\nNote that: This function will return the archive file path.\nThe function should output with:\n    archive_file (str): The archive file path.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport os\nimport glob\n# Constants\nARCHIVE_DIR = '/tmp/archive'\ndef task_func(pattern):\n```",
+  "passed": false,
+  "grader_error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '/tmp/archive/test_files.tar.gz' != 'No files found matching the pattern.'\n- /tmp/archive/test_files.tar.gz\n+ No files found matching the pattern.\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.037s\n\nFAILED (failures=2)",
+  "final_solution": "import subprocess\nimport os\nimport glob\nimport shutil\n\n# Constants\nARCHIVE_DIR = '/tmp/archive'\n\ndef task_func(pattern):\n    \"\"\"\n    Archive all files that match a particular pattern and then delete the original files.\n    \n    Parameters:\n    pattern (str): The file pattern to match (e.g., '/path/to/files/*.txt')\n    \n    Returns:\n    str: The archive file path.\n    \"\"\"\n    # Ensure the archive directory exists\n    os.makedirs(ARCHIVE_DIR, exist_ok=True)\n    \n    # Find all files matching the pattern\n    files_to_archive = glob.glob(pattern)\n    \n    # Determine the archive name based on the pattern or default to a timestamp/generic name\n    # Here we create a tar.gz archive named after the base of the pattern or a generic name\n    base_name = os.path.basename(os.path.dirname(pattern)) or \"archive\"\n    if base_name == \"\" or \"*\" in base_name:\n        base_name = \"files_archive\"\n        \n    archive_path = os.path.join(ARCHIVE_DIR, f\"{base_name}.tar.gz\")\n    \n    # Create the tar.gz archive containing the matched files\n    # Using shutil.make_archive to create the tar.gz file\n    # Note: make_archive expects a root_dir and base_dir, so alternatively we can use subprocess or tarfile.\n    # Let's use tarfile for precise control over the files being added.\n    import tarfile\n    \n    with tarfile.open(archive_path, \"w:gz\") as tar:\n        for file_path in files_to_archive:\n            if os.path.isfile(file_path):\n                # Add file with its arcname as just the filename or relative path\n                tar.add(file_path, arcname=os.path.basename(file_path))\n                \n    # Delete the original files after successful archiving\n    for file_path in files_to_archive:\n        if os.path.isfile(file_path):\n            os.remove(file_path)\n            \n    return archive_path",
+  "turns_used": 3,
+  "latency_sec": 12.73,
+  "api_calls": 3,
+  "prompt_tokens": 1900,
+  "output_tokens": 1117,
+  "error_history": [
+    "Reviewer violations: 1. The candidate solution raises an unrequested exception (`FileNotFoundError`) when no files match the pattern (`if not files_to_archive: raise FileNotFoundError(...)`), which violates violation rule 4 (\"inventing an unrequested exception or extra restrictive check that rejects valid inputs\"). The specification does not require raising an exception if no files match."
+  ]
+}

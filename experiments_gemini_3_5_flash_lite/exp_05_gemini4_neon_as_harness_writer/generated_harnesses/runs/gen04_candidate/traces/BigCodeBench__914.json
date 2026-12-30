@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/914",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Predicts the stock closing prices for the next 7 days using simple linear regression and plots the data. Constants: - The function uses a constant time step of 24*60*60 seconds to generate future timestamps.\nThe function should output with:\n    tuple: A tuple containing:\n    list: A list with predicted prices for the next 7 days.\n    Axes: The matplotlib Axes object containing the plot.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression\ndef task_func(df):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'Date'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.008s\n\nFAILED (errors=5)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression\n\ndef task_func(df):\n    \"\"\"\n    Predicts the stock closing prices for the next 7 days using simple linear regression and plots the data.\n    \n    Parameters:\n    df (pd.DataFrame): DataFrame containing at least 'Date' and 'Close' columns.\n                       'Date' can be datetime or string/numeric that can be converted/used.\n                       \n    Returns:\n    tuple: A tuple containing:\n        - list: A list with predicted prices for the next 7 days.\n        - matplotlib.axes.Axes: The Axes object containing the plot.\n    \"\"\"\n    # Ensure Date is in datetime format and sort by date\n    df = df.copy()\n    df['Date'] = pd.to_datetime(df['Date'])\n    df = df.sort_values('Date').reset_index(drop=True)\n    \n    # Prepare data for regression\n    # Using ordinal dates (or numeric representation of timestamps) as the independent variable X\n    df['Date_Ordinal'] = df['Date'].map(pd.Timestamp.toordinal)\n    \n    X = df[['Date_Ordinal']]\n    y = df['Close']\n    \n    # Fit Linear Regression model\n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Generate future timestamps for the next 7 days\n    # Constant time step of 24*60*60 seconds (1 day)\n    last_date = df['Date'].iloc[-1]\n    future_dates = [last_date + pd.Timedelta(seconds=i * 24 * 60 * 60) for i in range(1, 8)]\n    future_ordinals = np.array([date.toordinal() for date in future_dates]).reshape(-1, 1)\n    \n    # Predict future prices\n    predictions = model.predict(future_ordinals)\n    predictions_list = predictions.tolist()\n    \n    # Plotting the data\n    fig, ax = plt.subplots(figsize=(10, 5))\n    \n    # Plot historical data\n    ax.plot(df['Date'], df['Close'], label='Historical Close', color='blue')\n    \n    # Plot predicted data\n    ax.plot(future_dates, predictions_list, label='Predicted Close (Next 7 Days)', color='orange', linestyle='--')\n    \n    ax.set_title('Stock Closing Price Prediction')\n    ax.set_xlabel('Date')\n    ax.set_ylabel('Close Price')\n    ax.legend()\n    plt.xticks(rotation=45)\n    plt.tight_layout()\n    \n    return predictions_list, ax",
+  "turns_used": 1,
+  "latency_sec": 8.9,
+  "api_calls": 1,
+  "prompt_tokens": 172,
+  "output_tokens": 635,
+  "error_history": []
+}

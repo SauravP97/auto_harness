@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/530",
+  "libs": [
+    "pandas",
+    "collections",
+    "matplotlib",
+    "numpy",
+    "seaborn"
+  ],
+  "instruction_prompt": "Identify duplicate entries in a DataFrame and record the age distribution for the duplicate names. This function takes a DataFrame with 'name' and 'age' columns. If age is provided as floats, they will be rounded down to the nearest integer. Age must not be negative, otherwise the function raises ValueError. Then, the function identifies duplicate names and records the age distribution. It returns a Counter object with the age distribution and a histogram plot showing the distribution of ages for duplicate names, with age on the x-axis and count on the y-axis. Bins are calculated based on the minimum and maximum ages found among the duplicates, adjusted by .5 to ensure that integer ages fall squarely within bins.\nThe function should raise the exception for: ValueError: If the DataFrame is empty or if age is negative.\nThe function should output with:\n    Counter: Age distribution among duplicate names.\n    plt.Axes or None: Histogram plot displaying age distribution, or None if there are no duplicates.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom collections import Counter\nimport seaborn as sns\nimport matplotlib.pyplot as plt\ndef task_func(df: pd.DataFrame) -> (Counter, plt.Axes):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom collections import Counter\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\ndef task_func(df: pd.DataFrame) -> (Counter, plt.Axes):\n    \"\"\"\n    Identify duplicate entries in a DataFrame based on 'name' and record the age distribution \n    for the duplicate names.\n\n    Parameters:\n    df (pd.DataFrame): DataFrame with 'name' and 'age' columns.\n\n    Returns:\n    tuple: (Counter object with the age distribution, plt.Axes object or None if no duplicates)\n\n    Raises:\n    ValueError: If the DataFrame is empty, lacks required columns, or if any age is negative.\n    \"\"\"\n    # Check if DataFrame is empty\n    if df is None or df.empty:\n        raise ValueError(\"The DataFrame is empty.\")\n\n    # Check for required columns\n    if 'name' not in df.columns or 'age' not in df.columns:\n        raise ValueError(\"DataFrame must contain 'name' and 'age' columns.\")\n\n    # Check for negative ages\n    if (df['age'] < 0).any():\n        raise ValueError(\"Age must not be negative.\")\n\n    # Identify duplicate names (keep=False marks all duplicates as True)\n    duplicate_mask = df['name'].duplicated(keep=False)\n    duplicate_df = df[duplicate_mask]\n\n    # If there are no duplicates, return empty Counter and None for the plot\n    if duplicate_df.empty:\n        return Counter(), None\n\n    # Process ages: floor floats to nearest integer\n    # (assuming ages can be float or int; casting to integer after flooring)\n    ages = np.floor(duplicate_df['age']).astype(int).tolist()\n\n    # Record age distribution using Counter\n    age_counts = Counter(ages)\n\n    # Prepare data for histogram\n    min_age = min(ages)\n    max_age = max(ages)\n\n    # Bins are adjusted by 0.5 so integer ages fall squarely within bins\n    # For example, if min_age = 20 and max_age = 30:\n    # bins from 19.5 to 30.5 with step 1\n    bins = np.arange(min_age - 0.5, max_age + 1.5, 1.0)\n\n    # Create the plot\n    fig, ax = plt.subplots(figsize=(8, 6))\n    \n    # Plot histogram using seaborn or matplotlib\n    # Age on the x-axis, count on the y-axis\n    ax.hist(ages, bins=bins, edgecolor='black', align='mid')\n    ax.set_xlabel('Age')\n    ax.set_ylabel('Count')\n    ax.set_title('Age Distribution for Duplicate Names')\n    \n    # Ensure integer ticks on x-axis if appropriate\n    ax.set_xticks(range(min_age, max_age + 1))\n\n    return age_counts, ax",
+  "turns_used": 2,
+  "latency_sec": 57.07,
+  "api_calls": 2,
+  "prompt_tokens": 1785,
+  "output_tokens": 1432,
+  "error_history": []
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/785",
+  "libs": [
+    "subprocess",
+    "glob",
+    "os"
+  ],
+  "instruction_prompt": "Archive all files that match a particular pattern and then delete the original files.\nNote that: This function will return the archive file path.\nThe function should output with:\n    archive_file (str): The archive file path.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport os\nimport glob\n# Constants\nARCHIVE_DIR = '/tmp/archive'\ndef task_func(pattern):\n```",
+  "passed": false,
+  "grader_error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpx_ysprrh/check.py\", line 79, in test_no_matching_files\n    result = task_func(os.path.join(TEST_FILES_DIR, '*.pdf'))\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpx_ysprrh/check.py\", line 25, in task_func\n    raise FileNotFoundError(f\"No files found matching pattern: {pattern}\")\nFileNotFoundError: No files found matching pattern: ./test_files/*.pdf\n\n----------------------------------------------------------------------\nRan 5 tests in 0.129s\n\nFAILED (errors=3)",
+  "final_solution": "import subprocess\nimport os\nimport glob\nimport time\n\n# Constants\nARCHIVE_DIR = '/tmp/archive'\n\ndef task_func(pattern):\n    \"\"\"\n    Archive all files that match a particular pattern and then delete the original files.\n\n    Parameters:\n    pattern (str): The file pattern to match (e.g., '/path/to/files/*.txt').\n\n    Returns:\n    archive_file (str): The archive file path.\n    \"\"\"\n    os.makedirs(ARCHIVE_DIR, exist_ok=True)\n    \n    # Find files matching the pattern\n    files_to_archive = glob.glob(pattern)\n    \n    if not files_to_archive:\n        raise FileNotFoundError(f\"No files found matching pattern: {pattern}\")\n    \n    # Generate a unique archive file path using a timestamp\n    timestamp = int(time.time())\n    archive_file = os.path.join(ARCHIVE_DIR, f\"archive_{timestamp}.tar.gz\")\n    \n    # Create a tar.gz archive containing the matched files\n    subprocess.run(['tar', '-czf', archive_file] + files_to_archive, check=True)\n    \n    # Delete the original files\n    for file_path in files_to_archive:\n        if os.path.isfile(file_path):\n            os.remove(file_path)\n            \n    return archive_file",
+  "turns_used": 1,
+  "latency_sec": 123.27,
+  "api_calls": 1,
+  "prompt_tokens": 137,
+  "output_tokens": 323,
+  "error_history": []
+}

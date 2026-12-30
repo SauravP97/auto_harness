@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/785",
+  "libs": [
+    "subprocess",
+    "glob",
+    "os"
+  ],
+  "instruction_prompt": "Archive all files that match a particular pattern and then delete the original files.\nNote that: This function will return the archive file path.\nThe function should output with:\n    archive_file (str): The archive file path.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport os\nimport glob\n# Constants\nARCHIVE_DIR = '/tmp/archive'\ndef task_func(pattern):\n```",
+  "passed": false,
+  "grader_error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3ryxhcda/check.py\", line 87, in test_no_matching_files\n    result = task_func(os.path.join(TEST_FILES_DIR, '*.pdf'))\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3ryxhcda/check.py\", line 23, in task_func\n    raise FileNotFoundError(f\"No files matched the pattern: {pattern}\")\nFileNotFoundError: No files matched the pattern: ./test_files/*.pdf\n\n----------------------------------------------------------------------\nRan 5 tests in 0.113s\n\nFAILED (errors=3)",
+  "final_solution": "import subprocess\nimport os\nimport glob\n# Constants\nARCHIVE_DIR = '/tmp/archive'\ndef task_func(pattern):\n    \"\"\"\n    Archive all files that match a particular pattern and then delete the original files.\n\n    Parameters:\n    pattern (str): A glob pattern to match files for archiving (e.g., '/path/to/files/*.txt').\n\n    Returns:\n    str: The archive file path.\n    \"\"\"\n    # Ensure the archive directory exists\n    os.makedirs(ARCHIVE_DIR, exist_ok=True)\n\n    # Find files matching the pattern\n    matched_files = glob.glob(pattern)\n\n    if not matched_files:\n        raise FileNotFoundError(f\"No files matched the pattern: {pattern}\")\n\n    # Generate an archive file path using tar.gz format\n    # Using a simple naming convention based on the first file or a timestamp/counter, \n    # here we use a standard name inside ARCHIVE_DIR, or generate unique if needed.\n    # To keep it robust, let's name it archive_<pid>_<timestamp>.tar.gz or similar, \n    # or just a fixed name if not specified. Let's use a unique name based on process/time \n    # to avoid collisions, or simply 'archive.tar.gz'. Let's use an incrementing or timestamp approach.\n    import time\n    timestamp = int(time.time())\n    archive_file = os.path.join(ARCHIVE_DIR, f\"archive_{timestamp}.tar.gz\")\n\n    # Build the tar command to create the archive and add the matched files\n    # We use subprocess to call the system 'tar' command\n    cmd = [\"tar\", \"-czf\", archive_file] + matched_files\n    \n    # Run the command and check for errors\n    subprocess.run(cmd, check=True)\n\n    # Delete the original files after successful archiving\n    for file_path in matched_files:\n        if os.path.isfile(file_path):\n            os.remove(file_path)\n\n    return archive_file",
+  "turns_used": 3,
+  "latency_sec": 131.58,
+  "api_calls": 3,
+  "prompt_tokens": 2270,
+  "output_tokens": 827,
+  "error_history": []
+}

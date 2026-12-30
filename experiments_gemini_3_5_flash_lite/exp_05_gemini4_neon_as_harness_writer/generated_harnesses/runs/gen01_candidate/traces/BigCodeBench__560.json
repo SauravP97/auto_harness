@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp1yhw7ttr/check.py\", line 21, in task_func\n    if 'date' in data.columns:\n                 ^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'columns'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n\n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'month' (integer or string) and 'value' columns,\n                         and a 'date' or year context is implicitly derived or the title uses a generic year\n                         if not specified. Expected to have 12 rows or data for a single year.\n\n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    # Extract year if possible, otherwise default to a placeholder or extract from data if datetime exists\n    year = 'yyyy'\n    if 'date' in data.columns:\n        parsed_dates = pd.to_datetime(data['date'], errors='coerce')\n        if not parsed_dates.isna().all():\n            year = str(parsed_dates.dt.year.iloc[0])\n\n    ax.bar(data['month'], data['value'])\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 1,
+  "latency_sec": 2.76,
+  "api_calls": 1,
+  "prompt_tokens": 166,
+  "output_tokens": 313,
+  "error_history": []
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpqkhqf5vf/check.py\", line 17, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n\n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'date' (datetime or string parseable by pd.to_datetime) \n                         and 'value' columns. The data should belong to a single year.\n\n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    # Ensure a copy to avoid SettingWithCopyWarning\n    df = data.copy()\n    \n    # Convert 'date' to datetime if it's not already\n    df['date'] = pd.to_datetime(df['date'])\n    \n    # Extract year and month\n    df['year'] = df['date'].dt.year\n    df['month'] = df['date'].dt.month\n    \n    # Get the single year from the data\n    years = df['year'].unique()\n    if len(years) > 0:\n        year = years[0]\n    else:\n        year = datetime.now().year\n        \n    # Group by month and sum (or aggregate) the values\n    monthly_data = df.groupby('month')['value'].sum().reindex(range(1, 13), fill_value=0)\n    \n    # Create the plot\n    fig, ax = plt.subplots()\n    ax.bar(monthly_data.index, monthly_data.values)\n    \n    # Set titles and labels as specified\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    # Set x-ticks to represent all 12 months\n    ax.set_xticks(range(1, 13))\n    \n    return ax",
+  "turns_used": 1,
+  "latency_sec": 4.08,
+  "api_calls": 1,
+  "prompt_tokens": 237,
+  "output_tokens": 452,
+  "error_history": []
+}

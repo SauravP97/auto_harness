@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/785",
+  "libs": [
+    "subprocess",
+    "glob",
+    "os"
+  ],
+  "instruction_prompt": "Archive all files that match a particular pattern and then delete the original files.\nNote that: This function will return the archive file path.\nThe function should output with:\n    archive_file (str): The archive file path.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport os\nimport glob\n# Constants\nARCHIVE_DIR = '/tmp/archive'\ndef task_func(pattern):\n```",
+  "passed": false,
+  "grader_error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_hycyrax/check.py\", line 99, in test_no_matching_files\n    result = task_func(os.path.join(TEST_FILES_DIR, '*.pdf'))\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_hycyrax/check.py\", line 26, in task_func\n    raise FileNotFoundError(f\"No files found matching the pattern: {pattern}\")\nFileNotFoundError: No files found matching the pattern: ./test_files/*.pdf\n\n----------------------------------------------------------------------\nRan 5 tests in 0.040s\n\nFAILED (errors=3)",
+  "final_solution": "import subprocess\nimport os\nimport glob\nimport shutil\n\n# Constants\nARCHIVE_DIR = '/tmp/archive'\n\ndef task_func(pattern):\n    \"\"\"\n    Archive all files that match a particular pattern and then delete the original files.\n    \n    Parameters:\n    pattern (str): The file pattern to match (e.g., '/path/to/files/*.txt').\n\n    Returns:\n    str: The archive file path.\n    \"\"\"\n    # Ensure the archive directory exists\n    os.makedirs(ARCHIVE_DIR, exist_ok=True)\n    \n    # Find all files matching the pattern\n    matched_files = glob.glob(pattern)\n    \n    if not matched_files:\n        raise FileNotFoundError(f\"No files found matching the pattern: {pattern}\")\n    \n    # Determine the archive base name and path (using tar.gz format)\n    archive_name = f\"archive_{os.path.basename(os.path.dirname(pattern)) or 'files'}.tar.gz\"\n    # If the pattern is just a filename pattern without a distinct directory, use a default name\n    if archive_name == \"archive_.tar.gz\":\n        archive_name = \"archive_files.tar.gz\"\n    \n    archive_file = os.path.join(ARCHIVE_DIR, archive_name)\n    \n    # To handle potential naming collisions or ensure a unique timestamp-based name if needed:\n    import time\n    base, ext = os.path.splitext(archive_name)\n    if ext == '.gz':\n        base, _ = os.path.splitext(base)\n        archive_file = os.path.join(ARCHIVE_DIR, f\"{base}_{int(time.time())}.tar.gz\")\n    else:\n        archive_file = os.path.join(ARCHIVE_DIR, f\"{base}_{int(time.time())}.tar\")\n\n    # Create the tar.gz archive containing the matched files\n    import tarfile\n    with tarfile.open(archive_file, \"w:gz\") as tar:\n        for file_path in matched_files:\n            if os.path.isfile(file_path):\n                # Add file to archive with its arcname as just the filename to avoid deep paths, \n                # or keep relative structure. Here we add with arcname as basename.\n                tar.add(file_path, arcname=os.path.basename(file_path))\n                \n    # Delete the original files after successful archiving\n    for file_path in matched_files:\n        if os.path.isfile(file_path):\n            os.remove(file_path)\n            \n    return archive_file",
+  "turns_used": 1,
+  "latency_sec": 33.56,
+  "api_calls": 1,
+  "prompt_tokens": 126,
+  "output_tokens": 611,
+  "error_history": []
+}

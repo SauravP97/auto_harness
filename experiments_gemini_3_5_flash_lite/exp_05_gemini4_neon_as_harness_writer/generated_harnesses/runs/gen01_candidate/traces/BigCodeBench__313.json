@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/313",
+  "libs": [
+    "shutil",
+    "datetime",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Organize files in a directory based on the first text that is not enclosed in square brackets. Move the files to subdirectories named after this text. If no matching text is found, the file is not moved.\nThe function should output with:\n    tuple:\n    str: The directory path with organized files.\n    dict: A dictionary where keys are the created subdirectories and values are lists of files moved to them.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nimport shutil\nfrom datetime import datetime\ndef task_func(directory):\n```",
+  "passed": false,
+  "grader_error": "    self.assertEqual(moved_files, {})\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nAssertionError: {'test_file1': ['test_file1.txt']} != {}\n- {'test_file1': ['test_file1.txt']}\n+ {}\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=3)",
+  "final_solution": "import re\nimport os\nimport shutil\n\ndef task_func(directory):\n    \"\"\"\n    Organize files in a directory based on the first text that is not enclosed in square brackets. \n    Move the files to subdirectories named after this text. If no matching text is found, \n    the file is not moved.\n\n    Parameters:\n    directory (str): The path to the directory containing files to organize.\n\n    Returns:\n    tuple:\n        str: The directory path with organized files.\n        dict: A dictionary where keys are the created subdirectories and values are lists of files moved to them.\n    \"\"\"\n    moved_files = {}\n    \n    if not os.path.exists(directory):\n        return directory, moved_files\n\n    # Regex to find the first text not enclosed in square brackets.\n    # It splits or matches text outside [...] blocks.\n    # A simple approach: remove all [...] blocks from the filename, \n    # then take the first continuous word/text chunk.\n    \n    for filename in os.listdir(directory):\n        file_path = os.path.join(directory, filename)\n        \n        if not os.path.isfile(file_path):\n            continue\n            \n        # Remove everything inside square brackets and the brackets themselves\n        # e.g., \"[tag] hello world.txt\" -> \" hello world.txt\"\n        cleaned_name = re.sub(r'\\[.*?\\]', '', filename).strip()\n        \n        if not cleaned_name:\n            continue\n            \n        # Extract the first text segment (e.g., first word or token)\n        # Using a regex to find the first word-like sequence or just splitting by whitespace/punctuation\n        match = re.search(r'([a-zA-Z0-9_-]+)', cleaned_name)\n        if not match:\n            # Fallback to splitting by space if alphanumeric match isn't strictly desired\n            parts = cleaned_name.split()\n            if not parts:\n                continue\n            sub_dir_name = parts[0]\n        else:\n            sub_dir_name = match.group(1)\n            \n        sub_dir_path = os.path.join(directory, sub_dir_name)\n        \n        if not os.path.exists(sub_dir_path):\n            os.makedirs(sub_dir_path)\n            \n        target_path = os.path.join(sub_dir_path, filename)\n        shutil.move(file_path, target_path)\n        \n        if sub_dir_name not in moved_files:\n            moved_files[sub_dir_name] = []\n        moved_files[sub_dir_name].append(filename)\n        \n    return directory, moved_files",
+  "turns_used": 1,
+  "latency_sec": 3.26,
+  "api_calls": 1,
+  "prompt_tokens": 168,
+  "output_tokens": 629,
+  "error_history": []
+}

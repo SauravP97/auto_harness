@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.034s\n\nFAILED (failures=7)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores, then plots the frequency of each unique word.\n    \n    Parameters:\n    - mystrings (list of str): Words/phrases in which spaces should be replaced with underscores.\n    - text (str): The text in which to search and count the occurrences of the modified words.\n    \n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n    \"\"\"\n    if text == '':\n        raise ValueError(\"The input text is empty.\")\n    \n    # Process mystrings: replace spaces with underscores and convert to lowercase for case-insensitivity\n    modified_words = [s.replace(' ', '_').lower() for s in mystrings]\n    \n    # Convert text to lowercase for case-insensitive matching\n    text_lower = text.lower()\n    \n    # Count frequencies preserving the order of appearance of unique modified words\n    word_counts = {}\n    for word in modified_words:\n        if word not in word_counts:\n            # Count occurrences using regex to match whole words/phrases correctly\n            # Escaping in case special regex characters are present, though typically standard words\n            pattern = r'\\b' + re.escape(word) + r'\\b'\n            matches = re.findall(pattern, text_lower)\n            word_counts[word] = len(matches)\n            \n    # Unique words in order of appearance\n    unique_words = list(word_counts.keys())\n    frequencies = list(word_counts.values())\n    \n    # Plotting\n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    ax.set_xlabel(\"Words\")\n    ax.set_ylabel(\"Frequency\")\n    ax.set_title(\"Word Frequencies\")\n    plt.xticks(rotation=45, ha='right')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 16.66,
+  "api_calls": 3,
+  "prompt_tokens": 2598,
+  "output_tokens": 1685,
+  "error_history": [
+    "Reviewer violations: 1. The function signature provided in the specification is `def task_func(mystrings, text):`, but the candidate solution uses that signature; however, the specification states \"Replace spaces in given words with underscores, then plots the frequency of each unique word\" where the task operates on `text` (or `mystrings`) whereas the implementation counts occurrences of `mystrings` inside `text`. More importantly, the candidate solution raises a `ValueError` if `text` is empty (`if not text or not"
+  ]
+}

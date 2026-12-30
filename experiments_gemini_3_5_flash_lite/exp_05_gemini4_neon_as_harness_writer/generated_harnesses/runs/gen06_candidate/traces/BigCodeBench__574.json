@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/574",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "scipy"
+  ],
+  "instruction_prompt": "Create a noisy sine wave of a specified length and adjusts a curve using curve_fit from scipy.optimize to the data.\nThe function should output with:\n    Axes object: A plot showing the noisy sine wave and its adjusted curve.\nYou should write self-contained code starting with:\n```\nfrom scipy.optimize import curve_fit\nimport matplotlib.pyplot as plt\nimport numpy as np\ndef task_func(array_length=100, noise_level=0.2):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpekngyh2s/check.py\", line 62, in test_case_1\n    self.assertEqual(len(ax.lines), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.031s\n\nFAILED (failures=1)",
+  "final_solution": "from scipy.optimize import curve_fit\nimport matplotlib.pyplot as plt\nimport numpy as np\n\ndef task_func(array_length=100, noise_level=0.2):\n    \"\"\"\n    Create a noisy sine wave of a specified length and adjust a curve using curve_fit \n    from scipy.optimize to the data.\n\n    Parameters:\n    - array_length (int): The number of points in the sine wave array. Default is 100.\n    - noise_level (float): The standard deviation of the Gaussian noise added to the sine wave. Default is 0.2.\n\n    Returns:\n    - ax (matplotlib.axes.Axes): An Axes object containing the plot of the noisy sine wave and its fitted curve.\n    \"\"\"\n    # Generate x data\n    x = np.linspace(0, 4 * np.pi, array_length)\n    \n    # Generate true sine wave: y = a * sin(b * x + c) + d\n    # Let's use a standard sine wave: sin(x)\n    true_y = np.sin(x)\n    \n    # Add Gaussian noise\n    np.random.seed(42)  # For reproducibility, though optional\n    y_noisy = true_y + noise_level * np.random.normal(size=array_length)\n    \n    # Define the sine function to fit\n    def sine_func(x, a, b, c, d):\n        return a * np.sin(b * x + c) + d\n    \n    # Initial guess for the parameters [amplitude, frequency, phase, shift]\n    initial_guess = [1.0, 1.0, 0.0, 0.0]\n    \n    # Fit the curve\n    popt, _ = curve_fit(sine_func, x, y_noisy, p0=initial_guess)\n    \n    # Generate fitted y values\n    y_fit = sine_func(x, *popt)\n    \n    # Create plot\n    fig, ax = plt.subplots(figsize=(8, 5))\n    ax.scatter(x, y_noisy, label='Noisy Sine Wave', color='black', alpha=0.6, s=20)\n    ax.plot(x, y_fit, label='Fitted Curve', color='red', linewidth=2)\n    \n    ax.set_title('Noisy Sine Wave and Fitted Curve')\n    ax.set_xlabel('X')\n    ax.set_ylabel('Y')\n    ax.legend()\n    ax.grid(True, linestyle='--', alpha=0.5)\n    \n    plt.close(fig)  # Prevents automatic display in non-interactive environments if desired, but returns the ax object.\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 122.67,
+  "api_calls": 3,
+  "prompt_tokens": 2268,
+  "output_tokens": 1290,
+  "error_history": []
+}

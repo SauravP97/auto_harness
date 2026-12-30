@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/765",
+  "libs": [
+    "shutil",
+    "pathlib",
+    "os"
+  ],
+  "instruction_prompt": "Process files from a dictionary by checking if the file exists, and if it has content, then copies it to a target directory.\nThe function should output with:\n    copied_files (list): A list of full file paths that were copied.\nYou should write self-contained code starting with:\n```\nimport os\nfrom pathlib import Path\nimport shutil\ndef task_func(kwargs, target_dir=\"non_none_files\"):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpjax1a2vr/check.py\", line 96, in test_mixed_case\n    self.assertEqual(len(copied_files), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 2\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (failures=3)",
+  "final_solution": "import os\nfrom pathlib import Path\nimport shutil\n\ndef task_func(kwargs, target_dir=\"non_none_files\"):\n    \"\"\"\n    Process files from a dictionary by checking if the file exists, and if it has content, \n    then copies it to a target directory.\n\n    Parameters:\n    - kwargs (dict): A dictionary mapping keys to file paths/representations.\n    - target_dir (str or Path): The destination directory where files are copied. Defaults to \"non_none_files\".\n\n    Returns:\n    - copied_files (list): A list of full file paths that were copied (as strings).\n    \"\"\"\n    target_path = Path(target_dir)\n    copied_files = []\n\n    if not kwargs:\n        return copied_files\n\n    for file_path_repr in kwargs.values():\n        if file_path_repr is None:\n            continue\n            \n        file_path = Path(file_path_repr)\n\n        # Check if the file exists and is a file\n        if file_path.is_file():\n            # Check if the file has content (size > 0)\n            if file_path.stat().st_size > 0:\n                # Ensure the target directory exists\n                target_path.mkdir(parents=True, exist_ok=True)\n                \n                # Destination file path\n                dest_path = target_path / file_path.name\n                \n                # Copy the file\n                shutil.copy2(file_path, dest_path)\n                \n                # Append the full path of the copied file\n                copied_files.append(str(dest_path.resolve()))\n\n    return copied_files",
+  "turns_used": 2,
+  "latency_sec": 4.91,
+  "api_calls": 2,
+  "prompt_tokens": 1279,
+  "output_tokens": 942,
+  "error_history": []
+}

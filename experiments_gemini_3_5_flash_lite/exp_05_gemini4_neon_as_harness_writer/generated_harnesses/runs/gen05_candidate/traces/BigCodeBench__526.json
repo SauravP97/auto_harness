@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/526",
+  "libs": [
+    "pandas",
+    "collections",
+    "numpy",
+    "json"
+  ],
+  "instruction_prompt": "Read a list of dictionaries from a JSON file, calculate the mean and median for each key (ignoring non-numeric or missing values), and convert the results into a Pandas DataFrame.\nThe function should output with:\n    df (pd.DataFrame): A DataFrame indexed and sorted by the variable names (keys) from the\n    input data, containing columns 'mean' and 'median'.\nYou should write self-contained code starting with:\n```\nimport json\nimport pandas as pd\nimport numpy as np\nfrom collections import defaultdict\ndef task_func(input_file=\"data.json\"):\n```",
+  "passed": false,
+  "grader_error": "\n- ['a', 'c']\n+ ['a', 'b', 'c']\n?       +++++\n\n\n----------------------------------------------------------------------\nRan 9 tests in 0.071s\n\nFAILED (failures=2, errors=1)",
+  "final_solution": "import json\nimport pandas as pd\nimport numpy as np\nfrom collections import defaultdict\n\ndef task_func(input_file=\"data.json\"):\n    \"\"\"\n    Read a list of dictionaries from a JSON file, calculate the mean and median for each key \n    (ignoring non-numeric or missing values), and convert the results into a Pandas DataFrame.\n    \n    Parameters:\n    - input_file (str): The path to the JSON file containing a list of dictionaries.\n    \n    Returns:\n    - df (pd.DataFrame): A DataFrame indexed and sorted alphabetically by the variable names \n      (keys) from the input data, containing columns 'mean' and 'median'.\n    \"\"\"\n    # Read the JSON file\n    with open(input_file, 'r') as f:\n        data = json.load(f)\n        \n    # Group values by key, filtering for numeric types (int, float) and excluding None/NaN/strings\n    key_values = defaultdict(list)\n    for row in data:\n        if isinstance(row, dict):\n            for k, v in row.items():\n                if isinstance(v, (int, float)) and not isinstance(v, bool):\n                    if not np.isnan(v):\n                        key_values[k].append(v)\n                        \n    # Calculate mean and median for each key\n    stats = {}\n    for k, values in key_values.items():\n        if values:\n            stats[k] = {\n                'mean': np.mean(values),\n                'median': np.median(values)\n            }\n            \n    # Convert to DataFrame\n    df = pd.DataFrame.from_dict(stats, orient='index')\n    \n    # If the DataFrame is empty, ensure the columns exist\n    if df.empty:\n        df = pd.DataFrame(columns=['mean', 'median'])\n        \n    # Sort by the index (variable names) alphabetically\n    df = df.sort_index()\n    \n    return df",
+  "turns_used": 2,
+  "latency_sec": 4.76,
+  "api_calls": 2,
+  "prompt_tokens": 1081,
+  "output_tokens": 582,
+  "error_history": []
+}

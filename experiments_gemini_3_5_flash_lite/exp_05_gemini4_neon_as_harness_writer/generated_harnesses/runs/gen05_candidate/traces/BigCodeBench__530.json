@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/530",
+  "libs": [
+    "pandas",
+    "collections",
+    "matplotlib",
+    "numpy",
+    "seaborn"
+  ],
+  "instruction_prompt": "Identify duplicate entries in a DataFrame and record the age distribution for the duplicate names. This function takes a DataFrame with 'name' and 'age' columns. If age is provided as floats, they will be rounded down to the nearest integer. Age must not be negative, otherwise the function raises ValueError. Then, the function identifies duplicate names and records the age distribution. It returns a Counter object with the age distribution and a histogram plot showing the distribution of ages for duplicate names, with age on the x-axis and count on the y-axis. Bins are calculated based on the minimum and maximum ages found among the duplicates, adjusted by .5 to ensure that integer ages fall squarely within bins.\nThe function should raise the exception for: ValueError: If the DataFrame is empty or if age is negative.\nThe function should output with:\n    Counter: Age distribution among duplicate names.\n    plt.Axes or None: Histogram plot displaying age distribution, or None if there are no duplicates.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom collections import Counter\nimport seaborn as sns\nimport matplotlib.pyplot as plt\ndef task_func(df: pd.DataFrame) -> (Counter, plt.Axes):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom collections import Counter\nimport seaborn as sns\nimport matplotlib.pyplot as plt\n\ndef task_func(df: pd.DataFrame) -> (Counter, plt.Axes):\n    \"\"\"\n    Identify duplicate entries in a DataFrame based on the 'name' column, \n    record the age distribution for the duplicate names, and plot a histogram.\n\n    Parameters:\n    df (pd.DataFrame): DataFrame containing 'name' and 'age' columns.\n\n    Returns:\n    tuple:\n        - Counter: Age distribution among duplicate names.\n        - plt.Axes or None: Histogram plot displaying age distribution, or None if there are no duplicates.\n\n    Raises:\n    ValueError: If the DataFrame is empty or if any age is negative.\n    \"\"\"\n    # Check if DataFrame is empty\n    if df is None or df.empty:\n        raise ValueError(\"The DataFrame is empty.\")\n    \n    # Check if required columns exist\n    if 'name' not in df.columns or 'age' not in df.columns:\n        raise ValueError(\"DataFrame must contain 'name' and 'age' columns.\")\n\n    # Check for negative ages\n    if (df['age'] < 0).any():\n        raise ValueError(\"Age must not be negative.\")\n\n    # Process ages: round down to the nearest integer\n    processed_df = df.copy()\n    processed_df['age'] = processed_df['age'].apply(lambda x: int(np.floor(x)))\n\n    # Identify duplicate names (keep=False marks all duplicates as True)\n    duplicate_mask = processed_df.duplicated(subset=['name'], keep=False)\n    duplicate_df = processed_df[duplicate_mask]\n\n    # Calculate age distribution for duplicate names\n    ages = duplicate_df['age'].tolist()\n    age_counter = Counter(ages)\n\n    # If there are no duplicates, return the Counter and None for the plot\n    if duplicate_df.empty:\n        return age_counter, None\n\n    # Calculate bins for the histogram\n    min_age = duplicate_df['age'].min()\n    max_age = duplicate_df['age'].max()\n    \n    # Bins adjusted by 0.5 to center integer ages in bins\n    bins = np.arange(min_age - 0.5, max_age + 1.5, 1)\n\n    # Create the histogram plot\n    fig, ax = plt.subplots()\n    sns.histplot(\n        data=duplicate_df, \n        x='age', \n        bins=bins, \n        discrete=False, \n        ax=ax\n    )\n    ax.set_xlabel('Age')\n    ax.set_ylabel('Count')\n    ax.set_title('Age Distribution of Duplicate Names')\n\n    return age_counter, ax",
+  "turns_used": 2,
+  "latency_sec": 5.54,
+  "api_calls": 2,
+  "prompt_tokens": 1538,
+  "output_tokens": 641,
+  "error_history": []
+}

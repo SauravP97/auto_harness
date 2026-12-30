@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpz1dwm318/check.py\", line 17, in task_func\n    data_sorted = data.sort_values('month')\n                  ^^^^^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'sort_values'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.017s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n\n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'month' and 'value' columns.\n\n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    # Sort data by month to ensure correct chronological order\n    data_sorted = data.sort_values('month')\n    \n    ax.bar(data_sorted['month'].astype(str), data_sorted['value'])\n    \n    # Extract the year from the first month entry if possible, or use a placeholder\n    # Assuming 'month' can be converted to datetime to extract the year\n    try:\n        first_month = pd.to_datetime(data_sorted['month'].iloc[0])\n        year_str = first_month.strftime('%Y')\n    except Exception:\n        year_str = 'Year'\n\n    ax.set_title(f'Monthly Data for {year_str}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 6.81,
+  "api_calls": 2,
+  "prompt_tokens": 609,
+  "output_tokens": 845,
+  "error_history": []
+}

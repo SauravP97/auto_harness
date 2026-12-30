@@ -1,0 +1,82 @@
+[
+  {
+    "generation": 0,
+    "candidate_name": "gen00_seed",
+    "class_name": "OneShotHarness",
+    "score": 0.3,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 545.2,
+    "dev_score": 0.25,
+    "validation_score": 0.325
+  },
+  {
+    "generation": 0,
+    "candidate_name": "gen00_seed",
+    "class_name": "OneShotHarness",
+    "score": 0.3,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 596.7,
+    "dev_score": 0.25,
+    "validation_score": 0.325
+  },
+  {
+    "generation": 1,
+    "candidate_name": "gen01_candidate",
+    "class_name": "MinimalOneShotHarness",
+    "score": 0.2833333333333333,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 451.3,
+    "dev_score": 0.25,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 2,
+    "candidate_name": "gen02_candidate",
+    "class_name": "SpecDecompositionHarness",
+    "score": 0.27499999999999997,
+    "avg_api_calls": 2.02,
+    "avg_output_tokens": 1101.2,
+    "dev_score": 0.225,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 3,
+    "candidate_name": "gen03_candidate",
+    "class_name": "ASTVerifiedHarness",
+    "score": 0.2333333333333333,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 555.5,
+    "dev_score": 0.25,
+    "validation_score": 0.225
+  },
+  {
+    "generation": 4,
+    "candidate_name": "gen04_candidate",
+    "class_name": "SelectiveAPISignatureHarness",
+    "score": 0.2916666666666667,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 551.0,
+    "dev_score": 0.275,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 5,
+    "candidate_name": "gen05_candidate",
+    "class_name": "GenerateCritiqueRefineHarness",
+    "score": 0.26666666666666666,
+    "avg_api_calls": 2.12,
+    "avg_output_tokens": 683.1,
+    "dev_score": 0.25,
+    "validation_score": 0.275
+  },
+  {
+    "generation": 6,
+    "candidate_name": "gen06_candidate",
+    "class_name": "IndependentVerifyHarness",
+    "score": 0.3416666666666666,
+    "avg_api_calls": 2.8,
+    "avg_output_tokens": 1409.8,
+    "dev_score": 0.325,
+    "validation_score": 0.35
+  }
+]

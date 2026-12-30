@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/785",
+  "libs": [
+    "subprocess",
+    "glob",
+    "os"
+  ],
+  "instruction_prompt": "Archive all files that match a particular pattern and then delete the original files.\nNote that: This function will return the archive file path.\nThe function should output with:\n    archive_file (str): The archive file path.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport os\nimport glob\n# Constants\nARCHIVE_DIR = '/tmp/archive'\ndef task_func(pattern):\n```",
+  "passed": false,
+  "grader_error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '/tmp/archive/archive_1798542253.tar.gz' != 'No files found matching the pattern.'\n- /tmp/archive/archive_1798542253.tar.gz\n+ No files found matching the pattern.\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.126s\n\nFAILED (failures=2)",
+  "final_solution": "import subprocess\nimport os\nimport glob\nimport time\n\n# Constants\nARCHIVE_DIR = '/tmp/archive'\n\ndef task_func(pattern):\n    \"\"\"\n    Archive all files that match a particular pattern and then delete the original files.\n    \n    Parameters:\n        pattern (str): The file search pattern compatible with glob.glob.\n        \n    Returns:\n        str: The archive file path.\n    \"\"\"\n    # Ensure the archive directory exists\n    os.makedirs(ARCHIVE_DIR, exist_ok=True)\n    \n    # Find files matching the pattern\n    matched_files = glob.glob(pattern)\n    \n    # Create a unique archive filename based on timestamp\n    timestamp = int(time.time())\n    archive_name = f\"archive_{timestamp}.tar.gz\"\n    archive_file = os.path.join(ARCHIVE_DIR, archive_name)\n    \n    if matched_files:\n        # Create a tar.gz archive containing the matched files\n        # Using tar command via subprocess\n        subprocess.run(['tar', '-czf', archive_file] + matched_files, check=True)\n        \n        # Delete the original files\n        for file_path in matched_files:\n            if os.path.isfile(file_path):\n                os.remove(file_path)\n    else:\n        # If no files match, create an empty archive or handle gracefully\n        # Creating an empty tar.gz archive\n        subprocess.run(['tar', '-czf', archive_file, '--files-from', '/dev/null'], check=True)\n        \n    return archive_file",
+  "turns_used": 2,
+  "latency_sec": 5.22,
+  "api_calls": 2,
+  "prompt_tokens": 1046,
+  "output_tokens": 700,
+  "error_history": []
+}

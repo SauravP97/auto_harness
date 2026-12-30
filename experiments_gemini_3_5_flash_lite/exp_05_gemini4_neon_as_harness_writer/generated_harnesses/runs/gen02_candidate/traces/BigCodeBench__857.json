@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/857",
+  "libs": [
+    "glob",
+    "warnings",
+    "time",
+    "shutil",
+    "os"
+  ],
+  "instruction_prompt": "Transfer files from one directory (SOURCE_DIR) to another (DEST_DIR) based on the specified file extensions (EXTENSIONS). It also issues warnings for files that could not be transferred due to any issues.\nThe function should output with:\n    transferred_files (list): A list containing the names of files that were successfully transferred.\nYou should write self-contained code starting with:\n```\nimport warnings\nimport os\nimport glob\nimport shutil\nimport time\ndef task_func(SOURCE_DIR, DEST_DIR, EXTENSIONS):\n```",
+  "passed": false,
+  "grader_error": "First extra element 0:\n'invalid file name.jpg'\n\n- ['invalid file name.jpg']\n+ []\n\n----------------------------------------------------------------------\nRan 5 tests in 0.051s\n\nFAILED (failures=1)",
+  "final_solution": "import warnings\nimport os\nimport glob\nimport shutil\nimport time\n\ndef task_func(SOURCE_DIR, DEST_DIR, EXTENSIONS):\n    \"\"\"\n    Transfer files from one directory (SOURCE_DIR) to another (DEST_DIR) based on the specified file extensions (EXTENSIONS).\n    It also issues warnings for files that could not be transferred due to any issues.\n\n    Parameters:\n    - SOURCE_DIR (str): Path to the source directory.\n    - DEST_DIR (str): Path to the destination directory.\n    - EXTENSIONS (iterable): Collection of file extensions (e.g., ['.txt', '.jpg'] or ['txt', 'jpg']).\n\n    Returns:\n    - transferred_files (list): A list containing the names of files that were successfully transferred.\n    \"\"\"\n    transferred_files = []\n\n    # Ensure destination directory exists\n    if not os.path.exists(DEST_DIR):\n        try:\n            os.makedirs(DEST_DIR, exist_ok=True)\n        except Exception as e:\n            warnings.warn(f\"Could not create destination directory '{DEST_DIR}': {e}\")\n            return transferred_files\n\n    # Normalize extensions to ensure they start with a dot\n    normalized_extensions = tuple(\n        ext if ext.startswith('.') else f'.{ext}'\n        for ext in EXTENSIONS\n    )\n\n    # Gather files matching the specified extensions in SOURCE_DIR\n    try:\n        search_pattern = os.path.join(SOURCE_DIR, '*')\n        all_files = glob.glob(search_pattern)\n    except Exception as e:\n        warnings.warn(f\"Could not read source directory '{SOURCE_DIR}': {e}\")\n        return transferred_files\n\n    for file_path in all_files:\n        if os.path.isfile(file_path):\n            if file_path.lower().endswith(normalized_extensions):\n                file_name = os.path.basename(file_path)\n                dest_path = os.path.join(DEST_DIR, file_name)\n                try:\n                    shutil.copy2(file_path, dest_path)\n                    transferred_files.append(file_name)\n                except Exception as e:\n                    warnings.warn(f\"Failed to transfer file '{file_name}': {e}\")\n\n    return transferred_files",
+  "turns_used": 2,
+  "latency_sec": 4.79,
+  "api_calls": 2,
+  "prompt_tokens": 1367,
+  "output_tokens": 1130,
+  "error_history": []
+}

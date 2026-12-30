@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrape data from a given URL and save the scraped data to a CSV file.\n    \n    Parameters:\n    url (str): The URL of the webpage to scrape.\n    \n    Returns:\n    str: The path of the CSV file where the scraped data is saved.\n    \"\"\"\n    # Set a User-Agent header to avoid 403 Forbidden errors on some websites\n    req = urllib.request.Request(\n        url, \n        headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}\n    )\n    \n    # Fetch the webpage content\n    with urllib.request.urlopen(req) as response:\n        html_content = response.read().decode('utf-8')\n        \n    # Parse the HTML using BeautifulSoup\n    soup = BeautifulSoup(html_content, 'html.parser')\n    \n    # Extract data: For generality, let's scrape all paragraph texts (<p>) and headings (<h1>, <h2>, <h3>)\n    # Or, as a structured approach for general tables/lists, let's extract all text elements.\n    # A robust default is to extract all visible text blocks or table data if present.\n    # Here, we will extract all headings and paragraphs as rows of data.\n    \n    scraped_rows = []\n    \n    # Find all headings and paragraphs\n    elements = soup.find_all(['h1', 'h2', 'h3', 'p'])\n    \n    for element in elements:\n        text = element.get_text(strip=True)\n        if text:\n            tag_name = element.name\n            scraped_rows.append([tag_name, text])\n            \n    # If no headings/paragraphs found, try to extract any text from the body\n    if not scraped_rows and soup.body:\n        for element in soup.body.find_all(text=True):\n            text = element.strip()\n            if text:\n                scraped_rows.append(['text', text])\n\n    # Save the scraped data to a CSV file\n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        # Write header\n        writer.writerow(['Tag', 'Content'])\n        # Write scraped data rows\n        writer.writerows(scraped_rows)\n        \n    return CSV_FILE_PATH",
+  "turns_used": 2,
+  "latency_sec": 4.69,
+  "api_calls": 2,
+  "prompt_tokens": 1191,
+  "output_tokens": 611,
+  "error_history": []
+}

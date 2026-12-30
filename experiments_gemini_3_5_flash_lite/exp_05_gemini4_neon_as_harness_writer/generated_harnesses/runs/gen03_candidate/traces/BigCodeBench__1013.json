@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/1013",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "requests"
+  ],
+  "instruction_prompt": "This function scrapes a webpage for all hyperlinks and saves them as absolute URLs to a CSV file.\nThe function should output with:\n    int: The number of unique absolute links scraped from the webpage.\nYou should write self-contained code starting with:\n```\nimport requests\nfrom urllib.parse import urljoin\nfrom bs4 import BeautifulSoup\nimport csv\ndef task_func(\n    url: str,\n    base_url: str = \"https://www.example.com\",\n    csv_file: str = \"scraped_data.csv\",\n) -> int:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import requests\nfrom urllib.parse import urljoin\nfrom bs4 import BeautifulSoup\nimport csv\n\ndef task_func(\n    url: str,\n    base_url: str = \"https://www.example.com\",\n    csv_file: str = \"scraped_data.csv\",\n) -> int:\n    \"\"\"\n    Scrapes a webpage for all hyperlinks and saves them as absolute URLs to a CSV file.\n\n    Args:\n        url (str): The URL of the webpage to scrape.\n        base_url (str): The base URL used to resolve relative links. Defaults to \"https://www.example.com\".\n        csv_file (str): The path to the CSV file where links will be saved. Defaults to \"scraped_data.csv\".\n\n    Returns:\n        int: The number of unique absolute links scraped from the webpage.\n    \"\"\"\n    response = requests.get(url)\n    response.raise_for_status()\n\n    soup = BeautifulSoup(response.text, 'html.parser')\n    \n    unique_links = set()\n    for a_tag in soup.find_all('a', href=True):\n        href = a_tag['href']\n        absolute_url = urljoin(base_url, href)\n        unique_links.add(absolute_url)\n\n    with open(csv_file, mode='w', newline='', encoding='utf-8') as file:\n        writer = csv.writer(file)\n        writer.writerow(['Absolute URL'])\n        for link in sorted(unique_links):\n            writer.writerow([link])\n\n    return len(unique_links)",
+  "turns_used": 1,
+  "latency_sec": 3.68,
+  "api_calls": 1,
+  "prompt_tokens": 411,
+  "output_tokens": 367,
+  "error_history": []
+}

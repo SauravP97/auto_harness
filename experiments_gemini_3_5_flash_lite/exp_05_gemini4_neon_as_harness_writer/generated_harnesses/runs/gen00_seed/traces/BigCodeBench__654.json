@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/654",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "scipy"
+  ],
+  "instruction_prompt": "Fit an exponential decay function to the indices in the array where the first column matches the target value.\nThe function should output with:\n    tuple: Containing the optimized parameters of the fitting function (popt) and the matplotlib Axes object.\nYou should write self-contained code starting with:\n```\nimport matplotlib.pyplot as plt\nimport scipy.optimize as optimize\nimport numpy as np\ndef task_func(array, target_value):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpoj44dscp/check.py\", line 76, in test_target_value_not_found\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.023s\n\nFAILED (failures=1, errors=1)",
+  "final_solution": "import matplotlib.pyplot as plt\nimport scipy.optimize as optimize\nimport numpy as np\n\ndef task_func(array, target_value):\n    \"\"\"\n    Fit an exponential decay function to the indices in the array where the first column matches the target value.\n\n    Parameters:\n    - array: A 2D numpy array where the first column is used for filtering.\n    - target_value: The value to match in the first column of the array.\n\n    Returns:\n    - tuple: Containing the optimized parameters of the fitting function (popt) and the matplotlib Axes object.\n    \"\"\"\n    # Filter indices where the first column matches the target value\n    indices = np.where(array[:, 0] == target_value)[0]\n    \n    # Extract the x (indices) and y (second column values, assuming decay data is there)\n    # If the array has only 2 columns, y-values are taken from the second column at those indices.\n    xdata = indices.astype(float)\n    ydata = array[indices, 1].astype(float)\n    \n    # Define the exponential decay function: y = a * exp(-b * x) + c\n    # Or a standard single-term exponential decay: f(x) = a * np.exp(-b * x)\n    def exp_decay(x, a, b, c):\n        return a * np.exp(-b * x) + c\n\n    # Estimate initial parameters to help the optimizer\n    p0 = [ydata[0], 0.01, ydata[-1]] if len(ydata) > 0 else [1, 1, 1]\n\n    # Perform the curve fit\n    try:\n        popt, _ = optimize.curve_fit(exp_decay, xdata, ydata, p0=p0, maxfev=5000)\n    except (RuntimeError, ValueError):\n        # Fallback if fit fails\n        popt = np.array([0.0, 0.0, 0.0])\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.scatter(xdata, ydata, label='Data')\n    \n    if len(xdata) > 0:\n        x_fit = np.linspace(xdata[0], xdata[-1], 200)\n        y_fit = exp_decay(x_fit, *popt)\n        ax.plot(x_fit, y_fit, color='red', label='Fitted Exponential Decay')\n    \n    ax.set_xlabel('Index')\n    ax.set_ylabel('Value')\n    ax.legend()\n    \n    return popt, ax",
+  "turns_used": 1,
+  "latency_sec": 3.32,
+  "api_calls": 1,
+  "prompt_tokens": 127,
+  "output_tokens": 612,
+  "error_history": []
+}
