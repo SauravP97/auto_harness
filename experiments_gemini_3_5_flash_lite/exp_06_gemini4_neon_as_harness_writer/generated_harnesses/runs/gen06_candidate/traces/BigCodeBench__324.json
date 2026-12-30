@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().returncode' id='4427982432'>,\n-  <MagicMock name='Popen().returncode' id='4427982432'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from list of files as subprocesses at the same time.\n\n    Parameters:\n    file_list (list): A list of file paths (strings) to be executed as subprocesses.\n\n    Returns:\n    list: The exit codes of the subprocesses.\n    \"\"\"\n    processes = []\n    \n    # Start all subprocesses concurrently\n    for file_path in file_list:\n        # Using sys.executable to ensure the current Python interpreter is used, \n        # or assuming the files are executable scripts. \n        # Typically, running a script file is done via `subprocess.Popen([\"python\", file_path])` \n        # or directly if they are marked executable. Assuming standard Python script execution:\n        p = subprocess.Popen([\"python\", file_path])\n        processes.append(p)\n    \n    # Wait for all processes to complete and collect their return codes\n    exit_codes = []\n    for p in processes:\n        p.wait()\n        exit_codes.append(p.returncode)\n        \n    return exit_codes",
+  "turns_used": 2,
+  "latency_sec": 4.44,
+  "api_calls": 2,
+  "prompt_tokens": 1013,
+  "output_tokens": 705,
+  "error_history": []
+}

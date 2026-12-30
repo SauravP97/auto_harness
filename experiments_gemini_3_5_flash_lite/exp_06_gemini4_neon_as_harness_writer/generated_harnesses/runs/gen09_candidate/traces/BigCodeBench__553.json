@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/553",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Generate a pandas DataFrame with random values based on lists 'a' and 'b', and plot it as a bar chart. List 'a' sets the DataFrame's row indices, while the length of list 'b' determines the number of columns using predefined names from the 'COLUMNS = ['A', 'B', 'C', 'D', 'E']' list. Data Structure: - Uses pandas DataFrame to structure the data.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plotted bar chart.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\ndef task_func(a, b):\n```",
+  "passed": false,
+  "grader_error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.040s\n\nFAILED (errors=3)",
+  "final_solution": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\n\ndef task_func(a, b):\n    \"\"\"\n    Generate a pandas DataFrame with random values based on lists 'a' and 'b', \n    and plot it as a bar chart. List 'a' sets the DataFrame's row indices, \n    while the length of list 'b' determines the number of columns using predefined \n    names from the 'COLUMNS = ['A', 'B', 'C', 'D', 'E']' list.\n\n    Parameters:\n    - a (list): A list of values to be used as the row indices of the DataFrame.\n    - b (list): A list whose length determines the number of columns (up to 5) used from COLUMNS.\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plotted bar chart.\n    \"\"\"\n    # Determine the number of columns based on the length of list 'b', capped at the length of COLUMNS\n    num_cols = min(len(b), len(COLUMNS))\n    selected_columns = COLUMNS[:num_cols]\n\n    # Generate random values for the DataFrame with shape (len(a), num_cols)\n    np.random.seed(42)  # Optional: set seed for reproducibility, or remove for purely random\n    random_data = np.random.rand(len(a), num_cols)\n\n    # Create the DataFrame\n    df = pd.DataFrame(random_data, index=a, columns=selected_columns)\n\n    # Plot the DataFrame as a bar chart\n    fig, ax = plt.subplots()\n    df.plot(kind='bar', ax=ax)\n\n    return ax",
+  "turns_used": 4,
+  "latency_sec": 13.67,
+  "api_calls": 4,
+  "prompt_tokens": 3290,
+  "output_tokens": 2148,
+  "error_history": [
+    "[diff_keep_s1:assertion_only] [ASSERTION_FAIL] TestCandidateBehavioralDivergence.test_column_length_boundary_and_exceeding_columns | <tests>:27 in test_column_length_boundary_and_exceeding_columns: `self.assertLessEqual(len(labels_a), 5)` | AssertionError: ...\n  TEST_LOCALS: a=[1, 2]; b=[1, 2, 3, 4, 5, 6]; ax_a=<Axes: >; cols_a=6; labels_a=['A', 'B', 'C', 'D', 'E', 'Col_5']\n[ASSERTION_FAIL] TestCandidateBehavioralDivergence.test_random_reproducibility_vs_pure_random | <tests>:47 in test_random_reproducibility_vs_pure_random: `self.assertEqual(data1, data2)` | AssertionError: Lists differ: [np.floa...\n  TEST_LOCALS: a=[1, 2, 3]; b=[1, 2]; ax1=<Axes: >; data1=[np.float64(0.4187648902307032), np.float64(0.407682...; ax2=<Axes: >\nVERIFICATION_SUMMARY: passed=0 executed=2 total=2 solution_crashes=0 assertion_fails=2 test_bugs=0 setup_fails=0"
+  ]
+}

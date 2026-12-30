@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/553",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Generate a pandas DataFrame with random values based on lists 'a' and 'b', and plot it as a bar chart. List 'a' sets the DataFrame's row indices, while the length of list 'b' determines the number of columns using predefined names from the 'COLUMNS = ['A', 'B', 'C', 'D', 'E']' list. Data Structure: - Uses pandas DataFrame to structure the data.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plotted bar chart.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\ndef task_func(a, b):\n```",
+  "passed": false,
+  "grader_error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.040s\n\nFAILED (errors=3)",
+  "final_solution": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\n\ndef task_func(a, b):\n    \"\"\"\n    Generate a pandas DataFrame with random values based on lists 'a' and 'b', \n    and plot it as a bar chart. \n\n    Parameters:\n    - a (list): A list of elements used as the DataFrame's row indices.\n    - b (list): A list whose length determines the number of columns, selecting \n                from the predefined 'COLUMNS' list.\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plotted bar chart.\n    \"\"\"\n    # Determine the number of columns based on the length of list 'b', \n    # restricted to the available columns in COLUMNS.\n    num_cols = min(len(b), len(COLUMNS))\n    selected_columns = COLUMNS[:num_cols]\n    \n    # Generate random values for the DataFrame with dimensions: len(a) rows by num_cols columns\n    num_rows = len(a)\n    random_data = np.random.rand(num_rows, num_cols)\n    \n    # Create the DataFrame\n    df = pd.DataFrame(random_data, index=a, columns=selected_columns)\n    \n    # Plot the DataFrame as a bar chart\n    fig, ax = plt.subplots()\n    df.plot(kind='bar', ax=ax)\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 6.53,
+  "api_calls": 3,
+  "prompt_tokens": 2217,
+  "output_tokens": 933,
+  "error_history": []
+}

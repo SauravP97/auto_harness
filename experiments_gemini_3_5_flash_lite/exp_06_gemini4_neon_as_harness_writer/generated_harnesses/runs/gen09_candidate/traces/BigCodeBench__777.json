@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/777",
+  "libs": [
+    "zipfile",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Unzip all zip files in a directory whose name matches a certain pattern by splitting the filename the last time \"-\" occurs and using the prefix part of the filename as the directory to extract.\nThe function should output with:\n    list: A list of directories where the files were extracted.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nimport zipfile\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n```",
+  "passed": false,
+  "grader_error": "    mock_zipfile_class.assert_called_once_with(expected_zip_path, 'r')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 988, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'ZipFile' to be called once. Called 0 times.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (failures=4)",
+  "final_solution": "import re\nimport os\nimport zipfile\n\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n    \"\"\"\n    Unzip all zip files in a directory whose name matches a certain pattern by splitting \n    the filename the last time \"-\" occurs and using the prefix part of the filename as \n    the directory to extract.\n    \n    Parameters:\n    - directory (str): The path to the directory containing the zip files.\n    - pattern (str): A regular expression pattern to match zip filenames. Defaults to r'^(.*?)-\\d+\\.zip$'\n    \n    Returns:\n    - list: A list of absolute or relative paths of directories where the files were extracted.\n    \"\"\"\n    extracted_directories = []\n    \n    # Compile the regular expression pattern\n    compiled_pattern = re.compile(pattern)\n    \n    # Ensure the target directory exists\n    if not os.path.exists(directory):\n        return extracted_directories\n    \n    # Iterate through all files in the given directory\n    for filename in os.listdir(directory):\n        match = compiled_pattern.match(filename)\n        if match:\n            # Extract the prefix part using the regex group\n            prefix = match.group(1)\n            \n            # Alternative approach ensuring split on the last occurrence of '-' if pattern permits:\n            # But the regex provided by default captures everything up to the last hyphen before the digits.\n            \n            zip_path = os.path.join(directory, filename)\n            \n            if zipfile.is_zipfile(zip_path):\n                # Create the extraction directory path\n                extract_to_dir = os.path.join(directory, prefix)\n                os.makedirs(extract_to_dir, exist_ok=True)\n                \n                # Extract the zip contents\n                with zipfile.ZipFile(zip_path, 'r') as zip_ref:\n                    zip_ref.extractall(extract_to_dir)\n                \n                # Add to the list of extracted directories (normalized path)\n                if extract_to_dir not in extracted_directories:\n                    extracted_directories.append(extract_to_dir)\n                    \n    return extracted_directories",
+  "turns_used": 3,
+  "latency_sec": 8.02,
+  "api_calls": 3,
+  "prompt_tokens": 1264,
+  "output_tokens": 1868,
+  "error_history": [
+    "[alt_t1_fail] [ASSERTION_FAIL] TestSolution.test_custom_pattern | <tests>:41 in test_custom_pattern: `self.assertIn(expected_dir, result)` | AssertionError: '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9_yqe7h1/data' not found in ['/...\n  TEST_LOCALS: result=['/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/t...; expected_dir='/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tm...\nVERIFICATION_SUMMARY: passed=3 executed=4 total=4 solution_crashes=0 assertion_fails=1 test_bugs=0 setup_fails=0"
+  ]
+}

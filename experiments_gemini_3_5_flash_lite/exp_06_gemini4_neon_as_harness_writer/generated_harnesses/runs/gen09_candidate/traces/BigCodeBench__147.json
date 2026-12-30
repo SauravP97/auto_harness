@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/147",
+  "libs": [
+    "threading",
+    "socket",
+    "ipaddress"
+  ],
+  "instruction_prompt": "Scans a specified IP address range and checks if a specified port is open on each IP. The function returns a dictionary with IP addresses as keys and a boolean indicating the port's status (True if open, False otherwise).\nThe function should output with:\n    dict: A dictionary mapping IP addresses to their port status (True if open).\nYou should write self-contained code starting with:\n```\nimport socket\nfrom ipaddress import IPv4Network\nfrom threading import Thread\ndef task_func(ip_range, port):\n```",
+  "passed": false,
+  "grader_error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpnxz6_507/check.py\", line 69, in test_open_port\n    self.assertTrue(any(result.values()), \"At least one port should be open for the test range.\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : At least one port should be open for the test range.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.539s\n\nFAILED (failures=1)",
+  "final_solution": "import socket\nfrom ipaddress import IPv4Network\nfrom threading import Thread\n\ndef task_func(ip_range, port):\n    \"\"\"\n    Scans a specified IPv4 address range and checks if a specified port is open on each IP.\n    \n    Parameters:\n    - ip_range (str or IPv4Network): The IPv4 network range to scan (e.g., \"192.168.1.0/29\" or an IPv4Network object).\n    - port (int): The port number to check.\n\n    Returns:\n    - dict: A dictionary mapping IP addresses (as strings) to their port status (True if open, False otherwise).\n    \"\"\"\n    if isinstance(ip_range, str):\n        network = IPv4Network(ip_range, strict=False)\n    else:\n        network = ip_range\n\n    results = {}\n    threads = []\n\n    def check_port(ip_str):\n        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n        sock.settimeout(0.5)\n        try:\n            result = sock.connect_ex((ip_str, int(port)))\n            results[ip_str] = (result == 0)\n        except Exception:\n            results[ip_str] = False\n        finally:\n            try:\n                sock.close()\n            except Exception:\n                pass\n\n    # Spawn a thread for each IP address in the network\n    for ip in network:\n        ip_str = str(ip)\n        t = Thread(target=check_port, args=(ip_str,))\n        threads.append(t)\n        t.start()\n\n    # Wait for all threads to complete\n    for t in threads:\n        t.join()\n\n    # Sort the dictionary keys naturally by IP address for consistent output\n    sorted_results = {str(ip): results[str(ip)] for ip in sorted(network)}\n    return sorted_results",
+  "turns_used": 4,
+  "latency_sec": 12.45,
+  "api_calls": 4,
+  "prompt_tokens": 2922,
+  "output_tokens": 1956,
+  "error_history": [
+    "[diff_select_s2:assertion_only] [ASSERTION_FAIL] TestCandidateBehavioralDifferences.test_output_sorting_order | <tests>:22 in test_output_sorting_order: `self.assertEqual(keys, sorted(keys))` | AssertionError: Lists differ: ['192.168.1.0', '192.168.1.1', '192...\n  TEST_LOCALS: res={'192.168.1.0': False, '192.168.1.1': False, '192.16...; keys=['192.168.1.0', '192.168.1.1', '192.168.1.3', '192.1...\nVERIFICATION_SUMMARY: passed=1 executed=2 total=2 solution_crashes=0 assertion_fails=1 test_bugs=0 setup_fails=0"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/906",
+  "libs": [
+    "re",
+    "shutil",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Archives all processed files from a source directory to a target directory. The function identifies processed files by the '_processed' suffix in the filename.\nThe function should output with:\n    str: The path to the created archive.\nYou should write self-contained code starting with:\n```\nimport zipfile\nimport os\nimport re\nimport shutil\ndef task_func(source_dir: str, target_dir: str, archive_name: str = 'archive.zip') -> str:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import zipfile\nimport os\nimport re\nimport shutil\n\ndef task_func(source_dir: str, target_dir: str, archive_name: str = 'archive.zip') -> str:\n    \"\"\"\n    Archives all processed files from a source directory to a target directory. \n    The function identifies processed files by the '_processed' suffix in the filename.\n\n    Parameters:\n    - source_dir (str): The directory containing the files to be archived.\n    - target_dir (str): The directory where the archive will be saved.\n    - archive_name (str): The name of the zip archive file. Defaults to 'archive.zip'.\n\n    Returns:\n    - str: The path to the created archive.\n    \"\"\"\n    if not os.path.exists(source_dir):\n        raise FileNotFoundError(f\"Source directory '{source_dir}' does not exist.\")\n\n    if not os.path.exists(target_dir):\n        os.makedirs(target_dir, exist_ok=True)\n\n    archive_path = os.path.join(target_dir, archive_name)\n\n    # Regex to identify processed files: checks if the filename (before extension) ends with '_processed'\n    # For example, file_processed.txt or data_processed.csv\n    processed_pattern = re.compile(r'.*_processed\\..*$')\n\n    files_to_archive = []\n    for root, _, files in os.walk(source_dir):\n        for file in files:\n            if processed_pattern.match(file):\n                files_to_archive.append(os.path.join(root, file))\n\n    with zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for file_path in files_to_archive:\n            # Calculate the relative path to maintain directory structure inside the zip\n            arcname = os.path.relpath(file_path, source_dir)\n            zipf.write(file_path, arcname)\n\n    return archive_path",
+  "turns_used": 3,
+  "latency_sec": 7.28,
+  "api_calls": 3,
+  "prompt_tokens": 2084,
+  "output_tokens": 1246,
+  "error_history": []
+}

@@ -776,129 +776,37 @@ class AutoHarnessGenerator:
         full_rows: list[DataSetRow],
         grade_fn: Callable[[DataSetRow, TaskTrace], tuple[bool, str]],
         generations: int = 3,
-        goals: list[str] | None = None,
         batch_size: int = 5,
     ) -> tuple[AgenticHarness, Path, float]:
         """Meta-Harness evolutionary loop: seed -> diagnose traces -> generate -> keep best."""
         print('Running ver 0.5...')
-        goals = goals or [
-            # Generation 1: Simplification
-            """
-            Design a minimalist harness that improves upon the OneShotHarness.
-            Focus on simplifying the instruction prompt, eliminating unnecessary
-            constraints, and preserving the target model's natural coding ability.
-            Use exactly one model call. Do not generate self-tests.
-            """,
-            # Generation 2: Specification decomposition
-            """
-            Design a harness that decomposes the problem specification into
-            explicit functional requirements before generating the solution.
+        improvement_goal = """
+            Choose the most promising optimization strategy based on the
+            observed failure patterns in the development archive.
 
-            Identify:
-            - Input types and constraints.
-            - Expected return types and structures.
-            - Explicit exception handling requirements.
-            - Required side effects.
-            - Boundary conditions.
+            Possible strategies include, but are not limited to:
 
-            Generate a solution using this structured specification.
-            Do not invent requirements that are not present in the problem.
-            """,
-            # Generation 3: Static analysis
-            """
-            Design a harness that performs deterministic static analysis of
-            generated Python code using the ast module.
+            1. Prompt simplification.
+            2. Specification decomposition.
+            3. Static analysis.
+            4. Selective API introspection.
+            5. Independent critique.
+            6. Selective verification.
+            7. Regression-aware repair.
+            8. Differential testing.
+            9. Candidate selection.
+            10. Adaptive computation.
 
-            Verify syntax, function signatures, parameter names, default
-            arguments and required entry points.
+            These are suggestions, not mandatory requirements.
 
-            Request a correction only when a concrete violation is detected.
-            Avoid unnecessary model calls.
-            """,
-            # Generation 4: Selective API introspection
-            """
-            Design a harness that selectively retrieves relevant library API
-            signatures using introspect_libs.
+            You may introduce an entirely different mechanism if justified
+            by the observed evidence.
 
-            Supply only APIs directly relevant to the current problem.
-            Avoid injecting unrelated documentation or universal library
-            usage rules. Fall back to ordinary generation when API
-            information is unavailable or inconclusive.
-            """,
-            # Generation 5: Independent critique
-            """
-            Implement a generate-critique-refine strategy.
+            Select one primary intervention for this generation.
 
-            Generate an initial solution and independently review it against
-            the original specification using a separate model call.
-
-            The reviewer must identify concrete correctness violations.
-            Do not rewrite a solution merely to improve style or readability.
-            Preserve the original solution if no violation is identified.
-            """,
-            # Generation 6: Selective verification
-            """
-            Design a harness that generates verification checks independently
-            from the solution, using only the original specification.
-
-            Distinguish between:
-            - Genuine solution failures.
-            - Incorrect generated tests.
-            - Invalid verification results.
-            - Infrastructure failures.
-
-            Repair only when there is reliable evidence of a solution defect.
-            Do not assume missing test results indicate success.
-            """,
-            # Generation 7: Regression-aware repair
-            """
-            Design a regression-aware harness that preserves the original draft.
-
-            When a defect is identified, generate a minimally modified solution.
-            Accept the repaired solution only when it resolves the identified
-            defect without breaking previously satisfied requirements.
-
-            Prefer the original draft when evidence is inconclusive.
-            """,
-            # Generation 8: Differential testing
-            """
-            Generate two independent implementations of the same problem
-            using different solution strategies.
-
-            Compare their behavior on deterministic inputs derived from the
-            specification using the provided isolated execution interface.
-
-            When implementations disagree, resolve the disagreement using
-            explicit requirements. Do not assume either implementation is
-            automatically correct.
-            """,
-            # Generation 9: Candidate selection
-            """
-            Design a harness that generates multiple independent candidate
-            solutions and ranks them using deterministic checks and
-            specification compliance.
-
-            Select the strongest existing candidate rather than generating
-            another rewritten solution.
-
-            Consider syntax validity, signature preservation and explicit
-            functional requirements. Avoid preference based on verbosity.
-            """,
-            # Generation 10: Adaptive computation
-            """
-            Design an adaptive harness that dynamically allocates inference
-            compute based on observable task difficulty and solution uncertainty.
-
-            Start with a single solution.
-            If no concrete risk is detected, return it immediately.
-
-            Otherwise selectively perform one appropriate intervention:
-            static analysis, API lookup, independent critique, verification
-            or targeted repair.
-
-            Maximize correctness while minimizing unnecessary model calls.
-            """,
-        ]
+            Avoid combining unrelated mechanisms without evidence that
+            their combination is necessary.
+        """
 
         def _eval_single_row(
             harness: AgenticHarness, row: DataSetRow
@@ -963,7 +871,6 @@ class AutoHarnessGenerator:
             generation: int,
             candidate_name: str,
             harness: AgenticHarness,
-            goal_used: str,
             test_rows: list[DataSetRow],
             validation_rows: list[DataSetRow],
         ) -> tuple[float, float, float, float, str]:
@@ -1015,7 +922,6 @@ class AutoHarnessGenerator:
             record = HarnessScoreRecord(
                 class_name=harness.__class__.__name__,
                 target_model=getattr(target_client, "model", "unknown"),
-                goals=[goal_used],
                 passed=passed,
                 total=len(test_rows),
                 score=overall_score,
@@ -1060,7 +966,6 @@ class AutoHarnessGenerator:
                 0,
                 best_name,
                 best_harness,
-                "Seed baseline (1-shot)",
                 search_rows,
                 validation_rows,
             )
@@ -1077,9 +982,8 @@ class AutoHarnessGenerator:
         # Generations 1..N: Meta-Harness Inspect -> Propose -> Validate -> Score -> Keep Best
         for gen in range(1, generations + 1):
             cand_name = f"gen{gen:02d}_candidate"
-            goal = goals[(gen - 1) % len(goals)]
             print(
-                f"\nGenerating {cand_name} (parent={best_name}, goal: {goal[:70]}...)"
+                f"\nGenerating {cand_name} (parent={best_name})"
             )
 
             cand_harness, cand_path = self.generate(
@@ -1087,11 +991,11 @@ class AutoHarnessGenerator:
                 parent_name=best_name,
                 parent_code=best_path.read_text(encoding="utf-8"),
                 failure_summary=best_failures,
-                improvement_goal=goal,
+                improvement_goal=improvement_goal,
             )
             cand_score, validation_score, overall_score, cand_out_tok, cand_failures = (
                 score_harness(
-                    gen, cand_name, cand_harness, goal, search_rows, validation_rows
+                    gen, cand_name, cand_harness, search_rows, validation_rows
                 )
             )
             print(

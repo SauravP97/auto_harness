@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/19",
+  "libs": [
+    "glob",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Zips all files (not including subdirectories) located in the specified directory and returns the path to the created zip file.\nNote that: Notes: The zip name is always 'files.zip'\nThe function should raise the exception for: FileNotFoundError: if the specified directory does not exist\nThe function should output with:\n    str: The path to the generated zip file. Returns None if the directory does not contain any files.\nYou should write self-contained code starting with:\n```\nimport os\nimport glob\nimport zipfile\ndef task_func(directory):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport glob\nimport zipfile\n\ndef task_func(directory):\n    \"\"\"\n    Zips all files (not including subdirectories) located in the specified directory \n    and returns the path to the created zip file.\n\n    Parameters:\n    directory (str): The path to the directory containing files to zip.\n\n    Returns:\n    str | None: The path to the generated zip file ('files.zip'). \n                Returns None if the directory does not contain any files.\n\n    Raises:\n    FileNotFoundError: If the specified directory does not exist.\n    \"\"\"\n    if not os.path.exists(directory):\n        raise FileNotFoundError(f\"The specified directory does not exist: {directory}\")\n    \n    if not os.path.isdir(directory):\n        raise FileNotFoundError(f\"The specified path is not a directory: {directory}\")\n\n    # Find all items directly in the directory (non-recursive)\n    pattern = os.path.join(directory, '*')\n    all_items = glob.glob(pattern)\n\n    # Filter to include only files (exclude subdirectories)\n    files_to_zip = [item for item in all_items if os.path.isfile(item)]\n\n    if not files_to_zip:\n        return None\n\n    zip_filename = 'files.zip'\n    zip_path = os.path.join(directory, zip_filename)\n\n    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for file_path in files_to_zip:\n            # Avoid zipping the zip file itself if it happens to be present\n            if os.path.abspath(file_path) == os.path.abspath(zip_path):\n                continue\n            arcname = os.path.basename(file_path)\n            zipf.write(file_path, arcname=arcname)\n\n    # If all_files only contained the zip itself or no files were actually written\n    if not os.path.exists(zip_path) or zipfile.ZipFile(zip_path).namelist() == []:\n        if os.path.exists(zip_path):\n            os.remove(zip_path)\n        return None\n\n    return zip_path",
+  "turns_used": 3,
+  "latency_sec": 7.66,
+  "api_calls": 3,
+  "prompt_tokens": 1767,
+  "output_tokens": 1428,
+  "error_history": []
+}

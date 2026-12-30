@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().wait()' id='4466290576'>,\n-  <MagicMock name='Popen().wait()' id='4466290576'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from list of files as subprocesses at the same time.\n\n    Parameters:\n    file_list (list): A list of file paths (strings) or command argument lists to be executed as subprocesses.\n\n    Returns:\n    list: The exit codes of the subprocesses.\n    \"\"\"\n    processes = []\n    \n    # Start all subprocesses concurrently\n    for item in file_list:\n        # If item is already a list/tuple, pass it directly; otherwise assume it's a path string or wrap it.\n        if isinstance(item, (list, tuple)):\n            cmd = item\n        else:\n            cmd = [item]\n        p = subprocess.Popen(cmd)\n        processes.append(p)\n        \n    exit_codes = []\n    \n    # Wait for all processes to complete and collect their return codes\n    for p in processes:\n        exit_codes.append(p.wait())\n        \n    return exit_codes",
+  "turns_used": 3,
+  "latency_sec": 7.07,
+  "api_calls": 3,
+  "prompt_tokens": 1947,
+  "output_tokens": 1173,
+  "error_history": [
+    "[verify_draft]                ~~~~~~~~~~^\n            args, executable_list,\n            ^^^^^^^^^^^^^^^^^^^^^^\n    ...<6 lines>...\n            process_group, gid, gids, uid, umask,\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            preexec_fn, _USE_VFORK)\n            ^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: expected str, bytes or os.PathLike object, not list\n\u001b[0m"
+  ]
+}

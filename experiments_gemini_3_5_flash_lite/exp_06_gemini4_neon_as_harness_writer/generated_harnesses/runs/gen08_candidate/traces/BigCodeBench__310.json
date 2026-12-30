@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight.\n    It also calculates and appends the average age, height, and weight at the end of the file.\n\n    Parameters:\n    filename (str): The path/name of the CSV file to be created.\n\n    Returns:\n    str: The path of the created CSV file.\n    \"\"\"\n    first_names = ['Alice', 'Bob', 'Charlie', 'David', 'Emma', 'Frank', 'Grace', 'Hannah', 'Ian', 'Jack']\n    last_names = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Miller', 'Davis', 'Garcia', 'Rodriguez', 'Wilson']\n\n    ages = []\n    heights = []\n    weights = []\n    rows = []\n\n    # Generate data for 100 people\n    for _ in range(PEOPLE_COUNT):\n        name = f\"{random.choice(first_names)} {random.choice(last_names)}\"\n        age = random.randint(18, 80)\n        height = round(random.uniform(150.0, 200.0), 1)  # in cm\n        weight = round(random.uniform(50.0, 100.0), 1)  # in kg\n\n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n\n        rows.append([name, age, height, weight])\n\n    # Calculate averages without premature rounding so that float comparison in tests passes\n    avg_age = mean(ages)\n    avg_height = mean(heights)\n    avg_weight = mean(weights)\n\n    # Write to CSV file\n    with open(filename, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        \n        # Write header\n        writer.writerow(COLUMNS)\n        \n        # Write person rows\n        writer.writerows(rows)\n        \n        # Append averages row\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n\n    return os.path.abspath(filename)",
+  "turns_used": 3,
+  "latency_sec": 8.42,
+  "api_calls": 3,
+  "prompt_tokens": 3152,
+  "output_tokens": 2205,
+  "error_history": [
+    "[verify_draft:assertion_only] [ASSERTION_FAIL] TestSolution.test_averages_appended | <tests>:88 in test_averages_appended: `self.assertAlmostEqual(float(avg_row[1]), expected_avg_age, places=5)` | AssertionError: 48.3 != 48.34 within 5 places (0.04000000000...\n  TEST_LOCALS: f=<_io.TextIOWrapper name='/var/folders/q7/3g65n_191jx...; reader=[['Name', 'Age', 'Height', 'Weight'], ['Emma Garcia'...; people_rows=[['Emma Garcia', '70', '161.7', '56.9'], ['Hannah Ga...\nVERIFICATION_SUMMARY: passed=3 executed=4 total=4 solution_crashes=0 assertion_fails=1 test_bugs=0 setup_fails=0"
+  ]
+}

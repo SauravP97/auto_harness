@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/147",
+  "libs": [
+    "threading",
+    "socket",
+    "ipaddress"
+  ],
+  "instruction_prompt": "Scans a specified IP address range and checks if a specified port is open on each IP. The function returns a dictionary with IP addresses as keys and a boolean indicating the port's status (True if open, False otherwise).\nThe function should output with:\n    dict: A dictionary mapping IP addresses to their port status (True if open).\nYou should write self-contained code starting with:\n```\nimport socket\nfrom ipaddress import IPv4Network\nfrom threading import Thread\ndef task_func(ip_range, port):\n```",
+  "passed": false,
+  "grader_error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpovk642hn/check.py\", line 65, in test_open_port\n    self.assertTrue(any(result.values()), \"At least one port should be open for the test range.\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : At least one port should be open for the test range.\n\n----------------------------------------------------------------------\nRan 5 tests in 1.022s\n\nFAILED (failures=2)",
+  "final_solution": "import socket\nfrom ipaddress import IPv4Network\nfrom threading import Thread\n\ndef task_func(ip_range, port):\n    \"\"\"\n    Scans a specified IP address range and checks if a specified port is open on each IP.\n    \n    Parameters:\n    - ip_range (str): A string representation of an IPv4 network (e.g., \"192.168.1.0/29\").\n    - port (int): The port number to check.\n    \n    Returns:\n    - dict: A dictionary mapping IP addresses (str) to their port status (True if open, False otherwise).\n    \"\"\"\n    results = {}\n\n    def check_port(ip):\n        ip_str = str(ip)\n        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n        sock.settimeout(1.0)\n        try:\n            result = sock.connect_ex((ip_str, port))\n            if result == 0:\n                results[ip_str] = True\n            else:\n                results[ip_str] = False\n        except Exception:\n            results[ip_str] = False\n        finally:\n            sock.close()\n\n    threads = []\n    try:\n        network = IPv4Network(ip_range, strict=False)\n    except ValueError:\n        return {}\n\n    for ip in network.hosts():\n        t = Thread(target=check_port, args=(ip,))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return results",
+  "turns_used": 1,
+  "latency_sec": 1.91,
+  "api_calls": 1,
+  "prompt_tokens": 146,
+  "output_tokens": 369,
+  "error_history": []
+}

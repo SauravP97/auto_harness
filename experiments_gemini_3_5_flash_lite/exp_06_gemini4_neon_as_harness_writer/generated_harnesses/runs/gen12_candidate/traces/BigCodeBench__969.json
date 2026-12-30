@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/969",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Computes the MinMax-normalized cumulative sum for each numeric column in the given DataFrame.\nThe function should raise the exception for: TypeError: If the DataFrame contains non-numeric data types. ValueError: If the DataFrame is empty or contains NaN values.\nThe function should output with:\n    pd.DataFrame: A DataFrame where each column contains the normalized cumulative sum of the\n    respective column in the input DataFrame, retaining the original column names.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nimport pandas as pd\ndef task_func(df: pd.DataFrame) -> pd.DataFrame:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nimport pandas as pd\n\ndef task_func(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"\n    Computes the MinMax-normalized cumulative sum for each numeric column in the given DataFrame.\n\n    Parameters:\n    df (pd.DataFrame): The input pandas DataFrame containing numeric data.\n\n    Returns:\n    pd.DataFrame: A DataFrame where each column contains the normalized cumulative sum of the\n                  respective column in the input DataFrame, retaining the original column names.\n\n    Raises:\n    TypeError: If the DataFrame contains non-numeric data types.\n    ValueError: If the DataFrame is empty or contains NaN values.\n    \"\"\"\n    if not isinstance(df, pd.DataFrame):\n        raise TypeError(\"Input must be a pandas DataFrame.\")\n    \n    if df.empty:\n        raise ValueError(\"DataFrame is empty.\")\n        \n    if df.isna().any().any():\n        raise ValueError(\"DataFrame contains NaN values.\")\n        \n    # Check if all columns are numeric\n    non_numeric_cols = df.select_dtypes(exclude=[np.number]).columns\n    if len(non_numeric_cols) > 0:\n        raise TypeError(f\"DataFrame contains non-numeric data types in columns: {list(non_numeric_cols)}\")\n        \n    # Compute cumulative sum\n    cumsum_df = df.cumsum()\n    \n    # Apply MinMax normalization per column\n    scaler = MinMaxScaler()\n    normalized_array = scaler.fit_transform(cumsum_df)\n    \n    # Reconstruct DataFrame retaining original column names and index\n    normalized_df = pd.DataFrame(normalized_array, index=df.index, columns=df.columns)\n    \n    return normalized_df",
+  "turns_used": 3,
+  "latency_sec": 9.67,
+  "api_calls": 3,
+  "prompt_tokens": 1777,
+  "output_tokens": 1223,
+  "error_history": []
+}

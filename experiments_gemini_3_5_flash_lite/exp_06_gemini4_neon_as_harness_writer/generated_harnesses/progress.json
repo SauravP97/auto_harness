@@ -1,0 +1,122 @@
+[
+  {
+    "generation": 0,
+    "candidate_name": "gen00_seed",
+    "class_name": "OneShotHarness",
+    "score": 0.31666666666666665,
+    "avg_api_calls": 1.0,
+    "avg_output_tokens": 569.4,
+    "dev_score": 0.3,
+    "validation_score": 0.325
+  },
+  {
+    "generation": 1,
+    "candidate_name": "gen01_candidate",
+    "class_name": "VerificationRepairHarness",
+    "score": 0.35833333333333334,
+    "avg_api_calls": 2.85,
+    "avg_output_tokens": 1291.2,
+    "dev_score": 0.325,
+    "validation_score": 0.375
+  },
+  {
+    "generation": 2,
+    "candidate_name": "gen02_candidate",
+    "class_name": "StdlibVerificationRepairHarness",
+    "score": 0.3416666666666666,
+    "avg_api_calls": 2.92,
+    "avg_output_tokens": 1887.6,
+    "dev_score": 0.375,
+    "validation_score": 0.325
+  },
+  {
+    "generation": 3,
+    "candidate_name": "gen03_candidate",
+    "class_name": "GatedVerificationRepairHarness",
+    "score": 0.35000000000000003,
+    "avg_api_calls": 2.15,
+    "avg_output_tokens": 1347.7,
+    "dev_score": 0.3,
+    "validation_score": 0.375
+  },
+  {
+    "generation": 4,
+    "candidate_name": "gen04_candidate",
+    "class_name": "CompactDiagnosticVerificationHarness",
+    "score": 0.3499999999999999,
+    "avg_api_calls": 2.33,
+    "avg_output_tokens": 1385.1,
+    "dev_score": 0.35,
+    "validation_score": 0.35
+  },
+  {
+    "generation": 5,
+    "candidate_name": "gen05_candidate",
+    "class_name": "SpecDecomposedVerificationHarness",
+    "score": 0.31666666666666665,
+    "avg_api_calls": 2.35,
+    "avg_output_tokens": 1583.5,
+    "dev_score": 0.35,
+    "validation_score": 0.3
+  },
+  {
+    "generation": 6,
+    "candidate_name": "gen06_candidate",
+    "class_name": "WhiteBoxVerificationHarness",
+    "score": 0.35833333333333334,
+    "avg_api_calls": 2.23,
+    "avg_output_tokens": 1378.0,
+    "dev_score": 0.325,
+    "validation_score": 0.375
+  },
+  {
+    "generation": 7,
+    "candidate_name": "gen07_candidate",
+    "class_name": "FalsificationVerificationHarness",
+    "score": 0.3666666666666667,
+    "avg_api_calls": 3.02,
+    "avg_output_tokens": 1326.7,
+    "dev_score": 0.35,
+    "validation_score": 0.375
+  },
+  {
+    "generation": 8,
+    "candidate_name": "gen08_candidate",
+    "class_name": "AdversarialExecutionAuditHarness",
+    "score": 0.35833333333333334,
+    "avg_api_calls": 3.17,
+    "avg_output_tokens": 1874.0,
+    "dev_score": 0.375,
+    "validation_score": 0.35
+  },
+  {
+    "generation": 9,
+    "candidate_name": "gen09_candidate",
+    "class_name": "DifferentialVerificationHarness",
+    "score": 0.35833333333333334,
+    "avg_api_calls": 3.67,
+    "avg_output_tokens": 2065.2,
+    "dev_score": 0.325,
+    "validation_score": 0.375
+  },
+  {
+    "generation": 10,
+    "candidate_name": "gen10_candidate",
+    "class_name": "SpecContractHarness",
+    "score": 0.3166666666666667,
+    "avg_api_calls": 3.02,
+    "avg_output_tokens": 1771.8,
+    "dev_score": 0.4,
+    "validation_score": 0.275
+  },
+  {
+    "generation": 11,
+    "candidate_name": "gen11_candidate",
+    "class_name": "StaticAuditVerificationHarness",
+    "score": 0.325,
+    "avg_api_calls": 3.02,
+    "avg_output_tokens": 1384.4,
+    "dev_score": 0.325,
+    "validation_score": 0.325
+  }
+]

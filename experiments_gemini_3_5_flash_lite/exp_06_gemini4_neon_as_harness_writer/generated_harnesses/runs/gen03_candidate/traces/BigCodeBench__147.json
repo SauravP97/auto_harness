@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/147",
+  "libs": [
+    "threading",
+    "socket",
+    "ipaddress"
+  ],
+  "instruction_prompt": "Scans a specified IP address range and checks if a specified port is open on each IP. The function returns a dictionary with IP addresses as keys and a boolean indicating the port's status (True if open, False otherwise).\nThe function should output with:\n    dict: A dictionary mapping IP addresses to their port status (True if open).\nYou should write self-contained code starting with:\n```\nimport socket\nfrom ipaddress import IPv4Network\nfrom threading import Thread\ndef task_func(ip_range, port):\n```",
+  "passed": false,
+  "grader_error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6nj3ozzl/check.py\", line 63, in test_open_port\n    self.assertTrue(any(result.values()), \"At least one port should be open for the test range.\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : At least one port should be open for the test range.\n\n----------------------------------------------------------------------\nRan 5 tests in 1.027s\n\nFAILED (failures=1)",
+  "final_solution": "import socket\nfrom ipaddress import IPv4Network\nfrom threading import Thread\n\ndef task_func(ip_range, port):\n    \"\"\"\n    Scans a specified IP address range and checks if a specified port is open on each IP.\n    The function returns a dictionary with IP addresses as keys and a boolean indicating\n    the port's status (True if open, False otherwise).\n\n    Parameters:\n    - ip_range (str): A string representing the IPv4 network range (e.g., \"192.168.1.0/29\").\n    - port (int): The port number to check.\n\n    Returns:\n    - dict: A dictionary mapping IP addresses (as strings) to their port status (True if open).\n    \"\"\"\n    results = {}\n    threads = []\n\n    def check_port(ip, port, timeout=1.0):\n        try:\n            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:\n                sock.settimeout(timeout)\n                result = sock.connect_ex((ip, port))\n                # connect_ex returns 0 if the connection was successful\n                results[ip] = (result == 0)\n        except Exception:\n            results[ip] = False\n\n    # Parse the network range\n    network = IPv4Network(ip_range, strict=False)\n\n    # Spawn a thread for each IP address in the network range\n    for ip_obj in network:\n        ip_str = str(ip_obj)\n        thread = Thread(target=check_port, args=(ip_str, port))\n        threads.append(thread)\n        thread.start()\n\n    # Wait for all threads to complete\n    for thread in threads:\n        thread.join()\n\n    return results",
+  "turns_used": 3,
+  "latency_sec": 7.19,
+  "api_calls": 3,
+  "prompt_tokens": 2516,
+  "output_tokens": 1073,
+  "error_history": [
+    "[verify_draft:assertion_only] raise AssertionError(_summary + \"\\n\" + \"\\n\".join(_failures))\nAssertionError: VERIFICATION_SUMMARY: passed=2 executed=3 total=3 solution_crashes=0 assertion_fails=1 test_bugs=0 setup_fails=0\n--- ASSERTION_FAIL: test_task_func_basic_and_types ---\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmptc1otbt3/check.py\", line 147, in <module>\n    _target()\n    ~~~~~~~^^\n  File \"<tests>\", line 21, in test_task_func_basic_and_types\nAssertionError"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().wait()' id='4426575760'>,\n-  <MagicMock name='Popen().wait()' id='4426575760'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from list of files as subprocesses at the same time concurrently.\n\n    Parameters:\n    - file_list (list): A list of file paths/commands to execute as subprocesses.\n\n    Returns:\n    - list: The exit codes of the subprocesses corresponding to the input order.\n    \"\"\"\n    if not file_list:\n        return []\n\n    exit_codes = [None] * len(file_list)\n\n    def run_process(index, file_path):\n        try:\n            process = subprocess.Popen([file_path])\n            exit_codes[index] = process.wait()\n        except Exception as e:\n            exit_codes[index] = 1\n\n    threads = []\n    for i, file_path in enumerate(file_list):\n        t = threading.Thread(target=run_process, args=(i, file_path))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 3,
+  "latency_sec": 6.37,
+  "api_calls": 3,
+  "prompt_tokens": 1675,
+  "output_tokens": 1357,
+  "error_history": [
+    "[t1:assert] AssertionError: Lists differ: [1] != [42]\n\nFirst differing element 0:\n1\n42\n\n- [1]\n+ [42]\n\nSUMMARY: passed=2 ran=4 crashes=0 asserts=2 bugs=0"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/969",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Computes the MinMax-normalized cumulative sum for each numeric column in the given DataFrame.\nThe function should raise the exception for: TypeError: If the DataFrame contains non-numeric data types. ValueError: If the DataFrame is empty or contains NaN values.\nThe function should output with:\n    pd.DataFrame: A DataFrame where each column contains the normalized cumulative sum of the\n    respective column in the input DataFrame, retaining the original column names.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nimport pandas as pd\ndef task_func(df: pd.DataFrame) -> pd.DataFrame:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nimport pandas as pd\n\ndef task_func(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"\n    Computes the MinMax-normalized cumulative sum for each numeric column in the given DataFrame.\n\n    Parameters:\n    df (pd.DataFrame): The input pandas DataFrame containing numeric data.\n\n    Returns:\n    pd.DataFrame: A DataFrame where each column contains the normalized cumulative sum of the\n    respective column in the input DataFrame, retaining the original column names.\n\n    Raises:\n    TypeError: If the DataFrame contains non-numeric data types.\n    ValueError: If the DataFrame is empty or contains NaN values.\n    \"\"\"\n    # Check if the DataFrame is empty\n    if df.empty:\n        raise ValueError(\"The DataFrame is empty.\")\n\n    # Check for NaN values\n    if df.isna().any().any():\n        raise ValueError(\"The DataFrame contains NaN values.\")\n\n    # Check for non-numeric data types\n    if not all(np.issubdtype(dtype, np.number) for dtype in df.dtypes):\n        raise TypeError(\"The DataFrame contains non-numeric data types.\")\n\n    # Compute the cumulative sum\n    cum_sum_df = df.cumsum()\n\n    # Apply MinMax normalization\n    scaler = MinMaxScaler()\n    normalized_array = scaler.fit_transform(cum_sum_df)\n\n    # Convert back to a DataFrame with original column names\n    normalized_df = pd.DataFrame(normalized_array, columns=df.columns, index=df.index)\n\n    return normalized_df",
+  "turns_used": 3,
+  "latency_sec": 9.32,
+  "api_calls": 3,
+  "prompt_tokens": 2923,
+  "output_tokens": 910,
+  "error_history": [
+    "[verify_draft:assertion_only] [ASSERTION_FAIL] TestSolution.test_constant_column | <tests>:51 in test_constant_column: `self.assertTrue(np.isnan(result['A']).all() or (result['A'] == 0.0).all())` | AssertionError: np.False_ is not true\n  TEST_LOCALS: df=DataFrame(shape=(3, 1), cols=['A'], dtypes={'A': 'int64'}); result=DataFrame(shape=(3, 1), cols=['A'], dtypes={'A': 'float64'})\nVERIFICATION_SUMMARY: passed=4 executed=5 total=5 solution_crashes=0 assertion_fails=1 test_bugs=0 setup_fails=0"
+  ]
+}

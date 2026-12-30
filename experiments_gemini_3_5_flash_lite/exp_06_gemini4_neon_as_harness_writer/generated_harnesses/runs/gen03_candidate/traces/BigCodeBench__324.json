@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().returncode' id='4421854816'>,\n-  <MagicMock name='Popen().returncode' id='4421854816'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from list of files as subprocesses at the same time.\n\n    Parameters:\n    - file_list (list of str): A list of file paths/commands to be executed as subprocesses.\n\n    Returns:\n    - list: The exit codes of the subprocesses.\n    \"\"\"\n    def run_process(file_path, results, index):\n        try:\n            # Using shell=True to handle various types of file paths or commands,\n            # or standard execution depending on OS.\n            process = subprocess.Popen(file_path, shell=True)\n            process.wait()\n            results[index] = process.returncode\n        except Exception:\n            # If the process fails to start or encounters an error, return a non-zero exit code\n            results[index] = -1\n\n    results = [None] * len(file_list)\n    threads = []\n\n    for index, file_path in enumerate(file_list):\n        thread = threading.Thread(target=run_process, args=(file_path, results, index))\n        threads.append(thread)\n        thread.start()\n\n    for thread in threads:\n        thread.join()\n\n    return results",
+  "turns_used": 2,
+  "latency_sec": 5.08,
+  "api_calls": 2,
+  "prompt_tokens": 688,
+  "output_tokens": 786,
+  "error_history": [
+    "[test_infra_error] AssertionError\n\n--- ASSERTION_FAIL: test_normal_valid_inputs ---\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp7wixezd0/check.py\", line 147, in <module>\n    _target()\n    ~~~~~~~^^\n  File \"<tests>\", line 44, in test_normal_valid_inputs\nAssertionError"
+  ]
+}

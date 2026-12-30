@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/777",
+  "libs": [
+    "zipfile",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Unzip all zip files in a directory whose name matches a certain pattern by splitting the filename the last time \"-\" occurs and using the prefix part of the filename as the directory to extract.\nThe function should output with:\n    list: A list of directories where the files were extracted.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nimport zipfile\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n```",
+  "passed": false,
+  "grader_error": "    mock_zipfile_class.assert_called_once_with(expected_zip_path, 'r')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 988, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'ZipFile' to be called once. Called 0 times.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import re\nimport os\nimport zipfile\n\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n    \"\"\"\n    Unzip all zip files in a directory whose name matches a certain pattern by \n    splitting the filename the last time \"-\" occurs and using the prefix part \n    of the filename as the directory to extract.\n\n    Parameters:\n    - directory (str): The path to the directory containing the zip files.\n    - pattern (str): Regex pattern to match the zip files and capture the prefix.\n\n    Returns:\n    - list: A list of directories where the files were extracted (absolute paths).\n    \"\"\"\n    extracted_dirs = []\n    \n    # Ensure the target directory exists\n    if not os.path.exists(directory):\n        return extracted_dirs\n\n    # Compile the regex pattern\n    regex = re.compile(pattern)\n\n    # Iterate over all files in the given directory\n    for filename in os.listdir(directory):\n        match = regex.match(filename)\n        if match:\n            # The prefix part matched by the first group\n            prefix = match.group(1)\n            \n            # Alternative approach to ensure splitting the filename the last time \"-\" occurs if needed,\n            # but the regex pattern defaults to handling this. Let's strictly follow the prompt's\n            # description: \"splitting the filename the last time '-' occurs and using the prefix\".\n            # If the pattern is default, match.group(1) captures this correctly. \n            # To be robust with the literal instruction \"splitting the filename the last time '-' occurs\":\n            name_part, _ = os.path.splitext(filename)\n            if '-' in name_part:\n                last_dash_idx = name_part.rfind('-')\n                prefix = name_part[:last_dash_idx]\n\n            zip_path = os.path.join(directory, filename)\n            extract_to_path = os.path.join(directory, prefix)\n\n            # Check if it's actually a file and a zip file\n            if os.path.isfile(zip_path) and zipfile.is_zipfile(zip_path):\n                os.makedirs(extract_to_path, exist_ok=True)\n                with zipfile.ZipFile(zip_path, 'r') as zip_ref:\n                    zip_ref.extractall(extract_to_path)\n                \n                # Append the absolute path of the extraction directory\n                extracted_dirs.append(os.path.abspath(extract_to_path))\n\n    return extracted_dirs",
+  "turns_used": 1,
+  "latency_sec": 2.92,
+  "api_calls": 1,
+  "prompt_tokens": 136,
+  "output_tokens": 581,
+  "error_history": []
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/777",
+  "libs": [
+    "zipfile",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Unzip all zip files in a directory whose name matches a certain pattern by splitting the filename the last time \"-\" occurs and using the prefix part of the filename as the directory to extract.\nThe function should output with:\n    list: A list of directories where the files were extracted.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nimport zipfile\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n```",
+  "passed": false,
+  "grader_error": "    mock_zipfile_class.assert_called_once_with(expected_zip_path, 'r')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 988, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'ZipFile' to be called once. Called 0 times.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (failures=4)",
+  "final_solution": "import re\nimport os\nimport zipfile\n\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n    \"\"\"\n    Unzip all zip files in a directory whose name matches a certain pattern by \n    splitting the filename the last time \"-\" occurs and using the prefix part \n    of the filename as the directory to extract.\n\n    Parameters:\n    - directory (str): The path to the directory containing zip files.\n    - pattern (str): Regex pattern to match zip filenames. Defaults to r'^(.*?)-\\d+\\.zip$'.\n\n    Returns:\n    - list: A list of directories where the files were extracted.\n    \"\"\"\n    extracted_dirs = []\n    \n    if not os.path.exists(directory) or not os.path.isdir(directory):\n        return extracted_dirs\n\n    compiled_pattern = re.compile(pattern)\n    \n    for filename in os.listdir(directory):\n        match = compiled_pattern.match(filename)\n        if match:\n            # Get the matched prefix part (or full match group)\n            prefix = match.group(1)\n            \n            # If the user pattern doesn't explicitly handle the last '-' split,\n            # ensure we split by the last occurrence of '-' as requested.\n            if '-' in prefix:\n                prefix = prefix.rsplit('-', 1)[0]\n                \n            zip_path = os.path.join(directory, filename)\n            extract_to = os.path.join(directory, prefix)\n            \n            if os.path.isfile(zip_path) and zipfile.is_zipfile(zip_path):\n                os.makedirs(extract_to, exist_ok=True)\n                with zipfile.ZipFile(zip_path, 'r') as zip_ref:\n                    zip_ref.extractall(extract_to)\n                extracted_dirs.append(extract_to)\n                \n    return extracted_dirs",
+  "turns_used": 3,
+  "latency_sec": 6.97,
+  "api_calls": 3,
+  "prompt_tokens": 2793,
+  "output_tokens": 1369,
+  "error_history": [
+    "[verify_draft:assertion_only] [ASSERTION_FAIL] TestTaskFunc.test_normal_matching_files | <tests>:37 in test_normal_matching_files: `self.assertIn(d, extracted_dirs)` | AssertionError: '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpmm_9_zzh/d...\n  TEST_LOCALS: extracted_dirs=['/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/t...; expected_dirs=['/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/t...; d='/var/folders/q7/3g65n_191jxgh71z8qlfr9th0...\nVERIFICATION_SUMMARY: passed=3 executed=4 total=4 solution_crashes=0 assertion_fails=1 test_bugs=0 setup_fails=0"
+  ]
+}

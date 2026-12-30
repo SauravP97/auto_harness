@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/906",
+  "libs": [
+    "re",
+    "shutil",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Archives all processed files from a source directory to a target directory. The function identifies processed files by the '_processed' suffix in the filename.\nThe function should output with:\n    str: The path to the created archive.\nYou should write self-contained code starting with:\n```\nimport zipfile\nimport os\nimport re\nimport shutil\ndef task_func(source_dir: str, target_dir: str, archive_name: str = 'archive.zip') -> str:\n```",
+  "passed": false,
+  "grader_error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '/private/var/folders/q7/3g65n_191jxgh71z8[57 chars].zip' != 'task_func_data_target/archive.zip'\n- /private/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpqsh0xync/task_func_data_target/archive.zip\n+ task_func_data_target/archive.zip\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=1)",
+  "final_solution": "import zipfile\nimport os\nimport re\nimport shutil\n\ndef task_func(source_dir: str, target_dir: str, archive_name: str = 'archive.zip') -> str:\n    \"\"\"\n    Archives all processed files from a source directory to a target directory. \n    The function identifies processed files by the '_processed' suffix in the filename \n    (before the file extension).\n\n    Parameters:\n    - source_dir (str): The directory containing the files to be searched and archived.\n    - target_dir (str): The directory where the archive will be saved.\n    - archive_name (str): The name of the zip archive file. Defaults to 'archive.zip'.\n\n    Returns:\n    - str: The absolute path to the created archive.\n    \"\"\"\n    # Ensure target directory exists\n    os.makedirs(target_dir, exist_ok=True)\n    \n    archive_path = os.path.join(target_dir, archive_name)\n    \n    # Pattern to identify files with '_processed' suffix before the extension\n    # e.g., file_processed.txt, data_processed.csv\n    processed_pattern = re.compile(r'_processed(\\.[^.]+)?$')\n\n    with zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for root, _, files in os.walk(source_dir):\n            for file in files:\n                # Check if the filename (excluding extension, or matched via regex) indicates a processed file\n                name_without_ext, _ = os.path.splitext(file)\n                if name_without_ext.endswith('_processed'):\n                    file_path = os.path.join(root, file)\n                    # Calculate arcname to maintain relative structure inside the zip, or just store the filename\n                    # Storing relative path from source_dir\n                    arcname = os.path.relpath(file_path, source_dir)\n                    zipf.write(file_path, arcname)\n\n    return os.path.abspath(archive_path)",
+  "turns_used": 2,
+  "latency_sec": 6.12,
+  "api_calls": 2,
+  "prompt_tokens": 766,
+  "output_tokens": 1452,
+  "error_history": []
+}

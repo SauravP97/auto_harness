@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/720",
+  "libs": [
+    "csv",
+    "datetime",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Create and delete a CSV file \"task_func_data/Output.txt\" with sensor data for temperature and humidity. The data is generated randomly, written in append mode, and the file is deleted after use.\nThe function should output with:\n    Returns the path to the CSV file \"task_func_data/Output.txt\" before deletion.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom datetime import datetime\ndef task_func():\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp856knwxd/check.py\", line 74, in test_file_existence\n    self.assertTrue(os.path.isfile(self.file_path))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=1, errors=8)",
+  "final_solution": "import os\nimport csv\nimport random\nfrom datetime import datetime\n\ndef task_func():\n    \"\"\"\n    Create and delete a CSV file \"task_func_data/Output.txt\" with sensor data for temperature and humidity. \n    The data is generated randomly, written in append mode, and the file is deleted after use.\n    \n    Returns:\n        str: The path to the CSV file \"task_func_data/Output.txt\" before deletion.\n    \"\"\"\n    directory = \"task_func_data\"\n    file_path = os.path.join(directory, \"Output.txt\")\n    \n    # Ensure the directory exists\n    os.makedirs(directory, exist_ok=True)\n    \n    # Generate some random sensor data\n    # Let's write a header if the file doesn't exist, and append a few rows of data\n    file_exists = os.path.exists(file_path)\n    \n    with open(file_path, mode='a', newline='') as csv_file:\n        writer = csv.writer(csv_file)\n        if not file_exists or os.path.getsize(file_path) == 0:\n            writer.writerow([\"Timestamp\", \"Temperature\", \"Humidity\"])\n        \n        # Generate random sensor readings\n        timestamp = datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")\n        temperature = round(random.uniform(15.0, 30.0), 2)\n        humidity = round(random.uniform(30.0, 90.0), 2)\n        \n        writer.writerow([timestamp, temperature, humidity])\n        \n    # Store the path to return before deletion\n    path_to_return = file_path\n    \n    # Delete the file after use\n    if os.path.exists(file_path):\n        os.remove(file_path)\n        \n    # Optionally remove the directory if empty\n    try:\n        os.rmdir(directory)\n    except OSError:\n        pass\n        \n    return path_to_return",
+  "turns_used": 2,
+  "latency_sec": 4.17,
+  "api_calls": 2,
+  "prompt_tokens": 779,
+  "output_tokens": 732,
+  "error_history": []
+}

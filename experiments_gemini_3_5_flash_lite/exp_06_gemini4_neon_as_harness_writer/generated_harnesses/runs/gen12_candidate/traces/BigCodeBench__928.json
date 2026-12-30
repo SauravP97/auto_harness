@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/928",
+  "libs": [
+    "collections",
+    "itertools",
+    "string"
+  ],
+  "instruction_prompt": "Create a dictionary containing all possible two-letter combinations of the lowercase English alphabets. The dictionary values represent the frequency of these two-letter combinations in the given word. If a combination does not appear in the word, its value will be 0.\nThe function should output with:\n    dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.\nYou should write self-contained code starting with:\n```\nfrom collections import Counter\nimport itertools\nimport string\ndef task_func(word: str) -> dict:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "from collections import Counter\nimport itertools\nimport string\n\ndef task_func(word: str) -> dict:\n    \"\"\"\n    Create a dictionary containing all possible two-letter combinations of the lowercase \n    English alphabets. The dictionary values represent the frequency of these two-letter \n    combinations in the given word (as overlapping consecutive substrings). \n    If a combination does not appear in the word, its value will be 0.\n    \"\"\"\n    # Generate all possible 2-letter combinations (ordered pairs / bigrams)\n    all_combos = [''.join(p) for p in itertools.product(string.ascii_lowercase, repeat=2)]\n    \n    # Count overlapping consecutive 2-letter substrings in the word\n    bigrams = [word[i:i+2] for i in range(len(word) - 1)]\n    counts = Counter(bigrams)\n    \n    # Construct the result dictionary with 0 default for missing combinations\n    return {combo: counts[combo] for combo in all_combos}",
+  "turns_used": 3,
+  "latency_sec": 6.82,
+  "api_calls": 3,
+  "prompt_tokens": 1270,
+  "output_tokens": 1226,
+  "error_history": []
+}

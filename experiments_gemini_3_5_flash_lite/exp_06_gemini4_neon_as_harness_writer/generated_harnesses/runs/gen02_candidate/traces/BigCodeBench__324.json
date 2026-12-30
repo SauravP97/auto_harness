@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "-1\n0\n\n- [-1, -1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\nimport sys\nimport os\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from list of files as subprocesses at the same time.\n\n    Parameters:\n    file_list (list of str): A list of file paths/commands to be executed as subprocesses.\n\n    Returns:\n    list: The exit codes of the subprocesses.\n    \"\"\"\n    if not file_list:\n        return []\n\n    exit_codes = [None] * len(file_list)\n\n    def run_process(index, file_path):\n        try:\n            cmd = file_path\n            # If the OS fails to execute the file directly (e.g. permission error or Windows), \n            # or if it's a .py file, run it with the python interpreter.\n            # On Linux/Unix, even with a shebang and +x, subprocess.run([file_path]) can sometimes \n            # result in permission/exec format issues depending on environment or shebang interpretation,\n            # so explicitly running via sys.executable when appropriate or fallback on OSError is robust.\n            if isinstance(cmd, str):\n                if file_path.endswith('.py') or not os.access(file_path, os.X_OK):\n                    cmd = [sys.executable, file_path]\n            \n            try:\n                result = subprocess.run(cmd, capture_output=True)\n                exit_codes[index] = result.returncode\n            except (OSError, PermissionError):\n                # Fallback to running via the current python interpreter if direct execution fails\n                if isinstance(cmd, str):\n                    fallback_cmd = [sys.executable, cmd]\n                else:\n                    fallback_cmd = [sys.executable] + cmd\n                result = subprocess.run(fallback_cmd, capture_output=True)\n                exit_codes[index] = result.returncode\n        except Exception:\n            exit_codes[index] = -1\n\n    threads = []\n    for i, file_path in enumerate(file_list):\n        t = threading.Thread(target=run_process, args=(i, file_path))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 4,
+  "latency_sec": 10.8,
+  "api_calls": 4,
+  "prompt_tokens": 4249,
+  "output_tokens": 2069,
+  "error_history": [
+    "[verify_draft] raise self.failureException(msg)\nAssertionError: Lists differ: [126, 126, 126] != [0, 0, 0]\n\nFirst differing element 0:\n126\n0\n\n- [126, 126, 126]\n+ [0, 0, 0]",
+    "[repair_verify_fail_call3] raise self.failureException(msg)\nAssertionError: Lists differ: [126, 126, 126] != [0, 0, 0]\n\nFirst differing element 0:\n126\n0\n\n- [126, 126, 126]\n+ [0, 0, 0]"
+  ]
+}

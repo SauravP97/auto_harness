@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/963",
+  "libs": [
+    "glob",
+    "pathlib",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Zip files with certain extensions from a source directory and save it as a zip file saved to a target directory.\nNote that: The valid extensions are: ['.txt', '.docx', '.xlsx', '.csv'].\nThe function should raise the exception for: OSError: If the source_directory does not exist.\nThe function should output with:\n    str: The full path to the created zip file in the format \"/path/to/target_directory/zip_name.zip\".\nYou should write self-contained code starting with:\n```\nimport os\nimport glob\nfrom pathlib import Path\nimport zipfile\ndef task_func(source_directory, target_directory, zip_name):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport glob\nfrom pathlib import Path\nimport zipfile\n\ndef task_func(source_directory: str, target_directory: str, zip_name: str) -> str:\n    \"\"\"\n    Zip files with certain extensions from a source directory and save it as a zip file in a target directory.\n\n    Valid extensions: ['.txt', '.docx', '.xlsx', '.csv']\n\n    Parameters:\n    - source_directory (str): The path to the directory containing files to be zipped.\n    - target_directory (str): The path to the directory where the zip file will be saved.\n    - zip_name (str): The name of the zip file (with or without the .zip extension).\n\n    Returns:\n    - str: The full path to the created zip file in the format \"/path/to/target_directory/zip_name.zip\".\n\n    Raises:\n    - OSError: If the source_directory does not exist.\n    \"\"\"\n    # Check if the source directory exists\n    if not os.path.exists(source_directory) or not os.path.isdir(source_directory):\n        raise OSError(f\"The source directory does not exist: {source_directory}\")\n\n    # Ensure target directory exists\n    os.makedirs(target_directory, exist_ok=True)\n\n    # Normalize zip_name to ensure it ends with '.zip'\n    if not zip_name.endswith('.zip'):\n        zip_filename = zip_name + '.zip'\n    else:\n        zip_filename = zip_name\n\n    target_zip_path = os.path.join(target_directory, zip_filename)\n\n    # Valid extensions\n    valid_extensions = ['.txt', '.docx', '.xlsx', '.csv']\n\n    # Create and write to the zip file\n    with zipfile.ZipFile(target_zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for ext in valid_extensions:\n            # Search for files with the valid extension recursively or flatly\n            # Using glob to find all files recursively matching the extension\n            search_pattern = os.path.join(source_directory, '**', f'*{ext}')\n            for file_path in glob.glob(search_pattern, recursive=True):\n                if os.path.isfile(file_path):\n                    # Calculate arcname to maintain relative structure inside the zip\n                    arcname = os.path.relpath(file_path, source_directory)\n                    zipf.write(file_path, arcname)\n\n    # Return the full path, normalizing path separators for consistency if needed\n    return os.path.abspath(target_zip_path)",
+  "turns_used": 2,
+  "latency_sec": 5.58,
+  "api_calls": 2,
+  "prompt_tokens": 850,
+  "output_tokens": 1271,
+  "error_history": []
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "-1\n0\n\n- [-1, -1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files as subprocesses at the same time (concurrently).\n\n    Parameters:\n    file_list (list of str or list of list): A list of file paths or command arguments to be executed as subprocesses.\n\n    Returns:\n    list: The exit codes of the subprocesses.\n    \"\"\"\n    exit_codes = [None] * len(file_list)\n\n    def run_process(index, file_path):\n        try:\n            if isinstance(file_path, list):\n                result = subprocess.run(file_path, capture_output=True)\n            else:\n                result = subprocess.run(file_path, shell=True, capture_output=True)\n            exit_codes[index] = result.returncode\n        except Exception:\n            exit_codes[index] = -1\n\n    threads = []\n    for i, file_path in enumerate(file_list):\n        t = threading.Thread(target=run_process, args=(i, file_path))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 3,
+  "latency_sec": 5.96,
+  "api_calls": 3,
+  "prompt_tokens": 2296,
+  "output_tokens": 1126,
+  "error_history": [
+    "[verify_draft:assertion_only] [ASSERTION_FAIL] TestSolution.test_exit_codes_accuracy | <tests>:44 in test_exit_codes_accuracy: `self.assertEqual(result, [0, 3])` | AssertionError: Lists differ: [127, 127] != [0, 3] First differing element 0: 127 0 - [127, 1...\n  TEST_LOCALS: f0=<tempfile._TemporaryFileWrapper object at 0x1076f7e00>; fname0='/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tm...; f3=<tempfile._TemporaryFileWrapper object at 0x1077ec690>; fname...\n[ASSERTION_FAIL] TestSolution.test_return_type_and_length | <tests>:24 in test_return_type_and_length: `self.assertEqual(result, [0, 0])` | AssertionError: Lists differ: [127, 127] != [0, 0] First differing element 0: 127 0 - [...\n  TEST_LOCALS: f=<tempfile._TemporaryFileWrapper object at 0x1077ed310>; fname='/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tm...; file_list=[['/Users/sauravprateek/Documents/Post Training - Kn...;...\nVERIFICATION_SUMMARY: passed=1 executed=3 total=3 solution_crashes=0 assertion_fails=2 test_bugs=0 setup_fails=0"
+  ]
+}

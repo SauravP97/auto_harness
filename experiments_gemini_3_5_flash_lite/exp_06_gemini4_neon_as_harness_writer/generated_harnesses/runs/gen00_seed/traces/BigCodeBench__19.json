@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/19",
+  "libs": [
+    "glob",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Zips all files (not including subdirectories) located in the specified directory and returns the path to the created zip file.\nNote that: Notes: The zip name is always 'files.zip'\nThe function should raise the exception for: FileNotFoundError: if the specified directory does not exist\nThe function should output with:\n    str: The path to the generated zip file. Returns None if the directory does not contain any files.\nYou should write self-contained code starting with:\n```\nimport os\nimport glob\nimport zipfile\ndef task_func(directory):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport glob\nimport zipfile\n\ndef task_func(directory: str) -> str:\n    \"\"\"\n    Zips all files (not including subdirectories) located in the specified directory \n    and returns the path to the created zip file.\n\n    Parameters:\n    directory (str): The path to the directory containing files to zip.\n\n    Returns:\n    str: The path to the generated zip file ('files.zip'), or None if the directory \n         does not contain any files.\n\n    Raises:\n    FileNotFoundError: If the specified directory does not exist.\n    \"\"\"\n    if not os.path.exists(directory):\n        raise FileNotFoundError(f\"The directory '{directory}' does not exist.\")\n\n    # Find all files in the directory (excluding subdirectories)\n    search_path = os.path.join(directory, '*')\n    all_items = glob.glob(search_path)\n    files = [item for item in all_items if os.path.isfile(item)]\n\n    if not files:\n        return None\n\n    zip_path = os.path.join(directory, 'files.zip')\n\n    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for file in files:\n            # Add file to zip archive using just the filename\n            zipf.write(file, arcname=os.path.basename(file))\n\n    return zip_path",
+  "turns_used": 1,
+  "latency_sec": 2.19,
+  "api_calls": 1,
+  "prompt_tokens": 155,
+  "output_tokens": 330,
+  "error_history": []
+}

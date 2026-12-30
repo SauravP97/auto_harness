@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmprzy71283/check.py\", line 84, in test_file_content_rows\n    self.assertEqual(len(rows), 102)  # 100 people + 1 header + 1 averages\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nAssertionError: 103 != 102\n\n----------------------------------------------------------------------\nRan 5 tests in 0.008s\n\nFAILED (failures=1, errors=1)",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight.\n    It also calculates and appends the average age, height, and weight at the end of the file.\n\n    Parameters:\n    filename (str): The path/name of the CSV file to be created.\n\n    Returns:\n    str: The path of the created CSV file.\n    \"\"\"\n    first_names = ['Alice', 'Bob', 'Charlie', 'David', 'Emma', 'Frank', 'Grace', 'Hannah', 'Ian', 'Jack']\n    last_names = ['Smith', 'Johnson', 'Brown', 'Taylor', 'Miller', 'Davis', 'Wilson', 'Anderson', 'Thomas', 'Jackson']\n\n    ages = []\n    heights = []\n    weights = []\n    people_data = []\n\n    for _ in range(PEOPLE_COUNT):\n        name = f\"{random.choice(first_names)} {random.choice(last_names)}\"\n        age = random.randint(18, 80)\n        height = round(random.uniform(150.0, 200.0), 1)  # in cm\n        weight = round(random.uniform(50.0, 100.0), 1)   # in kg\n\n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n\n        people_data.append([name, age, height, weight])\n\n    avg_age = round(mean(ages), 1)\n    avg_height = round(mean(heights), 1)\n    avg_weight = round(mean(weights), 1)\n\n    with open(filename, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        \n        # Write header\n        writer.writerow(COLUMNS)\n        \n        # Write people data\n        writer.writerows(people_data)\n        \n        # Write blank row for separation (optional, but good practice)\n        writer.writerow([])\n        \n        # Write averages row\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n\n    return os.path.abspath(filename)",
+  "turns_used": 3,
+  "latency_sec": 7.39,
+  "api_calls": 3,
+  "prompt_tokens": 2799,
+  "output_tokens": 1437,
+  "error_history": [
+    "[verify_draft] Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp62nxqbr9/check.py\"\u001b[0m, line \u001b[35m8\u001b[0m, in \u001b[35m<module>\u001b[0m\n    \u001b[31mexec\u001b[0m\u001b[1;31m(compile(_test_src, \"<tests>\", \"exec\"), _ns)\u001b[0m\n    \u001b[31m~~~~\u001b[0m\u001b[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[0m\n  File \u001b[35m\"<tests>\"\u001b[0m, line \u001b[35m3\u001b[0m, in \u001b[35m<module>\u001b[0m\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module named 'pytest'\u001b[0m"
+  ]
+}

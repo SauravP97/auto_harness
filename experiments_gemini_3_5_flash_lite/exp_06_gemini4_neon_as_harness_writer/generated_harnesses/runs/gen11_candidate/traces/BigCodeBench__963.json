@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/963",
+  "libs": [
+    "glob",
+    "pathlib",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Zip files with certain extensions from a source directory and save it as a zip file saved to a target directory.\nNote that: The valid extensions are: ['.txt', '.docx', '.xlsx', '.csv'].\nThe function should raise the exception for: OSError: If the source_directory does not exist.\nThe function should output with:\n    str: The full path to the created zip file in the format \"/path/to/target_directory/zip_name.zip\".\nYou should write self-contained code starting with:\n```\nimport os\nimport glob\nfrom pathlib import Path\nimport zipfile\ndef task_func(source_directory, target_directory, zip_name):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport glob\nfrom pathlib import Path\nimport zipfile\n\ndef task_func(source_directory, target_directory, zip_name):\n    \"\"\"\n    Zip files with certain extensions from a source directory and save it as a zip file in a target directory.\n\n    Valid extensions: ['.txt', '.docx', '.xlsx', '.csv']\n\n    Parameters:\n    - source_directory (str): The path to the directory containing files to be zipped.\n    - target_directory (str): The path to the directory where the zip file will be saved.\n    - zip_name (str): The name of the zip file (with or without '.zip' extension).\n\n    Returns:\n    - str: The full path to the created zip file in the format \"/path/to/target_directory/zip_name.zip\".\n\n    Raises:\n    - OSError: If the source_directory does not exist.\n    \"\"\"\n    source_path = Path(source_directory)\n    if not source_path.exists() or not source_path.is_dir():\n        raise OSError(f\"The source directory '{source_directory}' does not exist.\")\n\n    target_path = Path(target_directory)\n    target_path.mkdir(parents=True, exist_ok=True)\n\n    if not zip_name.endswith('.zip'):\n        zip_filename = f\"{zip_name}.zip\"\n    else:\n        zip_filename = zip_name\n\n    zip_file_path = target_path / zip_filename\n\n    valid_extensions = ['.txt', '.docx', '.xlsx', '.csv']\n\n    with zipfile.ZipFile(zip_file_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for ext in valid_extensions:\n            # Using rglob to find files recursively, or glob for top-level. \n            # Typically, directory zipping can include recursive search. Let's use rglob.\n            for file_path in source_path.rglob(f\"*{ext}\"):\n                if file_path.is_file():\n                    # Calculate arcname relative to source_directory to preserve relative structure\n                    arcname = file_path.relative_to(source_path)\n                    zipf.write(file_path, arcname)\n\n    return str(zip_file_path.resolve())",
+  "turns_used": 3,
+  "latency_sec": 6.31,
+  "api_calls": 3,
+  "prompt_tokens": 3060,
+  "output_tokens": 1244,
+  "error_history": [
+    "[verify_draft:assertion_only] [ASSERTION_FAIL] TestTaskFunc.test_empty_source_directory | <tests>:55 in test_empty_source_directory: `self.assertEqual(result_path, expected_path)` | AssertionError: '/private/var/folders/q7/3g65n_191jxgh71z8q[39 chars].zip' ...\n  TEST_LOCALS: zip_name='empty.zip'; result_path='/private/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v...; expected_path='/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tm...\n[ASSERTION_FAIL] TestTaskFunc.test_valid_extensions_zipped | <tests>:31 in test_valid_extensions_zipped: `self.assertEqual(result_path, expected_path)` | AssertionError: '/private/var/folders/q7/3g65n_191jxgh71z8q[41 chars].zip...\n  TEST_LOCALS: zip_name='archive.zip'; result_path='/private/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v...; expected_path='/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tm...\nVERIFICATION_SUMMARY: passed=1 executed=3 total=3 solution_crashes=0 assertion_fails=2 test_bugs=0 setup_fails=0"
+  ]
+}

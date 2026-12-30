@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/906",
+  "libs": [
+    "re",
+    "shutil",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Archives all processed files from a source directory to a target directory. The function identifies processed files by the '_processed' suffix in the filename.\nThe function should output with:\n    str: The path to the created archive.\nYou should write self-contained code starting with:\n```\nimport zipfile\nimport os\nimport re\nimport shutil\ndef task_func(source_dir: str, target_dir: str, archive_name: str = 'archive.zip') -> str:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import zipfile\nimport os\nimport re\nimport shutil\n\ndef task_func(source_dir: str, target_dir: str, archive_name: str = 'archive.zip') -> str:\n    \"\"\"\n    Archives all processed files from a source directory to a target directory. \n    The function identifies processed files by the '_processed' suffix in the filename \n    (before the file extension).\n\n    Parameters:\n    - source_dir (str): The directory containing the files to be archived.\n    - target_dir (str): The directory where the archive will be saved.\n    - archive_name (str): The name of the zip archive file. Defaults to 'archive.zip'.\n\n    Returns:\n    - str: The path to the created archive.\n    \"\"\"\n    # Ensure the target directory exists\n    os.makedirs(target_dir, exist_ok=True)\n    \n    archive_path = os.path.join(target_dir, archive_name)\n    \n    # Open the zip archive for writing\n    with zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        # Iterate over all files in the source directory\n        for filename in os.listdir(source_dir):\n            file_path = os.path.join(source_dir, filename)\n            \n            # Check if it is a file\n            if os.path.isfile(file_path):\n                # Separate filename and extension\n                name, ext = os.path.splitext(filename)\n                \n                # Check if the filename ends with '_processed'\n                if name.endswith('_processed'):\n                    # Add file to the zip archive, preserving just the filename inside the archive\n                    zipf.write(file_path, arcname=filename)\n                    \n    return archive_path",
+  "turns_used": 2,
+  "latency_sec": 5.02,
+  "api_calls": 2,
+  "prompt_tokens": 782,
+  "output_tokens": 1126,
+  "error_history": []
+}

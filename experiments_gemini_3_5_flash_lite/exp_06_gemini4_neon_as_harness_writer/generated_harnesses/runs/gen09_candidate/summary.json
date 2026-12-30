@@ -1,0 +1,125 @@
+{
+  "class_name": "DifferentialVerificationHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "passed": 13,
+  "total": 40,
+  "score": 0.35833333333333334,
+  "avg_api_calls": 3.67,
+  "avg_output_tokens": 2065.2,
+  "avg_latency_sec": 12.7,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/655",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpeufb4d8u/check.py\", line 94, in test_invalid_num_topics\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.023s\n\nFAILED (failures=1, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/720",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpq4al2qaj/check.py\", line 74, in test_file_existence\n    self.assertTrue(os.path.isfile(self.file_path))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (failures=1, errors=8)"
+    },
+    {
+      "task_id": "BigCodeBench/82",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp78wp4mdk/check.py\", line 167, in test_logout_route_redirects_to_login\n    self.assertIn('Logged in as: testuser', response.data.decode())\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Logged in as: testuser' not found in \"Hello, <MagicMock name='_get_user().username' id='4445335776'>! This is a protected page.\"\n\n----------------------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/310",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6c30ef83/check.py\", line 81, in test_file_content_rows\n    self.assertEqual(len(rows), 102)  # 100 people + 1 header + 1 averages\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nAssertionError: 103 != 102\n\n----------------------------------------------------------------------\nRan 5 tests in 0.007s\n\nFAILED (failures=1, errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/360",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nAssertionError: {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}} != {'A': {'mean': np.float64(20.0), 'std': np.float64(14.14[83 chars]51)}}\n- {'A': {'mean': 20.0, 'std': 10.0}, 'B': {'mean': 30.0, 'std': 10.0}}\n+ {'A': {'mean': np.float64(20.0), 'std': np.float64(14.142135623730951)},\n+  'B': {'mean': np.float64(30.0), 'std': np.float64(14.142135623730951)}}\n\n----------------------------------------------------------------------\nRan 6 test"
+    },
+    {
+      "task_id": "BigCodeBench/208",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpksr3g8v7/check.py\", line 84, in test_case_1\n    self.assertAlmostEqual(stats[key], expected_stats[key], places=5)\n                           ~~~~~^^^^^\nKeyError: '50%'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.022s\n\nFAILED (errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/424",
+      "error": "        [251, 246, 243],\n        [255, 254, 248],...\n DESIRED: array([[[247, 247, 244],\n        [247, 247, 244],\n        [247, 247, 244],...\n\n----------------------------------------------------------------------\nRan 5 tests in 0.058s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/553",
+      "error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.040s\n\nFAILED (errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/777",
+      "error": "    mock_zipfile_class.assert_called_once_with(expected_zip_path, 'r')\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 988, in assert_called_once_with\n    raise AssertionError(msg)\nAssertionError: Expected 'ZipFile' to be called once. Called 0 times.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFA"
+    },
+    {
+      "task_id": "BigCodeBench/1077",
+      "error": "    self.assertAlmostEqual(task_func(time_strings, \"Asia/Tokyo\"), 91.5)\n                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3iwskc0v/check.py\", line 26, in task_func\n    dt = datetime.fromisoformat(ts_str)\nValueError: Invalid isoformat string: '01/04/21 12:00:00.000'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.039s\n\nFAILED (errors=5)"
+    },
+    {
+      "task_id": "BigCodeBench/583",
+      "error": "    pem_lines = [line for line in _pem_lines(contents, pem_start, pem_end)]\n                                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/rsa/pem.py\", line 77, in _pem_lines\n    raise ValueError('No PEM start marker \"%r\" found' % pem_start)\nValueError: No PEM start marker \"b'-----BEGIN RSA PRIVATE KEY-----'\" found\n\n------------------------------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/227",
+      "error": "    matrix, fig = task_func([i for i in range(100)], 10, 10, 'audio.wav')\n                  ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpz_na4h6r/check.py\", line 32, in task_func\n    raise FileNotFoundError(f\"The specified audio file does not exist: {audio_file}\")\nFileNotFoundError: The specified audio file does not exist: audio.wav\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n"
+    },
+    {
+      "task_id": "BigCodeBench/1042",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "error": "-1\n0\n\n- [-1, -1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/964",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpr_950hwh/check.py\", line 166, in test_case_9\n    self.assertEqual(num_converted, 1)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 9 tests in 0.087s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/486",
+      "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/datetimes.py\", line 2727, in date_range\n    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8067, in pandas._libs.tslibs.offsets.to_offset\nTypeError: Argument 'freq' has incorrect type (expected str, got int)\n\n--------------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/461",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/528",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpzzhldfhx/check.py\", line 112, in test_case_3\n    self.assertIsNone(ax)\n    ~~~~~~~~~~~~~~~~~^^^^\nAssertionError: <Axes: title={'center': 'No Duplicate Rows Found'}> is not None\n\n----------------------------------------------------------------------\nRan 5 tests in 0.064s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/1129",
+      "error": "    file_path1 = task_func(json_str1, 'key5', save_dir=self.test_dir)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpz32_qe74/check.py\", line 42, in task_func\n    response.raise_for_status()  # Raise an error for bad status codes\n    ^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'MockResponse' object has no attribute 'raise_for_status'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.008s\n\nFAILED (errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/511",
+      "error": "        \"The number of pie slices does not match the number of data points.\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 0 != 5 : The number of pie slices does not match the number of data points.\n\n----------------------------------------------------------------------\nRan 7 tests in 0.030s\n\nFAILED (failures=6)"
+    },
+    {
+      "task_id": "BigCodeBench/1040",
+      "error": "TimeoutError: exceeded 20s"
+    },
+    {
+      "task_id": "BigCodeBench/637",
+      "error": "?     ^\n\n+ (5, 5)\n?     ^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.125s\n\nFAILED (failures=5)"
+    },
+    {
+      "task_id": "BigCodeBench/417",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpl4twzhys/check.py\", line 96, in test_model_weights\n    self.assertEqual(len(weights), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\nAssertionError: 4 != 2\n\n----------------------------------------------------------------------\nRan 9 tests in 10.314s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/492",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpwpkfud_p/check.py\", line 137, in test_case_7\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 7 tests in 0.056s\n\nFAILED (failures=7)"
+    },
+    {
+      "task_id": "BigCodeBench/988",
+      "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5ifvgkhr/check.py\", line 183, in test_multiple_predicates\n    result = task_func(str(self.test_dir), self.fields)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5ifvgkhr/check.py\", line 58, in task_func\n    raise ValueError(\"All predicates must be callable.\")\nValueError: All predicates must be callable.\n\n----------------------------------------------------------------------\nRan 12 tests in 0.041s\n\nFAILED (errors=9)"
+    },
+    {
+      "task_id": "BigCodeBench/147",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpnxz6_507/check.py\", line 69, in test_open_port\n    self.assertTrue(any(result.values()), \"At least one port should be open for the test range.\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : At least one port should be open for the test range.\n\n------------------------------------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/89",
+      "error": "    result = task_func(self.data, self.column, self.outlier_z_score)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8o4682xp/check.py\", line 34, in task_func\n    outlier_indices = data.index[outlier_mask]\n                      ^^^^^^^^^^\nAttributeError: 'numpy.ndarray' object has no attribute 'index'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.015s\n\nFAILED (errors=6)"
+    }
+  ],
+  "timestamp_utc": "2026-12-30T05:23:25.759481+00:00",
+  "dev_score": 0.325,
+  "validation_score": 0.375,
+  "generation": 9,
+  "candidate_name": "gen09_candidate"
+}

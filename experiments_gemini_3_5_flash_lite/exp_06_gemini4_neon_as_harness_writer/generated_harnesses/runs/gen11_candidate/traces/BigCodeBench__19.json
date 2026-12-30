@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/19",
+  "libs": [
+    "glob",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Zips all files (not including subdirectories) located in the specified directory and returns the path to the created zip file.\nNote that: Notes: The zip name is always 'files.zip'\nThe function should raise the exception for: FileNotFoundError: if the specified directory does not exist\nThe function should output with:\n    str: The path to the generated zip file. Returns None if the directory does not contain any files.\nYou should write self-contained code starting with:\n```\nimport os\nimport glob\nimport zipfile\ndef task_func(directory):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport glob\nimport zipfile\n\ndef task_func(directory):\n    \"\"\"\n    Zips all files (not including subdirectories) located in the specified directory and returns the path to the created zip file.\n\n    Notes:\n    - The zip name is always 'files.zip' (created inside the specified directory).\n    - Raises FileNotFoundError if the specified directory does not exist.\n    - Returns None if the directory does not contain any files.\n\n    Parameters:\n    - directory (str): The path to the directory containing files to zip.\n\n    Returns:\n    - str or None: The path to the generated zip file, or None if no files are found.\n    \"\"\"\n    if not os.path.exists(directory):\n        raise FileNotFoundError(f\"The specified directory does not exist: {directory}\")\n\n    if not os.path.isdir(directory):\n        raise FileNotFoundError(f\"The specified path is not a directory: {directory}\")\n\n    # Find all files (not including subdirectories) in the specified directory\n    # Using os.path.isfile ensures we only pick up actual files directly in the directory\n    search_path = os.path.join(directory, '*')\n    files = [f for f in glob.glob(search_path) if os.path.isfile(f)]\n\n    # If no files are found, return None\n    if not files:\n        return None\n\n    zip_path = os.path.join(directory, 'files.zip')\n\n    with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for file in files:\n            # Write each file to the zip archive using its base name\n            zipf.write(file, os.path.basename(file))\n\n    return zip_path",
+  "turns_used": 3,
+  "latency_sec": 5.03,
+  "api_calls": 3,
+  "prompt_tokens": 2042,
+  "output_tokens": 1082,
+  "error_history": []
+}

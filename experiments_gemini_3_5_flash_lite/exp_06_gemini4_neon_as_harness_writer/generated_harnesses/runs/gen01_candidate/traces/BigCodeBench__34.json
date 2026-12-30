@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/34",
+  "libs": [
+    "matplotlib",
+    "re",
+    "wordcloud"
+  ],
+  "instruction_prompt": "Create a word cloud from text after removing URLs and plot it.\nThe function should raise the exception for: ValueError(\"No words available to generate a word cloud after removing URLs.\"): If there are no words available to generate a word cloud after removing URLs.\nThe function should output with:\n    WordCloud object: The generated word cloud.\nYou should write self-contained code starting with:\n```\nimport re\nfrom wordcloud import WordCloud\nimport matplotlib.pyplot as plt\ndef task_func(text):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import re\nfrom wordcloud import WordCloud\nimport matplotlib.pyplot as plt\n\ndef task_func(text):\n    \"\"\"\n    Create a word cloud from text after removing URLs and plot it.\n\n    Parameters:\n    text (str): The input text containing words and potentially URLs.\n\n    Returns:\n    WordCloud: The generated word cloud object.\n\n    Raises:\n    ValueError: If there are no words available to generate a word cloud after removing URLs.\n    \"\"\"\n    # Define a regex pattern to match URLs\n    url_pattern = re.compile(r'https?://\\S+|www\\.\\S+')\n    \n    # Remove URLs from the text\n    clean_text = url_pattern.sub('', text)\n    \n    # Check if there are any words left (using whitespace/word boundaries)\n    # Strip whitespace to ensure we aren't just left with spaces/newlines\n    if not clean_text.strip():\n        raise ValueError(\"No words available to generate a word cloud after removing URLs.\")\n    \n    # Generate the word cloud\n    wordcloud = WordCloud(width=800, height=400, background_color='white').generate(clean_text)\n    \n    # Plot the word cloud\n    plt.figure(figsize=(10, 5))\n    plt.imshow(wordcloud, interpolation='bilinear')\n    plt.axis('off')\n    plt.show()\n    \n    return wordcloud",
+  "turns_used": 3,
+  "latency_sec": 6.49,
+  "api_calls": 3,
+  "prompt_tokens": 2072,
+  "output_tokens": 672,
+  "error_history": [
+    "[verify_draft] Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpawv5a575/check.py\"\u001b[0m, line \u001b[35m8\u001b[0m, in \u001b[35m<module>\u001b[0m\n    \u001b[31mexec\u001b[0m\u001b[1;31m(compile(_test_src, \"<tests>\", \"exec\"), _ns)\u001b[0m\n    \u001b[31m~~~~\u001b[0m\u001b[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[0m\n  File \u001b[35m\"<tests>\"\u001b[0m, line \u001b[35m1\u001b[0m, in \u001b[35m<module>\u001b[0m\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module named 'pytest'\u001b[0m"
+  ]
+}

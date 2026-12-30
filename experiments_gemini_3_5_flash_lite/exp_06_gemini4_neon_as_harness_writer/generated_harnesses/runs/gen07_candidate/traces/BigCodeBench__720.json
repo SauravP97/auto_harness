@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/720",
+  "libs": [
+    "csv",
+    "datetime",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Create and delete a CSV file \"task_func_data/Output.txt\" with sensor data for temperature and humidity. The data is generated randomly, written in append mode, and the file is deleted after use.\nThe function should output with:\n    Returns the path to the CSV file \"task_func_data/Output.txt\" before deletion.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom datetime import datetime\ndef task_func():\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpm33e28f3/check.py\", line 68, in test_file_existence\n    self.assertTrue(os.path.isfile(self.file_path))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (failures=1, errors=8)",
+  "final_solution": "import os\nimport csv\nimport random\nfrom datetime import datetime\n\ndef task_func():\n    \"\"\"\n    Create and delete a CSV file \"task_func_data/Output.txt\" with sensor data for temperature and humidity. \n    The data is generated randomly, written in append mode, and the file is deleted after use.\n    \n    Returns:\n        str: The path to the CSV file \"task_func_data/Output.txt\" before deletion.\n    \"\"\"\n    directory = \"task_func_data\"\n    file_path = os.path.join(directory, \"Output.txt\")\n    \n    # Ensure the directory exists\n    os.makedirs(directory, exist_ok=True)\n    \n    # Generate some random sensor data (e.g., 5 rows of timestamp, temperature, humidity)\n    # Writing in append mode as requested\n    with open(file_path, mode='a', newline='', encoding='utf-8') as file:\n        writer = csv.writer(file)\n        \n        # If the file is empty, we could optionally write a header, \n        # but let's just write data rows as per the requirement.\n        for _ in range(5):\n            timestamp = datetime.now().strftime(\"%Y-%m-%d %H:%M:%S\")\n            temperature = round(random.uniform(15.0, 35.0), 2)  # Random temp between 15 and 35 \u00b0C\n            humidity = round(random.uniform(30.0, 90.0), 2)     # Random humidity between 30% and 90%\n            writer.writerow([timestamp, temperature, humidity])\n            \n    # Perform the deletion after use\n    if os.path.exists(file_path):\n        os.remove(file_path)\n        \n    # Also clean up the directory if it's empty\n    try:\n        os.rmdir(directory)\n    except OSError:\n        pass  # Directory not empty or other issue, ignore\n        \n    return file_path",
+  "turns_used": 3,
+  "latency_sec": 7.27,
+  "api_calls": 3,
+  "prompt_tokens": 1941,
+  "output_tokens": 894,
+  "error_history": []
+}

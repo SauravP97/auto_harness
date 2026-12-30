@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/777",
+  "libs": [
+    "zipfile",
+    "re",
+    "os"
+  ],
+  "instruction_prompt": "Unzip all zip files in a directory whose name matches a certain pattern by splitting the filename the last time \"-\" occurs and using the prefix part of the filename as the directory to extract.\nThe function should output with:\n    list: A list of directories where the files were extracted.\nYou should write self-contained code starting with:\n```\nimport re\nimport os\nimport zipfile\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n```",
+  "passed": false,
+  "grader_error": "    task_func(test_dir)\n    ~~~~~~~~~^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmph5htlwv6/check.py\", line 19, in task_func\n    raise FileNotFoundError(f\"Directory not found: {directory}\")\nFileNotFoundError: Directory not found: /fake/test_zip_dir\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (errors=5)",
+  "final_solution": "import re\nimport os\nimport zipfile\n\ndef task_func(directory, pattern=r'^(.*?)-\\d+\\.zip$'):\n    \"\"\"\n    Unzip all zip files in a directory whose name matches a certain pattern by \n    splitting the filename the last time \"-\" occurs and using the prefix part \n    of the filename as the directory to extract.\n\n    Parameters:\n    - directory (str): The path to the directory containing the zip files.\n    - pattern (str): Regular expression pattern to match zip filenames and extract the prefix.\n\n    Returns:\n    - list: A list of directories where the files were extracted (absolute or relative paths).\n    \"\"\"\n    if not os.path.exists(directory):\n        raise FileNotFoundError(f\"Directory not found: {directory}\")\n    if not os.path.isdir(directory):\n        raise NotADirectoryError(f\"Path is not a directory: {directory}\")\n\n    extracted_directories = []\n    compiled_pattern = re.compile(pattern)\n\n    for filename in os.listdir(directory):\n        match = compiled_pattern.match(filename)\n        if match:\n            prefix = match.group(1)\n            zip_path = os.path.join(directory, filename)\n            \n            if os.path.isfile(zip_path) and zipfile.is_zipfile(zip_path):\n                extract_dir = os.path.join(directory, prefix)\n                os.makedirs(extract_dir, exist_ok=True)\n                \n                try:\n                    with zipfile.ZipFile(zip_path, 'r') as zip_ref:\n                        zip_ref.extractall(extract_dir)\n                    extracted_directories.append(extract_dir)\n                except (zipfile.BadZipFile, IOError):\n                    # Handle corrupted zip files or read errors gracefully\n                    pass\n\n    return extracted_directories",
+  "turns_used": 3,
+  "latency_sec": 6.88,
+  "api_calls": 3,
+  "prompt_tokens": 2708,
+  "output_tokens": 1579,
+  "error_history": [
+    "[verify_draft] getattr(_inst, _mname)()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"<tests>\", line 72, in test_nonexistent_directory_raises\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/case.py\", line 263, in __exit__\n    self._raiseFailure(\"{} not raised\".format(exc_name))\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/case.py\", line 200, in _raiseFailure\n    raise self.test_case.failureException(msg)\nAssertionError: (<class 'FileNotFoundError'>, <class 'NotADirectoryError'>, <class 'OSError'>) not raised"
+  ]
+}

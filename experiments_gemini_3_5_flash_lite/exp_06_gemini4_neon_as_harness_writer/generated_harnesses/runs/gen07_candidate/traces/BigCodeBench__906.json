@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/906",
+  "libs": [
+    "re",
+    "shutil",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Archives all processed files from a source directory to a target directory. The function identifies processed files by the '_processed' suffix in the filename.\nThe function should output with:\n    str: The path to the created archive.\nYou should write self-contained code starting with:\n```\nimport zipfile\nimport os\nimport re\nimport shutil\ndef task_func(source_dir: str, target_dir: str, archive_name: str = 'archive.zip') -> str:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import zipfile\nimport os\nimport re\nimport shutil\n\ndef task_func(source_dir: str, target_dir: str, archive_name: str = 'archive.zip') -> str:\n    \"\"\"\n    Archives all processed files from a source directory to a target directory. \n    The function identifies processed files by the '_processed' suffix in the filename.\n\n    Parameters:\n    - source_dir (str): The directory containing the files to be archived.\n    - target_dir (str): The directory where the archive will be created.\n    - archive_name (str): The name of the zip archive file. Defaults to 'archive.zip'.\n\n    Returns:\n    - str: The path to the created archive.\n    \"\"\"\n    if not os.path.exists(target_dir):\n        os.makedirs(target_dir, exist_ok=True)\n\n    archive_path = os.path.join(target_dir, archive_name)\n\n    with zipfile.ZipFile(archive_path, 'w', zipfile.ZIP_DEFLATED) as archive:\n        for root, _, files in os.walk(source_dir):\n            for file in files:\n                # Check if the file name (excluding extension) ends with '_processed'\n                name_without_ext, _ = os.path.splitext(file)\n                if name_without_ext.endswith('_processed'):\n                    file_path = os.path.join(root, file)\n                    # Calculate arcname to maintain relative path structure inside the zip, \n                    # or just archive the file name. Here we use relative path from source_dir.\n                    arcname = os.path.relpath(file_path, source_dir)\n                    archive.write(file_path, arcname)\n\n    return archive_path",
+  "turns_used": 3,
+  "latency_sec": 6.57,
+  "api_calls": 3,
+  "prompt_tokens": 1922,
+  "output_tokens": 1100,
+  "error_history": []
+}

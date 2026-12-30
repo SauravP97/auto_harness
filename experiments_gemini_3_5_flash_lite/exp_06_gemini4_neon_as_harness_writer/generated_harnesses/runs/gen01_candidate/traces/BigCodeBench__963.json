@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/963",
+  "libs": [
+    "glob",
+    "pathlib",
+    "zipfile",
+    "os"
+  ],
+  "instruction_prompt": "Zip files with certain extensions from a source directory and save it as a zip file saved to a target directory.\nNote that: The valid extensions are: ['.txt', '.docx', '.xlsx', '.csv'].\nThe function should raise the exception for: OSError: If the source_directory does not exist.\nThe function should output with:\n    str: The full path to the created zip file in the format \"/path/to/target_directory/zip_name.zip\".\nYou should write self-contained code starting with:\n```\nimport os\nimport glob\nfrom pathlib import Path\nimport zipfile\ndef task_func(source_directory, target_directory, zip_name):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport glob\nfrom pathlib import Path\nimport zipfile\n\ndef task_func(source_directory, target_directory, zip_name):\n    \"\"\"\n    Zip files with certain extensions from a source directory and save it as a zip file saved to a target directory.\n    \n    Valid extensions: ['.txt', '.docx', '.xlsx', '.csv']\n    \n    Parameters:\n    - source_directory (str or Path): The path to the directory containing files to be zipped.\n    - target_directory (str or Path): The path to the directory where the zip file will be saved.\n    - zip_name (str): The name of the zip file (with or without '.zip' extension).\n    \n    Returns:\n    - str: The full path to the created zip file in the format \"/path/to/target_directory/zip_name.zip\".\n    \n    Raises:\n    - OSError: If the source_directory does not exist.\n    \"\"\"\n    src_path = Path(source_directory)\n    if not src_path.exists() or not src_path.is_dir():\n        raise OSError(f\"The source directory does not exist: {source_directory}\")\n        \n    tgt_path = Path(target_directory)\n    tgt_path.mkdir(parents=True, exist_ok=True)\n    \n    if not zip_name.endswith('.zip'):\n        zip_filename = f\"{zip_name}.zip\"\n    else:\n        zip_filename = zip_name\n        \n    zip_filepath = tgt_path / zip_filename\n    \n    valid_extensions = ['.txt', '.docx', '.xlsx', '.csv']\n    \n    with zipfile.ZipFile(zip_filepath, 'w', zipfile.ZIP_DEFLATED) as zipf:\n        for ext in valid_extensions:\n            # Use glob to find files with valid extensions recursively or non-recursively.\n            # Here we search recursively to include subdirectories or just directly in source.\n            # Usually, source_directory zipping includes files in the directory. Let's use rglob for thoroughness.\n            for file_path in src_path.rglob(f\"*{ext}\"):\n                if file_path.is_file():\n                    # Calculate arcname to maintain relative path inside zip, \n                    # or just filename. Usually relative to source_directory is best.\n                    arcname = file_path.relative_to(src_path)\n                    zipf.write(file_path, arcname)\n                    \n    return str(zip_filepath.resolve())",
+  "turns_used": 3,
+  "latency_sec": 7.17,
+  "api_calls": 3,
+  "prompt_tokens": 2742,
+  "output_tokens": 1233,
+  "error_history": [
+    "[verify_draft] Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpt52_d2ln/check.py\"\u001b[0m, line \u001b[35m8\u001b[0m, in \u001b[35m<module>\u001b[0m\n    \u001b[31mexec\u001b[0m\u001b[1;31m(compile(_test_src, \"<tests>\", \"exec\"), _ns)\u001b[0m\n    \u001b[31m~~~~\u001b[0m\u001b[1;31m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\u001b[0m\n  File \u001b[35m\"<tests>\"\u001b[0m, line \u001b[35m5\u001b[0m, in \u001b[35m<module>\u001b[0m\n\u001b[1;35mModuleNotFoundError\u001b[0m: \u001b[35mNo module named 'pytest'\u001b[0m"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/147",
+  "libs": [
+    "threading",
+    "socket",
+    "ipaddress"
+  ],
+  "instruction_prompt": "Scans a specified IP address range and checks if a specified port is open on each IP. The function returns a dictionary with IP addresses as keys and a boolean indicating the port's status (True if open, False otherwise).\nThe function should output with:\n    dict: A dictionary mapping IP addresses to their port status (True if open).\nYou should write self-contained code starting with:\n```\nimport socket\nfrom ipaddress import IPv4Network\nfrom threading import Thread\ndef task_func(ip_range, port):\n```",
+  "passed": false,
+  "grader_error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpx1oanw9o/check.py\", line 60, in test_open_port\n    self.assertTrue(any(result.values()), \"At least one port should be open for the test range.\")\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true : At least one port should be open for the test range.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.554s\n\nFAILED (failures=1)",
+  "final_solution": "import socket\nfrom ipaddress import IPv4Network\nfrom threading import Thread\n\ndef task_func(ip_range, port):\n    \"\"\"\n    Scans a specified IP address range and checks if a specified port is open on each IP.\n    \n    Parameters:\n    - ip_range (str or IPv4Network): A string or IPv4Network representing an IPv4 network.\n    - port (int): The port number to check.\n    \n    Returns:\n    - dict: A dictionary mapping IP addresses (str) to their port status (True if open, False otherwise).\n    \"\"\"\n    results = {}\n    \n    def check_ip(ip_str):\n        try:\n            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:\n                sock.settimeout(0.5)\n                result = sock.connect_ex((ip_str, port))\n                results[ip_str] = (result == 0)\n        except Exception:\n            results[ip_str] = False\n\n    try:\n        network = IPv4Network(ip_range, strict=False)\n    except Exception:\n        return {}\n\n    threads = []\n    for ip in network:\n        ip_str = str(ip)\n        t = Thread(target=check_ip, args=(ip_str,))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return results",
+  "turns_used": 3,
+  "latency_sec": 10.46,
+  "api_calls": 3,
+  "prompt_tokens": 2174,
+  "output_tokens": 1732,
+  "error_history": [
+    "[t1:assert] return func(*newargs, **newkeywargs)\n  File \"<tests>\", line 32, in test_port_scanner_all_open\nAssertionError: False is not true\n[ASSERTION_FAIL] test_port_scanner_mixed_status (__tests__.TestTaskFunc.test_port_scanner_mixed_status)\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 1424, in patched\n    return func(*newargs, **newkeywargs)\n  File \"<tests>\", line 19, in test_port_scanner_mixed_status\nAssertionError: False is not true\nSUMMARY ran=3 passed=1 crashes=0 fails=2 test_bugs=0"
+  ]
+}

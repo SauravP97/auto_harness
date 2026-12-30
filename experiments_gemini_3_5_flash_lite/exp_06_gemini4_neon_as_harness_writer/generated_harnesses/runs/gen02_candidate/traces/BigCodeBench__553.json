@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/553",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "Generate a pandas DataFrame with random values based on lists 'a' and 'b', and plot it as a bar chart. List 'a' sets the DataFrame's row indices, while the length of list 'b' determines the number of columns using predefined names from the 'COLUMNS = ['A', 'B', 'C', 'D', 'E']' list. Data Structure: - Uses pandas DataFrame to structure the data.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plotted bar chart.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\ndef task_func(a, b):\n```",
+  "passed": false,
+  "grader_error": "    self._compute_plot_data()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/plotting/_matplotlib/core.py\", line 755, in _compute_plot_data\n    raise TypeError(\"no numeric data to plot\")\nTypeError: no numeric data to plot\n\n----------------------------------------------------------------------\nRan 5 tests in 0.036s\n\nFAILED (errors=3)",
+  "final_solution": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\n# Constants\nCOLUMNS = ['A', 'B', 'C', 'D', 'E']\n\ndef task_func(a, b):\n    \"\"\"\n    Generate a pandas DataFrame with random values based on lists 'a' and 'b', \n    and plot it as a bar chart. List 'a' sets the DataFrame's row indices, \n    while the length of list 'b' determines the number of columns using \n    predefined names from the 'COLUMNS' list.\n\n    Parameters:\n    - a (list): List of row indices.\n    - b (list): List whose length determines the number of columns (up to 5).\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plotted bar chart.\n    \"\"\"\n    if len(b) > len(COLUMNS):\n        raise ValueError(\"Length of 'b' exceeds the number of available columns.\")\n    \n    selected_columns = COLUMNS[:len(b)]\n    \n    # Generate random data with shape (len(a), len(b))\n    data = np.random.rand(len(a), len(b))\n    \n    # Create the pandas DataFrame\n    df = pd.DataFrame(data, index=a, columns=selected_columns)\n    \n    # Plot the DataFrame as a bar chart\n    ax = df.plot(kind='bar')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 8.81,
+  "api_calls": 3,
+  "prompt_tokens": 2713,
+  "output_tokens": 1249,
+  "error_history": [
+    "[verify_draft] getattr(_inst, _mname)()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"<tests>\", line 50, in test_task_func_invalid_b_length_raises\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/case.py\", line 263, in __exit__\n    self._raiseFailure(\"{} not raised\".format(exc_name))\n    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/case.py\", line 200, in _raiseFailure\n    raise self.test_case.failureException(msg)\nAssertionError: (<class 'IndexError'>, <class 'ValueError'>) not raised"
+  ]
+}
