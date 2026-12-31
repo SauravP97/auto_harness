@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/969",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Computes the MinMax-normalized cumulative sum for each numeric column in the given DataFrame.\nThe function should raise the exception for: TypeError: If the DataFrame contains non-numeric data types. ValueError: If the DataFrame is empty or contains NaN values.\nThe function should output with:\n    pd.DataFrame: A DataFrame where each column contains the normalized cumulative sum of the\n    respective column in the input DataFrame, retaining the original column names.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nimport pandas as pd\ndef task_func(df: pd.DataFrame) -> pd.DataFrame:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nimport pandas as pd\n\ndef task_func(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"\n    Computes the MinMax-normalized cumulative sum for each numeric column in the given DataFrame.\n    \n    Parameters:\n    df (pd.DataFrame): The input pandas DataFrame.\n    \n    Returns:\n    pd.DataFrame: A DataFrame where each column contains the normalized cumulative sum of the\n    respective column in the input DataFrame, retaining the original column names.\n    \n    Raises:\n    TypeError: If the DataFrame contains non-numeric data types.\n    ValueError: If the DataFrame is empty or contains NaN values.\n    \"\"\"\n    # Check if the DataFrame is empty\n    if df.empty or df.shape[0] == 0 or df.shape[1] == 0:\n        raise ValueError(\"The DataFrame is empty.\")\n    \n    # Check for NaN values\n    if df.isna().any().any():\n        raise ValueError(\"The DataFrame contains NaN values.\")\n    \n    # Check if all columns are numeric\n    for col in df.columns:\n        if not np.issubdtype(df[col].dtype, np.number):\n            raise TypeError(\"The DataFrame contains non-numeric data types.\")\n            \n    # Compute cumulative sum for each column\n    cum_sum_df = df.cumsum()\n    \n    # Apply MinMax normalization\n    scaler = MinMaxScaler()\n    normalized_array = scaler.fit_transform(cum_sum_df)\n    \n    # Return as a DataFrame retaining original column names and index\n    return pd.DataFrame(normalized_array, columns=df.columns, index=df.index)",
+  "turns_used": 2,
+  "latency_sec": 8.01,
+  "api_calls": 2,
+  "prompt_tokens": 1110,
+  "output_tokens": 1051,
+  "error_history": []
+}

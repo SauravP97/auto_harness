@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp15740h5i/check.py\", line 23, in task_func\n    df = pd.DataFrame(data)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 635, in __init__\n    raise ValueError(\"DataFrame constructor not properly called!\")\nValueError: DataFrame constructor not properly called!\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (errors=3)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (dict or pd.DataFrame): Input data containing monthly values. \n                                 If a dict, expected keys could be 'month' and 'value'.\n                                 If a DataFrame, expected columns 'month' and 'value'.\n                                 The year is implicitly derived or displayed in the title.\n                                 \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    if isinstance(data, dict):\n        df = pd.DataFrame(data)\n    elif isinstance(data, pd.DataFrame):\n        df = data.copy()\n    else:\n        df = pd.DataFrame(data)\n\n    fig, ax = plt.subplots()\n    \n    # Ensure correct columns exist\n    if 'month' in df.columns and 'value' in df.columns:\n        ax.bar(df['month'], df['value'])\n    \n    # Try to determine the year for the title if possible, else default to current or generic\n    year = datetime.now().year\n    if 'year' in df.columns and not df['year'].empty:\n        year = df['year'].iloc[0]\n        \n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 5.23,
+  "api_calls": 2,
+  "prompt_tokens": 923,
+  "output_tokens": 869,
+  "error_history": []
+}

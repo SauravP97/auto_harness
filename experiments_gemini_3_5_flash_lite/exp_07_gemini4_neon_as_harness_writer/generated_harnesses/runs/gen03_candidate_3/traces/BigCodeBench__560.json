@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp1qb5hqss/check.py\", line 19, in task_func\n    if 'year' in data.columns and not data['year'].empty:\n                 ^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'columns'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): A DataFrame containing at least 'month' and 'value' columns, \n                         and implicitly belonging to a single year.\n                         \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    year = \"yyyy\"\n    if 'year' in data.columns and not data['year'].empty:\n        year = str(data['year'].iloc[0])\n    elif 'month' in data.columns and not data['month'].empty:\n        try:\n            dt_series = pd.to_datetime(data['month'])\n            year = str(dt_series.dt.year.iloc[0])\n        except Exception:\n            pass\n    elif 'date' in data.columns and not data['date'].empty:\n        try:\n            year = str(pd.to_datetime(data['date']).dt.year.iloc[0])\n        except Exception:\n            pass\n\n    ax.bar(data['month'], data['value'])\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 8.36,
+  "api_calls": 3,
+  "prompt_tokens": 2292,
+  "output_tokens": 1389,
+  "error_history": [
+    "[verify_initial]     self.assertEqual(ax.get_title(), 'Monthly Data for 2023')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Monthly Data for yyyy' != 'Monthly Data for 2023'\n- Monthly Data for yyyy\n?                  ^^^^\n+ Monthly Data for 2023\n?                  ^^^^\n\n\nTEST_SUMMARY: ran=4 failed=2 errors=0"
+  ]
+}

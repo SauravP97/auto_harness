@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(6.800000000000001),\n-  np.float64(7.0),\n-  np.float64(7.2),\n-  np.float64(7.4),\n-  np.float64(7.6000000000000005)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.009s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided in a string format.\n\n    Parameters:\n    data (str): A string containing numeric values separated by whitespace, commas, or newlines.\n\n    Returns:\n    matplotlib.axes._axes.Axes: The Axes object of the created histogram.\n    \"\"\"\n    # Parse the string data into a numeric array\n    # Replace commas with spaces to handle comma-separated strings as well\n    cleaned_data = data.replace(',', ' ')\n    values = [float(x) for x in cleaned_data.split()]\n    \n    if not values:\n        raise ValueError(\"Data string contains no valid numeric values.\")\n        \n    data_array = np.array(values)\n    \n    # Calculate bins as specified: np.arange(data.min(), data.max()+2) - 0.5\n    bins = np.arange(data_array.min(), data_array.max() + 2) - 0.5\n    \n    # Create the figure and axis\n    fig, ax = plt.subplots()\n    \n    # Plot histogram\n    ax.hist(data_array, bins=bins)\n    \n    # Set labels and title\n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 4,
+  "latency_sec": 9.7,
+  "api_calls": 4,
+  "prompt_tokens": 3807,
+  "output_tokens": 1382,
+  "error_history": [
+    "[test_fail_c2] AttributeError: 'Axes' object has no attribute 'get_bins'. Did you mean: 'get_lines'?\n\n=== test_various_delimiters_and_edge_inputs (__main__.TestTaskFuncQA.test_various_delimiters_and_edge_inputs) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbsz6yr98/check.py\", line 69, in test_various_delimiters_and_edge_inputs\n    np.testing.assert_array_equal(ax_single.get_bins(), np.arange(5, 7) - 0.5)\n                                  ^^^^^^^^^^^^^^^^^^\n",
+    "[test_fail_c3] Missing top-level definition 'task_func'."
+  ]
+}

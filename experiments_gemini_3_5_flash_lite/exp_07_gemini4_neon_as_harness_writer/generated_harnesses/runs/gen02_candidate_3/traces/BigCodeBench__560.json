@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpwmwccoq1/check.py\", line 19, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'date' or 'month' (such as 'YYYY-MM') \n                         and 'value' columns.\n    \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n\n    year = \"yyyy\"\n    df = data.copy()\n    \n    if 'date' in df.columns:\n        df['date'] = pd.to_datetime(df['date'])\n        if not df.empty:\n            year = str(df['date'].dt.year.iloc[0])\n        df['month_num'] = df['date'].dt.month\n        monthly_data = df.groupby('month_num')['value'].sum().reindex(range(1, 13), fill_value=0)\n    elif 'month' in df.columns:\n        # Check if month contains year information like 'YYYY-MM'\n        sample_val = str(df['month'].iloc[0]) if not df.empty else \"\"\n        if len(sample_val) >= 4 and sample_val[:4].isdigit():\n            year = sample_val[:4]\n            # Try to convert to datetime to extract month number\n            temp_dt = pd.to_datetime(df['month'], errors='coerce')\n            if temp_dt.notna().any():\n                df['month_num'] = temp_dt.dt.month\n            else:\n                df['month_num'] = df['month'].astype(str).str.slice(5, 7).astype(int)\n        else:\n            df['month_num'] = pd.to_numeric(df['month'])\n            \n        monthly_data = df.groupby('month_num')['value'].sum().reindex(range(1, 13), fill_value=0)\n    elif 'year' in df.columns:\n        if not df.empty:\n            year = str(df['year'].iloc[0])\n        monthly_data = pd.Series(dtype=float).reindex(range(1, 13), fill_value=0)\n    else:\n        monthly_data = pd.Series(dtype=float).reindex(range(1, 13), fill_value=0)\n\n    months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']\n    \n    ax.bar(months, monthly_data.values if len(monthly_data) > 0 else [0]*12)\n    \n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 9.52,
+  "api_calls": 3,
+  "prompt_tokens": 2392,
+  "output_tokens": 1888,
+  "error_history": [
+    "[verify_initial]     self.assertEqual(ax.get_title(), 'Monthly Data for 2022')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Monthly Data for yyyy' != 'Monthly Data for 2022'\n- Monthly Data for yyyy\n?                  ^^^^\n+ Monthly Data for 2022\n?                  ^^^^\n\n\nTEST_SUMMARY: ran=3 failed=3 errors=0"
+  ]
+}

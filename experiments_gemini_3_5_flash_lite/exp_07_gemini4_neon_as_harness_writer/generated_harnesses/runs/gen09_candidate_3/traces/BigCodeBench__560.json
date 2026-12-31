@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpap06b09p/check.py\", line 17, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n\n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'date' and 'value' columns, \n                         where 'date' can be parsed as datetime objects or strings.\n\n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    # Ensure data is a copy to avoid SettingWithCopyWarning\n    df = data.copy()\n    \n    # Convert 'date' to datetime if it's not already\n    df['date'] = pd.to_datetime(df['date'])\n    \n    # Extract the year from the first date (assuming a single year as per description)\n    year = df['date'].dt.year.iloc[0]\n    \n    # Extract the month\n    df['month'] = df['date'].dt.month\n    \n    # Group by month and sum/mean the values (or just take them if already monthly)\n    monthly_data = df.groupby('month')['value'].sum().reset_index()\n    \n    # Create the plot\n    fig, ax = plt.subplots()\n    ax.bar(monthly_data['month'], monthly_data['value'])\n    \n    # Set labels and title\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 9.45,
+  "api_calls": 3,
+  "prompt_tokens": 1801,
+  "output_tokens": 1660,
+  "error_history": [
+    "[diff_test_c1] score=(0, -3, 2, 5) \n=== ERR test_single_year_data_aggregation (__main__.TestTaskFunc.test_single_year_data_aggregation) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpw8lg41gw/check.py\", line 83, in test_single_year_data_aggregation\n    ax = task_func(df)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpw8lg41gw/check.py\", line 35, in task_func\n    raise"
+  ]
+}

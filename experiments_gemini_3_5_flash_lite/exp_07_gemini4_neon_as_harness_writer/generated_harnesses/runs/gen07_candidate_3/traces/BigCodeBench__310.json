@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp1kpc_l0g/check.py\", line 78, in test_file_content_rows\n    self.assertEqual(len(rows), 102)  # 100 people + 1 header + 1 averages\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nAssertionError: 103 != 102\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=1, errors=1)",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. \n    It also calculates and appends the average age, height, and weight at the end of the file.\n\n    Parameters:\n    filename (str): The path where the CSV file should be saved.\n\n    Returns:\n    str: The path of the created CSV file.\n    \"\"\"\n    first_names = [\"Alice\", \"Bob\", \"Charlie\", \"David\", \"Emma\", \"Frank\", \"Grace\", \"Hannah\", \"Ian\", \"Jack\"]\n    last_names = [\"Smith\", \"Johnson\", \"Williams\", \"Brown\", \"Jones\", \"Miller\", \"Davis\", \"Garcia\", \"Rodriguez\", \"Wilson\"]\n\n    rng = random.Random(42)\n\n    ages = []\n    heights = []\n    weights = []\n    rows = []\n\n    for _ in range(PEOPLE_COUNT):\n        name = f\"{rng.choice(first_names)} {rng.choice(last_names)}\"\n        age = rng.randint(18, 80)\n        height = round(rng.uniform(150.0, 200.0), 1)\n        weight = round(rng.uniform(50.0, 100.0), 1)\n\n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n\n        rows.append([name, age, height, weight])\n\n    avg_age = round(mean(ages), 1)\n    avg_height = round(mean(heights), 1)\n    avg_weight = round(mean(weights), 1)\n\n    with open(filename, mode='w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(COLUMNS)\n        writer.writerows(rows)\n        writer.writerow([])\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n\n    return filename",
+  "turns_used": 3,
+  "latency_sec": 7.3,
+  "api_calls": 3,
+  "prompt_tokens": 3105,
+  "output_tokens": 2140,
+  "error_history": [
+    "[verify_initial] Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_px90_92/check.py\", line 134, in test_overwrite_existing_file\n    self.assertEqual(len(reader), 102)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 103 != 102\n\nPASS_TESTS: test_return_type_and_path\nFAIL_TESTS: test_csv_structure_and_row_count,test_overwrite_existing_file\nERROR_TESTS: test_averages_row_computation\nTEST_SUMMARY: ran=4 passed=1 failed=2 errors=1"
+  ]
+}

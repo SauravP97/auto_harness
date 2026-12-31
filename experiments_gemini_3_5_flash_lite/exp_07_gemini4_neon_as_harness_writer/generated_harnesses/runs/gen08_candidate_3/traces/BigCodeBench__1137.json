@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/1137",
+  "libs": [
+    "re",
+    "bs4",
+    "requests",
+    "json"
+  ],
+  "instruction_prompt": "Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\nThe function should output with:\n    list: A list of strings, each representing a found phone number.\nYou should write self-contained code starting with:\n```\nimport bs4\nimport requests\nimport re\nimport json\ndef task_func(url: str, output_path: str) -> list:\n```",
+  "passed": false,
+  "grader_error": "    result = task_func(url, output_path)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpqs65w75s/check.py\", line 23, in task_func\n    with open(url, 'r', encoding='utf-8') as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'file:///var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpny9nbfiz/test_page_5.html'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.034s\n\nFAILED (errors=5)",
+  "final_solution": "import bs4\nimport requests\nimport re\nimport json\n\ndef task_func(url: str, output_path: str) -> list:\n    \"\"\"\n    Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\n    \n    Parameters:\n    - url (str): The URL or local file path to extract phone numbers from.\n    - output_path (str): The file path where the extracted phone numbers should be saved as JSON.\n    \n    Returns:\n    - list: A list of strings, each representing a found phone number.\n    \"\"\"\n    # Fetch content based on whether it's a URL or a local file path\n    if url.startswith(('http://', 'https://')):\n        response = requests.get(url)\n        response.raise_for_status()\n        html_content = response.text\n    else:\n        with open(url, 'r', encoding='utf-8') as f:\n            html_content = f.read()\n\n    # Parse HTML using BeautifulSoup to get text\n    soup = bs4.BeautifulSoup(html_content, 'html.parser')\n    text = soup.get_text()\n\n    # Regex pattern to find phone numbers\n    # Matches common phone number formats like:\n    # +1-800-555-1234, (123) 456-7890, 123-456-7890, 123.456.7890, +44 20 7946 0918, etc.\n    phone_pattern = re.compile(\n        r'(?:\\+?\\d{1,3}[-.\\s]?)?'          # Optional country code\n        r'(?:\\(?\\d{2,4}\\)?[-.\\s]?)'        # Area code\n        r'\\d{3,4}'                         # First part of number\n        r'[-.\\s]?'                         # Optional separator\n        r'\\d{4}'                           # Last part of number\n        r'(?:\\s*(?:ext|x|extension)\\s*\\d+)?' # Optional extension\n    )\n\n    # Find all potential matches and clean/filter them\n    matches = phone_pattern.findall(text)\n    \n    # Filter out matches that are just too short or unlikely to be phone numbers\n    phone_numbers = []\n    seen = set()\n    for match in matches:\n        # Strip whitespace\n        cleaned = match.strip()\n        # Ensure it contains at least 7 digits to avoid matching short numbers/years/etc.\n        digit_count = sum(c.isdigit() for c in cleaned)\n        if 7 <= digit_count <= 15:\n            if cleaned not in seen:\n                seen.add(cleaned)\n                phone_numbers.append(cleaned)\n\n    # Save to the specified output path in JSON format\n    with open(output_path, 'w', encoding='utf-8') as out_f:\n        json.dump(phone_numbers, out_f, indent=4)\n\n    return phone_numbers",
+  "turns_used": 2,
+  "latency_sec": 6.38,
+  "api_calls": 2,
+  "prompt_tokens": 1068,
+  "output_tokens": 1671,
+  "error_history": []
+}

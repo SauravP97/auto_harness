@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().wait()' id='4464177040'>,\n-  <MagicMock name='Popen().wait()' id='4464177040'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files as subprocesses at the same time.\n\n    Parameters:\n        file_list (list): A list of file paths/commands to run as subprocesses.\n\n    Returns:\n        list: The exit codes of the subprocesses.\n    \"\"\"\n    processes = []\n    for file_path in file_list:\n        p = subprocess.Popen(['python', file_path])\n        processes.append(p)\n    \n    exit_codes = [p.wait() for p in processes]\n    return exit_codes",
+  "turns_used": 3,
+  "latency_sec": 5.69,
+  "api_calls": 3,
+  "prompt_tokens": 1569,
+  "output_tokens": 1074,
+  "error_history": [
+    "[verify]         '%s call not found' % expected_string\n    ) from cause\nAssertionError: Popen(['python', 'dummy1.py']) call not found\n\n----------------------------------------------------------------------\nRan 4 tests in 0.044s\n\nFAILED (failures=3)\n\nSUMMARY: ran=4 bad=3"
+  ]
+}

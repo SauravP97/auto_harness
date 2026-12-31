@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1122, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by the normalize function.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays.\n    \n    Parameters:\n    original (list or array-like): The original data to be processed.\n    \n    Returns:\n    tuple: \n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    # Create a numeric array from the original list\n    orig_array = np.array(original, dtype=float)\n    \n    # Normalize the array using sklearn's preprocessing.normalize\n    # reshape(1, -1) is used to ensure 2D array if 1D is passed, or we can use preprocessing.minmax_scale or standard scaler.\n    # Standard sklearn preprocessing.normalize normalizes samples (rows) individually. \n    # For a simple vector normalization, or scaling, let's use preprocessing.scale or minmax_scale, \n    # but preprocessing.normalize works on 2D arrays. Let's reshape to 2D row vector:\n    normalized_array = preprocessing.normalize(orig_array.reshape(1, -1))[0]\n    \n    # Plotting\n    fig, ax = plt.subplots()\n    ax.plot(orig_array, label='Original Data')\n    ax.plot(normalized_array, label='Normalized Data')\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n    \n    return orig_array, normalized_array, ax",
+  "turns_used": 4,
+  "latency_sec": 16.31,
+  "api_calls": 4,
+  "prompt_tokens": 2852,
+  "output_tokens": 1767,
+  "error_history": [
+    "[s2_fail] Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpyoig2cau/check.py\"\u001b[0m, line \u001b[35m37\u001b[0m, in \u001b[35m<module>\u001b[0m\n    class TestTaskFuncComplementary(\u001b[1;31munittest\u001b[0m.TestCase):\n                                    \u001b[1;31m^^^^^^^^\u001b[0m\n\u001b[1;35mNameError\u001b[0m: \u001b[35mname 'unittest' is not defined. Did you forget to import 'unittest'?\u001b[0m"
+  ]
+}

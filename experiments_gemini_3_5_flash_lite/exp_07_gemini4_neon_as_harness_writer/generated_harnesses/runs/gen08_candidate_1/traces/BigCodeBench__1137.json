@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/1137",
+  "libs": [
+    "re",
+    "bs4",
+    "requests",
+    "json"
+  ],
+  "instruction_prompt": "Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\nThe function should output with:\n    list: A list of strings, each representing a found phone number.\nYou should write self-contained code starting with:\n```\nimport bs4\nimport requests\nimport re\nimport json\ndef task_func(url: str, output_path: str) -> list:\n```",
+  "passed": false,
+  "grader_error": "    result = task_func(url, output_path)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0mbwl6ra/check.py\", line 23, in task_func\n    with open(url, 'r', encoding='utf-8') as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'file:///var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbwj7i20r/test_page_5.html'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.040s\n\nFAILED (errors=5)",
+  "final_solution": "import bs4\nimport requests\nimport re\nimport json\n\ndef task_func(url: str, output_path: str) -> list:\n    \"\"\"\n    Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\n\n    Args:\n        url (str): The URL or local file path to extract phone numbers from.\n        output_path (str): The path to the file where the extracted phone numbers will be saved in JSON format.\n\n    Returns:\n        list: A list of strings, each representing a found phone number.\n    \"\"\"\n    # Determine whether the input is a URL or a local file path\n    if url.startswith(('http://', 'https://')):\n        response = requests.get(url)\n        response.raise_for_status()\n        html_content = response.text\n    else:\n        with open(url, 'r', encoding='utf-8') as f:\n            html_content = f.read()\n\n    # Parse the HTML content using BeautifulSoup to get the text\n    soup = bs4.BeautifulSoup(html_content, 'html.parser')\n    text = soup.get_text()\n\n    # Regex pattern to match various phone number formats\n    # Matches patterns like:\n    # +1-800-555-1234, (123) 456-7890, 123-456-7890, 123.456.7890, 1234567890, etc.\n    phone_pattern = re.compile(\n        r'(?:(?:\\+|00)\\d{1,3}[\\s.-]?)?'\n        r'(?:\\(?\\d{2,4}\\)?[\\s.-]?)?'\n        r'\\d{3,4}[\\s.-]?\\d{4}'\n    )\n\n    # Find all potential matches\n    raw_matches = phone_pattern.findall(text)\n\n    # Clean and filter matches to ensure they represent valid phone numbers\n    phone_numbers = []\n    seen = set()\n    for match in raw_matches:\n        # Strip whitespace\n        cleaned = match.strip()\n        # Basic validation: ensure the matched string contains at least 7 digits\n        digit_count = sum(c.isdigit() for c in cleaned)\n        if 7 <= digit_count <= 15:\n            if cleaned not in seen:\n                seen.add(cleaned)\n                phone_numbers.append(cleaned)\n\n    # Save the extracted phone numbers to the specified output path in JSON format\n    with open(output_path, 'w', encoding='utf-8') as out_f:\n        json.dump(phone_numbers, out_f, indent=4)\n\n    return phone_numbers",
+  "turns_used": 3,
+  "latency_sec": 7.85,
+  "api_calls": 3,
+  "prompt_tokens": 2825,
+  "output_tokens": 2163,
+  "error_history": [
+    "[verify_initial]            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'task_func'\n\nPASS_TESTS: test_local_file_extraction\nFAIL_TESTS: \nERROR_TESTS: test_no_phone_numbers,test_normal_url_extraction,test_request_exception\nTEST_SUMMARY: ran=4 passed=1 failed=0 errors=3"
+  ]
+}

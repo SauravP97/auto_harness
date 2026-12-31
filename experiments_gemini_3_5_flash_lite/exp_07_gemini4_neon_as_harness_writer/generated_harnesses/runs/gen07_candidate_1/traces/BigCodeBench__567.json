@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(0.2),\n-  np.float64(0.4),\n-  np.float64(0.6000000000000001),\n-  np.float64(0.8),\n-  np.float64(1.0)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=5)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided in a string format.\n    \n    Parameters:\n    data (str): A string containing numeric values (e.g., space-separated, comma-separated, or newline-separated).\n    \n    Returns:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\n    \"\"\"\n    # Parse the string data into a numeric numpy array\n    # Using pandas to_numeric with split handles various whitespace/comma/newline separated formats safely\n    tokens = str(data).replace(',', ' ').split()\n    numeric_values = pd.to_numeric(tokens, errors='coerce')\n    \n    # Remove any NaN values resulting from invalid/non-numeric tokens\n    numeric_values = numeric_values[~np.isnan(numeric_values)]\n    \n    # Create a new figure and axis for the plot\n    fig, ax = plt.subplots()\n    \n    if len(numeric_values) == 0:\n        # Handle empty or invalid data gracefully by returning an empty plot with required labels/title\n        ax.set_xlabel('Value')\n        ax.set_ylabel('Frequency')\n        ax.set_title('Histogram of Values')\n        return ax\n\n    # Calculate bins as specified: np.arange(data.min(), data.max()+2) - 0.5\n    bins = np.arange(numeric_values.min(), numeric_values.max() + 2) - 0.5\n    \n    # Draw histogram\n    ax.hist(numeric_values, bins=bins)\n    \n    # Set labels and title\n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 7.68,
+  "api_calls": 3,
+  "prompt_tokens": 2048,
+  "output_tokens": 1257,
+  "error_history": [
+    "[cand_a]   File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpr6er_qy7/check.py\", line 61, in test_empty_or_invalid_string\n    ax = task_func('')\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpr6er_qy7/check.py\", line 25, in task_func\n    bins = np.arange(parsed_data.min(), parsed_data.max() + 2) - 0.5\n                     ~~~~~~~~~~~~~~~^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/numpy/_core/_methods.py\", line 45, i"
+  ]
+}

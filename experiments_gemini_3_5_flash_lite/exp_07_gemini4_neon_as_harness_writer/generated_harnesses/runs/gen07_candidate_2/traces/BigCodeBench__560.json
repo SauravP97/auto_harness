@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpnc7res86/check.py\", line 17, in task_func\n    if 'month' not in data.columns or 'value' not in data.columns:\n                      ^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'columns'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'month' and 'value' columns, representing monthly data for a single year.\n                         The 'month' column can be numeric (1-12) or string/datetime representations of months.\n    \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    # Ensure the required columns exist\n    if 'month' not in data.columns or 'value' not in data.columns:\n        raise KeyError(\"DataFrame must contain 'month' and 'value' columns.\")\n\n    fig, ax = plt.subplots()\n    \n    # Plotting the bar chart\n    ax.bar(data['month'], data['value'])\n    \n    # Determine the year from the input data\n    year = \"yyyy\"\n    if 'year' in data.columns and not data['year'].empty:\n        year = str(data['year'].iloc[0])\n    elif not data['month'].empty:\n        first_val = data['month'].iloc[0]\n        if isinstance(first_val, datetime):\n            year = str(first_val.year)\n        else:\n            try:\n                # Try parsing as a date string\n                dt = pd.to_datetime(first_val)\n                if not pd.isna(dt):\n                    year = str(dt.year)\n            except Exception:\n                pass\n    \n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 9.08,
+  "api_calls": 3,
+  "prompt_tokens": 2630,
+  "output_tokens": 1540,
+  "error_history": [
+    "[verify_initial] - Monthly Data for yyyy\n?                  ^^^^\n+ Monthly Data for 2020\n?                  ^^^^\n\n\nPASS_TESTS: test_bar_chart_generation\nFAIL_TESTS: test_different_year_title,test_normal_input_and_return_type,test_single_item_input\nERROR_TESTS: \nTEST_SUMMARY: ran=4 passed=1 failed=3 errors=0"
+  ]
+}

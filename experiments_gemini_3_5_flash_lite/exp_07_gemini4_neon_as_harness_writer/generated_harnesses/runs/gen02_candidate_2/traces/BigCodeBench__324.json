@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().returncode' id='4432422496'>,\n-  <MagicMock name='Popen().returncode' id='4432422496'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files/commands as subprocesses concurrently,\n    returning a list of their integer exit codes in the exact order of the input.\n\n    Parameters:\n    file_list (iterable): An iterable of file paths, commands, or command sequences.\n\n    Returns:\n    list: Integer exit codes corresponding element-wise to the input `file_list`.\n    \"\"\"\n    files = list(file_list)\n    if not files:\n        return []\n\n    exit_codes = [None] * len(files)\n    threads = []\n\n    def run_process(index, cmd):\n        # Handle different representations of commands/files\n        if isinstance(cmd, (list, tuple)):\n            args = [str(c) for c in cmd]\n        else:\n            # If it's a string, split it appropriately or run as is\n            import shlex\n            if isinstance(cmd, str):\n                args = shlex.split(cmd)\n            else:\n                args = [str(cmd)]\n\n        try:\n            process = subprocess.Popen(args)\n            process.wait()\n            exit_codes[index] = process.returncode\n        except Exception:\n            # If execution fails to start, return a non-zero exit code\n            exit_codes[index] = 1\n\n    # Spawn a thread for each command to execute them concurrently\n    for i, file_cmd in enumerate(files):\n        t = threading.Thread(target=run_process, args=(i, file_cmd))\n        threads.append(t)\n        t.start()\n\n    # Wait for all threads to complete\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 4,
+  "latency_sec": 8.29,
+  "api_calls": 4,
+  "prompt_tokens": 2930,
+  "output_tokens": 1936,
+  "error_history": [
+    "[verify_initial] AssertionError: Lists differ: [1, 1] != [42, 42]\n\nFirst differing element 0:\n1\n42\n\n- [1, 1]\n+ [42, 42]\n\nTEST_SUMMARY: ran=4 failed=3 errors=0"
+  ]
+}

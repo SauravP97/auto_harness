@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrape data from a given URL and save the scraped data to a CSV file.\n    \n    Parameters:\n    url (str or urllib.request.Request): The target URL to scrape.\n    \n    Returns:\n    str: The path of the CSV file where the scraped data is saved (CSV_FILE_PATH).\n    \"\"\"\n    # Retrieve the HTML content from the URL\n    with urllib.request.urlopen(url) as response:\n        html_content = response.read().decode('utf-8', errors='ignore')\n\n    # Parse the HTML content using BeautifulSoup\n    soup = BeautifulSoup(html_content, 'html.parser')\n\n    # Extract text data from common semantic elements (e.g., headings, paragraphs, list items)\n    # If none are found, fall back to extracting all text or leaving it empty.\n    elements = soup.find_all(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'td', 'th'])\n    \n    scraped_rows = []\n    if elements:\n        for el in elements:\n            text = el.get_text(strip=True)\n            if text:\n                scraped_rows.append([text])\n    else:\n        # Fallback if specific tags aren't present\n        body_text = soup.get_text(strip=True)\n        if body_text:\n            scraped_rows.append([body_text])\n\n    # Write the scraped data to the CSV file\n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerow(['Scraped Content'])  # Header\n        writer.writerows(scraped_rows)\n\n    return CSV_FILE_PATH",
+  "turns_used": 3,
+  "latency_sec": 7.53,
+  "api_calls": 3,
+  "prompt_tokens": 1865,
+  "output_tokens": 1873,
+  "error_history": []
+}

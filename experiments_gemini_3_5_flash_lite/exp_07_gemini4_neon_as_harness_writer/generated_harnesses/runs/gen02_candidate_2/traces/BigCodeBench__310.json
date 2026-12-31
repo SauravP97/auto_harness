@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people (Name, Age, Height, Weight),\n    calculates the average for age, height, and weight, and appends them at the end of the file.\n\n    Parameters:\n    filename (str): The path or filename for the generated CSV file.\n\n    Returns:\n    str: The path of the created CSV file.\n    \"\"\"\n    ages = []\n    heights = []\n    weights = []\n    rows = []\n\n    for i in range(1, PEOPLE_COUNT + 1):\n        name = f\"Person_{i}\"\n        age = random.randint(18, 90)\n        height = round(random.uniform(150.0, 200.0), 1)\n        weight = round(random.uniform(50.0, 100.0), 1)\n\n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n\n        rows.append([name, age, height, weight])\n\n    avg_age = mean(ages)\n    avg_height = mean(heights)\n    avg_weight = mean(weights)\n\n    with open(filename, mode='w', newline='', encoding='utf-8') as file:\n        writer = csv.writer(file)\n        writer.writerow(COLUMNS)\n        writer.writerows(rows)\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n\n    return os.path.abspath(filename)",
+  "turns_used": 3,
+  "latency_sec": 7.63,
+  "api_calls": 3,
+  "prompt_tokens": 1621,
+  "output_tokens": 1906,
+  "error_history": []
+}

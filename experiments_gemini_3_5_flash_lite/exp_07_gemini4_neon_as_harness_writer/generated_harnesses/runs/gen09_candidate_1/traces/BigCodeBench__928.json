@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/928",
+  "libs": [
+    "collections",
+    "itertools",
+    "string"
+  ],
+  "instruction_prompt": "Create a dictionary containing all possible two-letter combinations of the lowercase English alphabets. The dictionary values represent the frequency of these two-letter combinations in the given word. If a combination does not appear in the word, its value will be 0.\nThe function should output with:\n    dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.\nYou should write self-contained code starting with:\n```\nfrom collections import Counter\nimport itertools\nimport string\ndef task_func(word: str) -> dict:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "from collections import Counter\nimport itertools\nimport string\ndef task_func(word: str) -> dict:\n    \"\"\"\n    Create a dictionary containing all possible two-letter combinations of the lowercase English alphabets. \n    The dictionary values represent the frequency of these two-letter combinations in the given word. \n    If a combination does not appear in the word, its value will be 0.\n\n    Parameters:\n    word (str): The input word to analyze for two-letter combinations.\n\n    Returns:\n    dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.\n\n    Examples:\n    >>> task_func(\"a\")\n    {'aa': 0, 'ab': 0, ..., 'zz': 0} # (Example concept, but full 676 combinations)\n    \"\"\"\n    # Generate all possible two-letter combinations of lowercase English alphabets\n    all_combinations = [''.join(p) for p in itertools.product(string.ascii_lowercase, repeat=2)]\n    \n    # Initialize the dictionary with 0 counts for all combinations\n    result = {combo: 0 for combo in all_combinations}\n    \n    # Count occurrences of overlapping two-letter combinations in the word (converted to lowercase)\n    word_lower = word.lower()\n    word_combinations = [word_lower[i:i+2] for i in range(len(word_lower) - 1)]\n    counts = Counter(word_combinations)\n    \n    # Update the result dictionary with actual counts\n    for combo in counts:\n        if combo in result:\n            result[combo] = counts[combo]\n            \n    return result",
+  "turns_used": 2,
+  "latency_sec": 3.66,
+  "api_calls": 2,
+  "prompt_tokens": 1115,
+  "output_tokens": 797,
+  "error_history": []
+}

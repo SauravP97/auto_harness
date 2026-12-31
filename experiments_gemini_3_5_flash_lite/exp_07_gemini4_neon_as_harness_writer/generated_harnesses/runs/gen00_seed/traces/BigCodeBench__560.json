@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp8ehyvhbh/check.py\", line 17, in task_func\n    df = pd.DataFrame(data)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 635, in __init__\n    raise ValueError(\"DataFrame constructor not properly called!\")\nValueError: DataFrame constructor not properly called!\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (errors=3)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n\n    Parameters:\n    data (dict or list of dict): A collection containing 'date' and 'value' entries. \n                                 'date' can be string or datetime.\n\n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    # Convert input data to a pandas DataFrame\n    df = pd.DataFrame(data)\n    \n    # Ensure the 'date' column is in datetime format\n    df['date'] = pd.to_datetime(df['date'])\n    \n    # Extract the year from the first date to use in the title\n    year = df['date'].dt.year.iloc[0]\n    \n    # Extract the month abbreviation or name for the x-axis\n    df['month'] = df['date'].dt.strftime('%b')\n    \n    # Create the figure and axes\n    fig, ax = plt.subplots()\n    \n    # Plot the bar chart\n    ax.bar(df['month'], df['value'])\n    \n    # Set titles and labels as required\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 1,
+  "latency_sec": 1.51,
+  "api_calls": 1,
+  "prompt_tokens": 155,
+  "output_tokens": 341,
+  "error_history": []
+}

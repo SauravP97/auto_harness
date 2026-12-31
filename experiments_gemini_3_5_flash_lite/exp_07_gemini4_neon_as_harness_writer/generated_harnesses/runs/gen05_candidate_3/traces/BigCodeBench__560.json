@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp6oo2580q/check.py\", line 18, in task_func\n    if not data.empty and 'month' in data.columns and 'value' in data.columns:\n           ^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'empty'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'month' and 'value' columns.\n    \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    year = 'yyyy'\n    if not data.empty and 'month' in data.columns and 'value' in data.columns:\n        ax.bar(data['month'], data['value'])\n        # Try to infer the year from the first element of 'month'\n        first_month = str(data['month'].iloc[0])\n        if len(first_month) >= 4:\n            year = first_month[:4]\n    \n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    ax.set_title(f'Monthly Data for {year}')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 7.86,
+  "api_calls": 3,
+  "prompt_tokens": 2021,
+  "output_tokens": 1086,
+  "error_history": [
+    "[verify_initial]     self.assertEqual(ax.get_title(), 'Monthly Data for 2020')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Monthly Data for yyyy' != 'Monthly Data for 2020'\n- Monthly Data for yyyy\n?                  ^^^^\n+ Monthly Data for 2020\n?                  ^^^^\n\n\nTEST_SUMMARY: ran=3 failed=3 errors=0"
+  ]
+}

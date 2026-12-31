@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.030s\n\nFAILED (failures=7, errors=1)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores, then plots the frequency of each unique word.\n    \n    Parameters:\n    - mystrings (list of str): A list of strings/words to process.\n    - text (str): The input text used as the title of the plot. If empty, raises ValueError.\n    \n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n    \"\"\"\n    if not text:\n        raise ValueError(\"Input text cannot be empty.\")\n        \n    if not mystrings:\n        raise ValueError(\"Input mystrings cannot be empty.\")\n\n    # Process mystrings: replace spaces with underscores, case-insensitive\n    modified_words = [w.replace(' ', '_').lower() for w in mystrings if w]\n    \n    if not modified_words:\n        raise ValueError(\"Input mystrings cannot be empty.\")\n\n    # Preserve order of appearance for unique words\n    unique_words = []\n    for w in modified_words:\n        if w not in unique_words:\n            unique_words.append(w)\n            \n    # Count frequencies\n    word_counts = Counter(modified_words)\n    frequencies = [word_counts[w] for w in unique_words]\n    \n    # Plotting\n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    ax.set_xticks(range(len(unique_words)))\n    ax.set_xticklabels(unique_words, rotation=45, ha='right')\n    ax.set_title(text)\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 8.57,
+  "api_calls": 3,
+  "prompt_tokens": 2994,
+  "output_tokens": 1750,
+  "error_history": [
+    "[verify_initial] First list contains 1 additional elements.\nFirst extra element 1:\n'single_item'\n\n- ['single', 'single_item']\n?  ----------\n\n+ ['single_item']\n\nTEST_SUMMARY: ran=5 failed=4 errors=0"
+  ]
+}

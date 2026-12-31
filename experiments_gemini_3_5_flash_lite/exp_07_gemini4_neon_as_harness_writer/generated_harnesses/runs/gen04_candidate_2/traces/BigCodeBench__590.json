@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/590",
+  "libs": [
+    "pandas",
+    "urllib",
+    "datetime",
+    "pyquery"
+  ],
+  "instruction_prompt": "Extracts the text and href attributes of all anchor tags from a given URL's HTML content, and returns this data in a pandas DataFrame along with the time of data extraction.\nNote that: The function requires internet connectivity to fetch HTML content.\nThe function should raise the exception for: ValueError: If the provided URL is invalid or empty. URLError: If there is an issue with network connectivity or the server.\nThe function should output with:\n    pandas.DataFrame: A DataFrame with columns 'text', 'href', and 'fetch_time'. Each row\n    corresponds to an anchor tag in the HTML, with 'text' and 'href' containing\n    the text and the hyperlink reference of the anchor tag, respectively.\n    'fetch_time' contains the timestamp of when the data was fetched in the format\n    'YYYY-MM-DD HH:MM:SS'.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom pyquery import PyQuery as pq\nfrom datetime import datetime\nimport pandas as pd\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 403: Forbidden\n\n----------------------------------------------------------------------\nRan 6 tests in 1.300s\n\nFAILED (errors=1)",
+  "final_solution": "import urllib.request\nfrom urllib.error import URLError\nfrom pyquery import PyQuery as pq\nfrom datetime import datetime\nimport pandas as pd\n\ndef task_func(url):\n    if not isinstance(url, str) or not url.strip():\n        raise ValueError(\"The provided URL is invalid or empty.\")\n    \n    try:\n        req = urllib.request.Request(\n            url, \n            headers={'User-Agent': 'Mozilla/5.0'}\n        )\n        with urllib.request.urlopen(req) as response:\n            html_content = response.read().decode('utf-8')\n    except (ValueError, URLError) as e:\n        raise\n    except Exception as e:\n        raise URLError(str(e)) from e\n\n    fetch_time_str = datetime.now().strftime('%Y-%m-%d %H:%M:%S')\n    \n    doc = pq(html_content)\n    data = []\n    for a in doc('a'):\n        element = pq(a)\n        text = element.text()\n        href = element.attr('href')\n        if href is None:\n            href = ''\n        data.append({\n            'text': text,\n            'href': href,\n            'fetch_time': fetch_time_str\n        })\n        \n    df = pd.DataFrame(data, columns=['text', 'href', 'fetch_time'])\n    return df",
+  "turns_used": 3,
+  "latency_sec": 10.0,
+  "api_calls": 3,
+  "prompt_tokens": 3410,
+  "output_tokens": 1651,
+  "error_history": [
+    "[verify_initial] === test_normal_html_extraction (__main__.TestTaskFunc.test_normal_html_extraction) ===\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 1424, in patched\n    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpjni6c4fq/check.py\", line 78, in test_normal_html_extraction\n    self.assertEqual(result_df.iloc[2]['href'], '')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: nan != ''\n\nTEST_SUMMARY: ran=4 failed=1 errors=0"
+  ]
+}

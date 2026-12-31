@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/928",
+  "libs": [
+    "collections",
+    "itertools",
+    "string"
+  ],
+  "instruction_prompt": "Create a dictionary containing all possible two-letter combinations of the lowercase English alphabets. The dictionary values represent the frequency of these two-letter combinations in the given word. If a combination does not appear in the word, its value will be 0.\nThe function should output with:\n    dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.\nYou should write self-contained code starting with:\n```\nfrom collections import Counter\nimport itertools\nimport string\ndef task_func(word: str) -> dict:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "from collections import Counter\nimport itertools\nimport string\n\ndef task_func(word: str) -> dict:\n    \"\"\"\n    Create a dictionary containing all possible two-letter combinations of the \n    lowercase English alphabets. The dictionary values represent the frequency \n    of these two-letter combinations in the given word. If a combination does \n    not appear in the word, its value will be 0.\n    \"\"\"\n    alphabet = string.ascii_lowercase\n    all_pairs = [a + b for a in alphabet for b in alphabet]\n    \n    # Count overlapping adjacent two-letter combinations\n    pairs_in_word = [word[i:i+2] for i in range(len(word) - 1)]\n    counts = Counter(pairs_in_word)\n    \n    return {pair: counts[pair] for pair in all_pairs}",
+  "turns_used": 3,
+  "latency_sec": 6.99,
+  "api_calls": 3,
+  "prompt_tokens": 2371,
+  "output_tokens": 1506,
+  "error_history": [
+    "[verify_initial] AttributeError: 'NoneType' object has no attribute 'keys'\n\n=== test_overlapping_occurrences (__main__.TestTaskFunc.test_overlapping_occurrences) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmprlzgvz3k/check.py\", line 65, in test_overlapping_occurrences\n    self.assertEqual(result['aa'], 3)\n                     ~~~~~~^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n\nTEST_SUMMARY: ran=4 failed=2 errors=2"
+  ]
+}

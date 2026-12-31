@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpn1uktbxv/check.py\", line 15, in task_func\n    if not data.empty and 'month' in data.columns:\n           ^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'empty'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n\n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'month' and 'value' columns, and representing a single year.\n\n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot with the formatted title, x label, and y label.\n    \"\"\"\n    if not data.empty and 'month' in data.columns:\n        # Check for multiple years\n        parsed_months = pd.to_datetime(data['month'])\n        years = parsed_months.dt.year.unique()\n        if len(years) > 1:\n            raise ValueError(\"Data contains multiple years.\")\n            \n    fig, ax = plt.subplots()\n    \n    ax.bar(data['month'], data['value'])\n    \n    year = \"yyyy\"\n    if not data.empty and 'month' in data.columns:\n        first_val = data['month'].iloc[0]\n        if isinstance(first_val, (datetime, pd.Timestamp)):\n            year = str(first_val.year)\n        else:\n            try:\n                parsed = pd.to_datetime(first_val)\n                year = str(parsed.year)\n            except Exception:\n                pass\n\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 8.49,
+  "api_calls": 3,
+  "prompt_tokens": 1773,
+  "output_tokens": 1467,
+  "error_history": [
+    "[verify]     with self.assertRaises(Exception):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nAssertionError: Exception not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.026s\n\nFAILED (failures=1)\n\nSUMMARY: ran=5 bad=1"
+  ]
+}

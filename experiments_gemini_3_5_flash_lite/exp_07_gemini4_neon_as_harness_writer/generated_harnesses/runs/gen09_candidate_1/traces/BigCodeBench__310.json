@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": false,
+  "grader_error": "?     ^            ^\n\n+ [53.28, 174.829, 72.864]\n?     ^^       ++     ^^^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=1)",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. \n    It also calculates and appends the average age, height, and weight at the end of the file.\n\n    Parameters:\n    filename (str): The path/filename where the CSV should be saved.\n\n    Returns:\n    str: The path of the created CSV file.\n    \"\"\"\n    # Seed for reproducibility or just standard randomness. Let's use a standard Random instance.\n    rng = random.Random()\n    \n    first_names = ['Alice', 'Bob', 'Charlie', 'David', 'Emma', 'Frank', 'Grace', 'Hannah', 'Ian', 'Jack']\n    last_names = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Miller', 'Davis', 'Garcia', 'Rodriguez', 'Wilson']\n\n    ages = []\n    heights = []\n    weights = []\n\n    rows = []\n    for _ in range(PEOPLE_COUNT):\n        name = f\"{rng.choice(first_names)} {rng.choice(last_names)}\"\n        age = rng.randint(18, 90)\n        height = round(rng.uniform(150.0, 200.0), 1)\n        weight = round(rng.uniform(50.0, 100.0), 1)\n\n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n\n        rows.append([name, age, height, weight])\n\n    avg_age = round(mean(ages), 1)\n    avg_height = round(mean(heights), 1)\n    avg_weight = round(mean(weights), 1)\n\n    with open(filename, mode='w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(COLUMNS)\n        writer.writerows(rows)\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n\n    return filename",
+  "turns_used": 3,
+  "latency_sec": 5.25,
+  "api_calls": 3,
+  "prompt_tokens": 3058,
+  "output_tokens": 1201,
+  "error_history": [
+    "[call2_tests] Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9kk4667m/check.py\"\u001b[0m, line \u001b[35m48\u001b[0m, in \u001b[35m<module>\u001b[0m\n    class TestTaskFunc(\u001b[1;31munittest\u001b[0m.TestCase):\n                       \u001b[1;31m^^^^^^^^\u001b[0m\n\u001b[1;35mNameError\u001b[0m: \u001b[35mname 'unittest' is not defined. Did you forget to import 'unittest'?\u001b[0m"
+  ]
+}

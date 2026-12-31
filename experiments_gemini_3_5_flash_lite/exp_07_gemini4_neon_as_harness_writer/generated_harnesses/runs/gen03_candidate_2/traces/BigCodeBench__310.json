@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": false,
+  "grader_error": "48.3\n48.27\n\n- [48.3, 173.4, 76.3]\n+ [48.27, 173.37199999999999, 76.262]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nFAILED (failures=1)",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. \n    It also calculates and appends the average age, height, and weight at the end of the file.\n\n    Parameters:\n    filename (str): The path/name of the CSV file to be created.\n\n    Returns:\n    str: The path of the created CSV file.\n    \n    Example:\n        >>> path = task_func('people_data.csv')\n        >>> os.path.exists(path)\n        True\n        >>> with open(path, 'r', encoding='utf-8') as f:\n        ...     reader = list(csv.reader(f))\n        >>> len(reader) >= 102  # Header + 100 people + Averages row\n        True\n        >>> os.remove(path)\n    \"\"\"\n    first_names = ['Alice', 'Bob', 'Charlie', 'David', 'Emma', 'Frank', 'Grace', 'Hannah', 'Ian', 'Jack']\n    last_names = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Miller', 'Davis', 'Garcia', 'Rodriguez', 'Wilson']\n    \n    ages = []\n    heights = []\n    weights = []\n    \n    rows = []\n    # Use a local Random instance for reproducible or varied generation\n    rng = random.Random(42)\n    \n    for _ in range(PEOPLE_COUNT):\n        name = f\"{rng.choice(first_names)} {rng.choice(last_names)}\"\n        age = rng.randint(18, 80)\n        height = round(rng.uniform(150.0, 200.0), 1)\n        weight = round(rng.uniform(50.0, 100.0), 1)\n        \n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n        \n        rows.append([name, age, height, weight])\n        \n    avg_age = round(mean(ages), 1)\n    avg_height = round(mean(heights), 1)\n    avg_weight = round(mean(weights), 1)\n    \n    with open(filename, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerow(COLUMNS)\n        writer.writerows(rows)\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n        \n    return os.path.abspath(filename)",
+  "turns_used": 4,
+  "latency_sec": 9.38,
+  "api_calls": 4,
+  "prompt_tokens": 3610,
+  "output_tokens": 2201,
+  "error_history": [
+    "[test_fail] \nFAILED (failures=1)\n=== test_csv_structure_and_row_count (__main__.TestTaskFunc.test_csv_structure_and_row_count) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpt5r41gfy/check.py\", line 94, in test_csv_structure_and_row_count\n    self.assertEqual(len(reader), 102)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: 103 != 102\n\nSUMMARY: ran=5 bad=1"
+  ]
+}

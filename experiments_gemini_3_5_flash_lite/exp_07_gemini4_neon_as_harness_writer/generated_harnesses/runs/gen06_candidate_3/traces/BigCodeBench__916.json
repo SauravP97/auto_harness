@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/916",
+  "libs": [
+    "pandas",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Visualize the distribution of stock closing prices using both a box plot and a histogram within a single figure. This function is designed to help understand the spread, central tendency, and the distribution shape of stock closing prices.\nNote that: The tile of the box plot is set to 'Box Plot of Closing Prices' and the title of the histogram is set to 'Histogram of Closing Prices'.\nThe function should output with:\n    tuple: A tuple containing two matplotlib.axes._axes.Axes objects: the first for the boxplot\n    and the second for the histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndef task_func(df: pd.DataFrame) -> tuple:\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 4330, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/indexes/base.py\", line 3823, in get_loc\n    raise KeyError(key) from err\nKeyError: 'Close'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.030s\n\nFAILED (errors=4)",
+  "final_solution": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\ndef task_func(df: pd.DataFrame) -> tuple:\n    \"\"\"\n    Visualize the distribution of stock closing prices using both a box plot and a histogram \n    within a single figure.\n\n    Parameters:\n    df (pd.DataFrame): DataFrame containing stock data. It is expected to have a 'Close' column \n                       representing the closing prices.\n\n    Returns:\n    tuple: A tuple containing two matplotlib.axes.Axes objects: the first for the boxplot \n           and the second for the histogram.\n    \"\"\"\n    # Create a figure with 2 subplots side-by-side\n    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\n\n    # Extract the closing prices series, handling potential missing data if needed\n    close_prices = df['Close']\n\n    # 1. Box plot on the first axis\n    sns.boxplot(y=close_prices, ax=ax1, fill=True)\n    ax1.set_title('Box Plot of Closing Prices')\n    ax1.set_ylabel('Price')\n\n    # 2. Histogram on the second axis\n    sns.histplot(close_prices, ax=ax2, kde=True)\n    ax2.set_title('Histogram of Closing Prices')\n    ax2.set_xlabel('Price')\n    ax2.set_ylabel('Frequency')\n\n    plt.tight_layout()\n\n    return ax1, ax2",
+  "turns_used": 2,
+  "latency_sec": 7.91,
+  "api_calls": 2,
+  "prompt_tokens": 1088,
+  "output_tokens": 952,
+  "error_history": []
+}

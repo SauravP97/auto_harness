@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/594",
+  "libs": [
+    "shutil",
+    "random",
+    "os",
+    "csv",
+    "datetime"
+  ],
+  "instruction_prompt": "Generate weather data for the specified number of hours, save it in a CSV file with colomns 'Time' and 'Condition' and back up the file to a backup directory.\nThe function should output with:\n    str: The path of the generated CSV file.\nYou should write self-contained code starting with:\n```\nimport csv\nimport os\nimport shutil\nfrom datetime import datetime\nfrom random import randint\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\ndef task_func(hours, output_dir=OUTPUT_DIR):\n```",
+  "passed": false,
+  "grader_error": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'output/backup' != 'output'\n- output/backup\n+ output\n : Expected output/backup, got output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (failures=2)",
+  "final_solution": "import csv\nimport os\nimport shutil\nfrom datetime import datetime, timedelta\nfrom random import randint\n\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\n\ndef task_func(hours, output_dir=OUTPUT_DIR):\n    \"\"\"\n    Generate weather data for the specified number of hours, save it in a CSV file \n    with columns 'Time' and 'Condition' and back up the file to a backup directory.\n\n    Parameters:\n    - hours (int): Number of hours to generate weather data for.\n    - output_dir (str): Directory where the CSV file and its backup will be saved.\n\n    Returns:\n    - str: The path of the generated CSV file.\n    \"\"\"\n    # Ensure output directory and backup directory exist\n    backup_dir = os.path.join(output_dir, 'backup')\n    os.makedirs(output_dir, exist_ok=True)\n    os.makedirs(backup_dir, exist_ok=True)\n\n    # Generate filename with current timestamp\n    timestamp_str = datetime.now().strftime('%Y%m%d_%H%M%S')\n    filename = f'weather_data_{timestamp_str}.csv'\n    file_path = os.path.join(output_dir, filename)\n\n    # Generate weather data\n    start_time = datetime.now()\n    weather_data = []\n    for i in range(hours):\n        current_time = start_time + timedelta(hours=i)\n        time_str = current_time.strftime('%Y-%m-%d %H:%M:%S')\n        condition = WEATHER_CONDITIONS[randint(0, len(WEATHER_CONDITIONS) - 1)]\n        weather_data.append([time_str, condition])\n\n    # Write data to CSV file\n    with open(file_path, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerow(['Time', 'Condition'])\n        writer.writerows(weather_data)\n\n    # Back up the file\n    backup_path = os.path.join(backup_dir, filename)\n    shutil.copy(file_path, backup_path)\n\n    return file_path",
+  "turns_used": 1,
+  "latency_sec": 2.11,
+  "api_calls": 1,
+  "prompt_tokens": 174,
+  "output_tokens": 532,
+  "error_history": []
+}

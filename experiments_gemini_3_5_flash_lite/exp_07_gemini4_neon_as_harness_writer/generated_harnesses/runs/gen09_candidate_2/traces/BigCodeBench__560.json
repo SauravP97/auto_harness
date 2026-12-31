@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmprzw7t1oy/check.py\", line 18, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): A DataFrame containing monthly data. Expected to have columns 'month' and 'value', \n                         or a datetime index/column along with 'value'.\n                         \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    df = data.copy()\n    year = \"yyyy\"\n    \n    if 'month' in df.columns and 'value' in df.columns:\n        months = df['month']\n        values = df['value']\n        \n        # Try to parse year from the 'month' column if it contains date-like strings\n        try:\n            parsed_dates = pd.to_datetime(months)\n            if not parsed_dates.isna().all():\n                year = str(parsed_dates.dt.year.iloc[0])\n        except Exception:\n            pass\n            \n    elif isinstance(df.index, pd.DatetimeIndex):\n        df = df.resample('ME').sum()\n        months = df.index.strftime('%b')\n        values = df.iloc[:, 0] if 'value' not in df.columns else df['value']\n        if len(df.index) > 0:\n            year = str(df.index[0].year)\n    else:\n        values = df['value'] if 'value' in df.columns else df.iloc[:, -1]\n        months = df['month'] if 'month' in df.columns else df.iloc[:, 0]\n\n    # Attempt to extract year if datetime-like data is present in any column\n    for col in df.columns:\n        if pd.api.types.is_datetime64_any_dtype(df[col]):\n            year = str(df[col].dt.year.iloc[0])\n            break\n\n    ax.bar(months, values)\n\n    ax.set_title(f\"Monthly Data for {year}\")\n    ax.set_xlabel(\"Month\")\n    ax.set_ylabel(\"Value\")\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 9.48,
+  "api_calls": 3,
+  "prompt_tokens": 2762,
+  "output_tokens": 1830,
+  "error_history": [
+    "[verify_initial] - Monthly Data for yyyy\n?                  ^^^^\n+ Monthly Data for 2023\n?                  ^^^^\n\n\nPASS_TESTS: test_datetime_month_column,test_plot_content_and_shape\nFAIL_TESTS: test_minimal_input,test_normal_input_and_return_type\nERROR_TESTS: \nTEST_SUMMARY: ran=4 passed=2 failed=2 errors=0"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_wnikqs0/check.py\", line 18, in task_func\n    ax.bar(data['month'], data['value'])\n           ~~~~^^^^^^^^^\nTypeError: string indices must be integers, not 'str'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.020s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): A DataFrame containing at least 'month' and 'value' columns.\n    \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    # Plot bar chart with 'month' on x-axis and 'value' on y-axis\n    ax.bar(data['month'], data['value'])\n    \n    # Set labels and title\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    # Determine the year from the data\n    year = 'yyyy'\n    if 'date' in data.columns and len(data) > 0:\n        try:\n            parsed_dates = pd.to_datetime(data['date'])\n            year = str(parsed_dates.dt.year.iloc[0])\n        except Exception:\n            pass\n    elif 'year' in data.columns and len(data) > 0:\n        year = str(data['year'].iloc[0])\n    elif 'month' in data.columns and len(data) > 0:\n        try:\n            parsed_months = pd.to_datetime(data['month'])\n            year = str(parsed_months.dt.year.iloc[0])\n        except Exception:\n            # Fallback if month is just a string like '01', try to check if it contains a year\n            for val in data['month']:\n                val_str = str(val)\n                if len(val_str) >= 4 and val_str[:4].isdigit():\n                    year = val_str[:4]\n                    break\n        \n    ax.set_title(f'Monthly Data for {year}')\n    \n    return ax",
+  "turns_used": 4,
+  "latency_sec": 9.06,
+  "api_calls": 4,
+  "prompt_tokens": 2866,
+  "output_tokens": 1454,
+  "error_history": [
+    "[verify_initial]     self.assertEqual(ax.get_title(), 'Monthly Data for 2021')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Monthly Data for yyyy' != 'Monthly Data for 2021'\n- Monthly Data for yyyy\n?                  ^^^^\n+ Monthly Data for 2021\n?                  ^^^^\n\n\nTEST_SUMMARY: ran=3 failed=2 errors=0"
+  ]
+}

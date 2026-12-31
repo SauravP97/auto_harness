@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrape data from a given URL and save the scraped data to a CSV file.\n    \n    Parameters:\n    url (str): The URL to scrape data from.\n    \n    Returns:\n    str: The path of the CSV file where the scraped data is saved.\n    \"\"\"\n    with urllib.request.urlopen(url) as response:\n        html_content = response.read().decode('utf-8')\n        \n    soup = BeautifulSoup(html_content, 'html.parser')\n    \n    # Extract data: finding all tables or paragraphs, or as a general example,\n    # let's extract all table rows or headings/paragraphs if no tables exist.\n    # To make it robust, we can look for all tables first. If tables exist,\n    # extract rows. Otherwise, extract text from paragraphs/headings/lists.\n    rows_data = []\n    \n    tables = soup.find_all('table')\n    if tables:\n        for table in tables:\n            for tr in table.find_all('tr'):\n                row = [td.get_text(strip=True) for td in tr.find_all(['th', 'td'])]\n                if row:\n                    rows_data.append(row)\n    else:\n        # Fallback: scrape paragraphs, headers, and list items if no table is present\n        elements = soup.find_all(['h1', 'h2', 'h3', 'p', 'li'])\n        for el in elements:\n            text = el.get_text(strip=True)\n            if text:\n                rows_data.append([text])\n                \n    # Save the scraped data to CSV_FILE_PATH\n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerows(rows_data)\n        \n    return CSV_FILE_PATH",
+  "turns_used": 4,
+  "latency_sec": 10.73,
+  "api_calls": 4,
+  "prompt_tokens": 3510,
+  "output_tokens": 2697,
+  "error_history": [
+    "[s2_fail]   File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 989, in assert_called_once_with\n    return self.assert_called_with(*args, **kwargs)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 977, in assert_called_with\n    raise AssertionError(_error_message()) from cause\nAssertionError: expected "
+  ]
+}

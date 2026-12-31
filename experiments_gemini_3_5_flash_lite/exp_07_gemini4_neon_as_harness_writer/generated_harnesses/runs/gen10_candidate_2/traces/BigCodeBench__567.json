@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(6.800000000000001),\n-  np.float64(7.0),\n-  np.float64(7.2),\n-  np.float64(7.4),\n-  np.float64(7.6000000000000005)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided in a string format, \n    with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\n\n    Parameters:\n    data (str): A string containing numeric values separated by commas, spaces, or newlines.\n\n    Returns:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\n    \"\"\"\n    # Parse the string data into a numeric numpy array / pandas Series\n    # We can use pandas to read space/comma/newline separated values from a string\n    # A robust way is to use pd.read_csv with StringIO or split/float conversion\n    from io import StringIO\n    \n    # Replace common separators with spaces or commas, or just use pd.read_csv\n    # Let's clean up the string and read it using pandas.\n    # If data is like \"1, 2, 3\" or \"1 2 3\" or multiple lines.\n    cleaned_data = data.replace(',', ' ').strip()\n    if not cleaned_data:\n        parsed_array = np.array([], dtype=float)\n    else:\n        # Use pandas to read the whitespace/comma separated numbers\n        parsed_df = pd.read_csv(StringIO(data), sep=r'[\\s,]+', header=None, engine='python')\n        parsed_array = parsed_df.values.flatten().astype(float)\n    \n    # Drop NaNs if any resulted from parsing\n    parsed_array = parsed_array[~np.isnan(parsed_array)]\n    \n    fig, ax = plt.subplots()\n    \n    if len(parsed_array) > 0:\n        bins = np.arange(parsed_array.min(), parsed_array.max() + 2) - 0.5\n        ax.hist(parsed_array, bins=bins)\n    else:\n        # Fallback if empty data\n        ax.hist(parsed_array)\n\n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 4,
+  "latency_sec": 9.92,
+  "api_calls": 4,
+  "prompt_tokens": 3823,
+  "output_tokens": 1574,
+  "error_history": []
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by MinMaxScaler.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the \"original\" list, normalize the array, \n    and draw the original and normalized arrays.\n\n    Parameters:\n    original (list): A list of numeric values.\n\n    Returns:\n    tuple: A tuple containing:\n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    # Convert original list to a numpy array (ensure it's 2D for sklearn scaler, then flatten or keep as needed)\n    original_array = np.array(original, dtype=float)\n    \n    # Normalize the array (using Min-Max scaling to range [0, 1] as standard practice)\n    # Reshape is needed for sklearn's preprocessing.normalize or MinMaxScaler if 1D, \n    # but preprocessing.normalize expects 2D. Alternatively, we can use MinMaxScaler.\n    scaler = preprocessing.MinMaxScaler()\n    normalized_array = scaler.fit_transform(original_array.reshape(-1, 1)).flatten()\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.plot(original_array, label='Original Data', marker='o')\n    ax.plot(normalized_array, label='Normalized Data', marker='x')\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n\n    return original_array, normalized_array, ax",
+  "turns_used": 3,
+  "latency_sec": 17.56,
+  "api_calls": 3,
+  "prompt_tokens": 1019,
+  "output_tokens": 1808,
+  "error_history": [
+    "[candB_tests]  DESIRED: array([0. , 0.5, 1. ])\n\n=== test_normal_input (__main__.TestTaskFunc.test_normal_input) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpkm7m_ufk/check.py\", line 62, in test_normal_input\n    self.assertAlmostEqual(norm_arr.min(), 0.0)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.float64(-1.414213562373095) != 0.0 within 7 places (np.float64(1.414213562373095) difference)\n\nTEST_SUMMARY: ran=5 failed=3 errors=0"
+  ]
+}

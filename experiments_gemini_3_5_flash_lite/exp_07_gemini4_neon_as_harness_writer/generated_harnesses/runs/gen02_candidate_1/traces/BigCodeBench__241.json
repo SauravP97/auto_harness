@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1122, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by the normalize function.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. \n    The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\n\n    Parameters:\n    original (list or array-like): The input data to be converted and normalized.\n\n    Returns:\n    tuple:\n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    # Create numeric array from the original list\n    orig_array = np.array(original, dtype=float)\n    \n    # Handle the case where the array might be 1D or need reshaping for scaler if necessary,\n    # but preprocessing.normalize expects 2D array (samples, features). \n    # If 1D, reshape to 2D column vector, then flatten back if needed, or normalize along axis.\n    # Actually, preprocessing.normalize normalizes samples (rows) individually.\n    # Let's ensure proper handling for 1D inputs.\n    if orig_array.ndim == 1:\n        # Reshape to 2D for sklearn preprocessing.normalize, then flatten back\n        normalized_array = preprocessing.normalize(orig_array.reshape(1, -1))[0]\n    else:\n        normalized_array = preprocessing.normalize(orig_array)\n\n    # Plotting\n    fig, ax = plt.subplots()\n    \n    if orig_array.ndim == 1:\n        ax.plot(orig_array, label='Original')\n        ax.plot(normalized_array, label='Normalized')\n    else:\n        ax.plot(orig_array, label='Original')\n        ax.plot(normalized_array, label='Normalized')\n        \n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n\n    return orig_array, normalized_array, ax",
+  "turns_used": 2,
+  "latency_sec": 8.05,
+  "api_calls": 2,
+  "prompt_tokens": 819,
+  "output_tokens": 1106,
+  "error_history": []
+}

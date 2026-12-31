@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by the scale function.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the \"original\" list, normalize the array, \n    and draw the original and normalized arrays. The function will plot the \n    original and normalized arrays with a title of 'Original vs. Normalized Data'.\n\n    Parameters:\n    original (list): A list of numeric values.\n\n    Returns:\n    tuple:\n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    orig_array = np.array(original, dtype=float)\n    \n    # Reshape for preprocessing scale if 1D array\n    if orig_array.ndim == 1:\n        data_to_scale = orig_array.reshape(-1, 1)\n    else:\n        data_to_scale = orig_array\n        \n    normalized_array = preprocessing.scale(data_to_scale)\n    \n    if orig_array.ndim == 1:\n        normalized_array = normalized_array.flatten()\n\n    fig, ax = plt.subplots()\n    ax.plot(orig_array, label='Original')\n    ax.plot(normalized_array, label='Normalized')\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n\n    return orig_array, normalized_array, ax",
+  "turns_used": 4,
+  "latency_sec": 13.76,
+  "api_calls": 4,
+  "prompt_tokens": 3147,
+  "output_tokens": 1638,
+  "error_history": []
+}

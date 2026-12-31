@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": false,
+  "grader_error": "?     ^\n\n+ [50.19, 172.337, 78.324]\n?     ^^       ++      ++\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nFAILED (failures=1)",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight.\n    It also calculates and appends the average age, height, and weight at the end of the file.\n\n    Parameters:\n    filename (str): The path where the CSV file should be created.\n\n    Returns:\n    str: The path of the created CSV file.\n    \"\"\"\n    # Sample names for generation\n    first_names = [\"James\", \"Mary\", \"John\", \"Patricia\", \"Robert\", \"Jennifer\", \"Michael\", \"Linda\", \"William\", \"Elizabeth\"]\n    last_names = [\"Smith\", \"Johnson\", \"Williams\", \"Brown\", \"Jones\", \"Miller\", \"Davis\", \"Garcia\", \"Rodriguez\", \"Wilson\"]\n\n    ages = []\n    heights = []\n    weights = []\n    rows = []\n\n    for _ in range(PEOPLE_COUNT):\n        name = f\"{random.choice(first_names)} {random.choice(last_names)}\"\n        age = random.randint(18, 80)\n        height = round(random.uniform(150.0, 200.0), 1)\n        weight = round(random.uniform(50.0, 100.0), 1)\n\n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n\n        rows.append([name, age, height, weight])\n\n    avg_age = round(mean(ages), 1)\n    avg_height = round(mean(heights), 1)\n    avg_weight = round(mean(weights), 1)\n\n    os.makedirs(os.path.dirname(os.path.abspath(filename)), exist_ok=True)\n\n    with open(filename, mode='w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerow(COLUMNS)\n        writer.writerows(rows)\n        # Append average row\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n\n    return filename",
+  "turns_used": 3,
+  "latency_sec": 8.03,
+  "api_calls": 3,
+  "prompt_tokens": 3741,
+  "output_tokens": 2177,
+  "error_history": [
+    "[verify_initial]     res_path = task_func(filename)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3s2u2bbn/check.py\", line 55, in task_func\n    with open(filename, mode='w', newline='', encoding='utf-8') as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmphd6hf2i8/sub/people_data.csv'\n\nPASS_TESTS: test_csv_structure_and_row_count,test_data_generation_values,test_mocked_random_values,test_return_type_and_path\nFAIL_TESTS: \nERROR_TESTS: test_alternative_path\nTEST_SUMMARY: ra"
+  ]
+}

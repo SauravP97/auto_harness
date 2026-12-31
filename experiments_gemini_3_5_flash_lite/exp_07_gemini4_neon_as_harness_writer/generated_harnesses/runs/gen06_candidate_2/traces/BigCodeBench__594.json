@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/594",
+  "libs": [
+    "shutil",
+    "random",
+    "os",
+    "csv",
+    "datetime"
+  ],
+  "instruction_prompt": "Generate weather data for the specified number of hours, save it in a CSV file with colomns 'Time' and 'Condition' and back up the file to a backup directory.\nThe function should output with:\n    str: The path of the generated CSV file.\nYou should write self-contained code starting with:\n```\nimport csv\nimport os\nimport shutil\nfrom datetime import datetime\nfrom random import randint\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\ndef task_func(hours, output_dir=OUTPUT_DIR):\n```",
+  "passed": false,
+  "grader_error": "  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 977, in assert_called_with\n    raise AssertionError(_error_message()) from cause\nAssertionError: expected call not found.\nExpected: copy('./output/weather_data.csv', './output/backup/')\n  Actual: copy('./output/weather_data_20261231_112906.csv', './output/backup/weather_data_20261231_112906.csv')\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (failures=1)",
+  "final_solution": "import csv\nimport os\nimport shutil\nfrom datetime import datetime, timedelta\nfrom random import randint\n\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\n\ndef task_func(hours, output_dir=OUTPUT_DIR):\n    \"\"\"\n    Generate weather data for the specified number of hours, save it in a CSV file \n    with columns 'Time' and 'Condition' and back up the file to a backup directory.\n\n    Parameters:\n    - hours (int): Number of hours to generate weather data for.\n    - output_dir (str): Directory where the CSV file and its backup will be saved.\n\n    Returns:\n    - str: The path of the generated CSV file.\n    \"\"\"\n    if not os.path.exists(output_dir):\n        os.makedirs(output_dir)\n\n    # Define paths\n    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')\n    filename = f\"weather_data_{timestamp}.csv\"\n    file_path = os.path.join(output_dir, filename)\n\n    # Generate weather data\n    start_time = datetime.now()\n    weather_data = []\n    for i in range(hours):\n        current_time = start_time + timedelta(hours=i)\n        time_str = current_time.strftime('%Y-%m-%d %H:%M:%S')\n        condition = WEATHER_CONDITIONS[randint(0, len(WEATHER_CONDITIONS) - 1)]\n        weather_data.append({'Time': time_str, 'Condition': condition})\n\n    # Save to CSV\n    with open(file_path, mode='w', newline='', encoding='utf-8') as csv_file:\n        fieldnames = ['Time', 'Condition']\n        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)\n        writer.writeheader()\n        for row in weather_data:\n            writer.writerow(row)\n\n    # Back up the file\n    backup_dir = os.path.join(output_dir, 'backup')\n    if not os.path.exists(backup_dir):\n        os.makedirs(backup_dir)\n    \n    backup_path = os.path.join(backup_dir, filename)\n    shutil.copy(file_path, backup_path)\n\n    return file_path",
+  "turns_used": 4,
+  "latency_sec": 9.49,
+  "api_calls": 4,
+  "prompt_tokens": 3443,
+  "output_tokens": 2565,
+  "error_history": [
+    "[s2_fail] Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpp03vk80g/check.py\"\u001b[0m, line \u001b[35m58\u001b[0m, in \u001b[35m<module>\u001b[0m\n    class TestTaskFuncComplementary(\u001b[1;31munittest\u001b[0m.TestCase):\n                                    \u001b[1;31m^^^^^^^^\u001b[0m\n\u001b[1;35mNameError\u001b[0m: \u001b[35mname 'unittest' is not defined. Did you forget to import 'unittest'?\u001b[0m"
+  ]
+}

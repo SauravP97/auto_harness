@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "    result = subprocess.run(file_path, shell=True, capture_output=True)\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py\", line 556, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n    ^^^^^^^^^^^^^^\nValueError: not enough values to unpack (expected 2, got 0)\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (errors=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files as subprocesses concurrently.\n    \n    Parameters:\n    file_list (list of str/path-like): A list of files/commands to be executed as subprocesses.\n    \n    Returns:\n    list: The exit codes of the subprocesses, in the order corresponding to the input file_list.\n    \"\"\"\n    if not file_list:\n        return []\n\n    exit_codes = [None] * len(file_list)\n    exceptions = [None] * len(file_list)\n\n    def run_process(index, file_path):\n        try:\n            result = subprocess.run(file_path, shell=True, capture_output=True)\n            # Ensure returncode is explicitly treated as an int, especially when mocked with MagicMock\n            exit_codes[index] = int(result.returncode)\n        except Exception as e:\n            exceptions[index] = e\n\n    threads = []\n    for i, file_path in enumerate(file_list):\n        t = threading.Thread(target=run_process, args=(i, file_path))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    for exc in exceptions:\n        if exc is not None:\n            raise exc\n\n    return exit_codes",
+  "turns_used": 4,
+  "latency_sec": 8.18,
+  "api_calls": 4,
+  "prompt_tokens": 3475,
+  "output_tokens": 1653,
+  "error_history": [
+    "[verify_initial] === test_subprocess_exception_handling (__main__.TestTaskFunc.test_subprocess_exception_handling) ===\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 1424, in patched\n    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpcb8sk01s/check.py\", line 89, in test_subprocess_exception_handling\n    with self.assertRaises(OSError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^\nAssertionError: OSError not raised\n\nTEST_SUMMARY: ran=4 failed=2 errors=0",
+    "[call3_test_fail] === test_explicit_return_types_and_shape (__main__.TestTaskFunc.test_explicit_return_types_and_shape) ===\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 1424, in patched\n    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpw13bzkpf/check.py\", line 77, in test_explicit_return_types_and_shape\n    self.assertTrue(all((isinstance(code, int) for code in result)))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAsser"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.033s\n\nFAILED (failures=7)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores, then plots the frequency of each unique word.\n    All operations are case-insensitive. The frequency plot displays each unique word on the \n    x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\n\n    Parameters:\n    - mystrings (list of str): A list of words/strings to process and plot.\n    - text (str): A dummy parameter or input text for validation and counting frequencies. (Raises ValueError if empty).\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n\n    Raises:\n    - ValueError: If the input text is empty.\n    \n    Examples:\n    >>> ax = task_func([\"apple\", \"banana apple\", \"APPLE\"], \"some text\")\n    >>> isinstance(ax, plt.Axes)\n    True\n    \"\"\"\n    if not text or (isinstance(text, str) and text.strip() == \"\"):\n        raise ValueError(\"Input text cannot be empty.\")\n\n    if not mystrings:\n        fig, ax = plt.subplots()\n        return ax\n\n    # Normalize to lowercase and replace spaces with underscores\n    processed_words = [s.lower().replace(\" \", \"_\") for s in mystrings]\n\n    # Process text into words or tokens (split by whitespace or match exact words)\n    # The test cases imply words in text are space-separated or tokenized, let's normalize text words similarly or count occurrences.\n    # Alternatively, tokenize text by whitespace and normalize:\n    text_words = [w.lower() for w in text.split()]\n    text_counts = Counter(text_words)\n\n    # Get unique words in the order of first appearance from mystrings\n    unique_words = []\n    for w in processed_words:\n        if w not in unique_words:\n            unique_words.append(w)\n\n    # Frequencies come from the text (or 0 if not present in text)\n    # Wait, let's check how words with underscores in text are handled. If text contains \"apple apple banana\", \n    # words are space separated. If mystrings has \"apple\", its frequency in text is 2.\n    frequencies = [text_counts[w] for w in unique_words]\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    ax.set_xlabel(\"Words\")\n    ax.set_ylabel(\"Frequency\")\n    ax.set_xticks(range(len(unique_words)))\n    ax.set_xticklabels(unique_words, rotation=45, ha='right')\n\n    return ax",
+  "turns_used": 4,
+  "latency_sec": 8.81,
+  "api_calls": 4,
+  "prompt_tokens": 3452,
+  "output_tokens": 1935,
+  "error_history": [
+    "[test_fail] AssertionError: Lists differ: [np.int64(1), np.int64(1), np.int64(1)] != [2, 1, 0]\n\nFirst differing element 0:\nnp.int64(1)\n2\n\n- [np.int64(1), np.int64(1), np.int64(1)]\n+ [2, 1, 0]\n\nSUMMARY: ran=5 bad=3"
+  ]
+}

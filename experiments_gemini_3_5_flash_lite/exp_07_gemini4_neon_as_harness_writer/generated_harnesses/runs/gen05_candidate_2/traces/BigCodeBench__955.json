@@ -1,0 +1,23 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.029s\n\nFAILED (failures=6, errors=1)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores, then plots the frequency of each unique word.\n\n    Parameters:\n    - mystrings (list of str): List of strings/words to process.\n    - text (str): A string input text for validation (raises ValueError if empty).\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n    \"\"\"\n    if not text or not str(text).strip():\n        raise ValueError(\"Input text is empty.\")\n\n    if not mystrings:\n        raise ValueError(\"Input mystrings is empty.\")\n\n    # Case-insensitive processing\n    processed_words = []\n    for s in mystrings:\n        # Replace spaces with underscores and convert to lowercase for case-insensitivity\n        modified = s.replace(\" \", \"_\").lower()\n        processed_words.append(modified)\n\n    # Split text into words (case-insensitive) to count frequencies against text\n    text_words = [w.lower() for w in text.split()]\n    counts = Counter(text_words)\n    \n    # Get unique words in the order they appear after modification\n    unique_words = []\n    for word in processed_words:\n        if word not in unique_words:\n            unique_words.append(word)\n\n    frequencies = [counts[word] for word in unique_words]\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    \n    return ax",
+  "turns_used": 4,
+  "latency_sec": 9.17,
+  "api_calls": 4,
+  "prompt_tokens": 4120,
+  "output_tokens": 1632,
+  "error_history": [
+    "[verify_initial] + [2, 1]\n\n=== test_single_item_and_spaces (__main__.TestTaskFunc.test_single_item_and_spaces) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpku0kwau8/check.py\", line 83, in test_single_item_and_spaces\n    self.assertEqual(ax.patches[0].get_height(), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.int64(1) != 2\n\nTEST_SUMMARY: ran=3 failed=2 errors=0",
+    "[call3_test_fail] \nFAILED (failures=1)\n=== test_single_item_and_spaces (__main__.TestTaskFunc.test_single_item_and_spaces) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0gtdwanu/check.py\", line 82, in test_single_item_and_spaces\n    self.assertEqual(ax.patches[0].get_height(), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.int64(0) != 2\n\nTEST_SUMMARY: ran=3 failed=1 errors=0",
+    "[call4_test_fail] \nFAILED (failures=1)\n=== test_single_item_and_spaces (__main__.TestTaskFunc.test_single_item_and_spaces) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpy_9s7oe8/check.py\", line 83, in test_single_item_and_spaces\n    self.assertEqual(ax.patches[0].get_height(), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.int64(0) != 2\n\nTEST_SUMMARY: ran=3 failed=1 errors=0"
+  ]
+}

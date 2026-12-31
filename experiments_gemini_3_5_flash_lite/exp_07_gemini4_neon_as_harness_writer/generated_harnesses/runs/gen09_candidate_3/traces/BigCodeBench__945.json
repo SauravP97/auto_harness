@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/945",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Generates a time series of sales data starting from a specified date, then use linear regression to forecast future sales based on the provided or generated sales data.\nThe function should output with:\n    A numpy array containing the forecasted future sales for the same number of periods as the input data.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp4mejg1j7/check.py\", line 73, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=1)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n    \"\"\"\n    Generates a time series of sales data starting from a specified date, then uses linear regression \n    to forecast future sales based on the provided or generated sales data.\n\n    Parameters:\n    - start_date (str): The start date for the time series index if sales_data is generated.\n    - periods (int): The number of periods to generate if sales_data is not provided, and also \n                     the number of periods to forecast.\n    - freq (str): The frequency of the time series if sales_data is generated.\n    - sales_data (array-like or None): Optional pre-existing sales data. If None, synthetic \n                                       sales data will be generated.\n\n    Returns:\n    - numpy.ndarray: A numpy array containing the forecasted future sales for the same number of periods.\n    \"\"\"\n    # 1. Handle sales_data input\n    if sales_data is None:\n        # Generate synthetic sales data if none provided\n        rng = np.random.default_rng(42)\n        sales_data = rng.normal(loc=100, scale=10, size=periods) + np.arange(periods) * 2\n    \n    # Convert sales_data to a numpy array of floats\n    y = np.array(sales_data, dtype=float)\n    n = len(y)\n    \n    if n == 0:\n        return np.array([], dtype=float)\n\n    # 2. Prepare independent variable (time steps) for regression\n    X = np.arange(n).reshape(-1, 1)\n\n    # 3. Fit Linear Regression model\n    model = LinearRegression()\n    model.fit(X, y)\n\n    # 4. Forecast future sales for the same number of periods as the input data (or the specified periods if generated)\n    forecast_periods = n if sales_data is not None else periods\n    future_X = np.arange(n, n + forecast_periods).reshape(-1, 1)\n    forecast = model.predict(future_X)\n\n    return forecast",
+  "turns_used": 4,
+  "latency_sec": 18.16,
+  "api_calls": 4,
+  "prompt_tokens": 4088,
+  "output_tokens": 2264,
+  "error_history": [
+    "[diff_test_c0] score=(0, -1, 5, 6)     ...<12 lines>...\n        input_name=\"X\",\n    )\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by LinearRegression.\n\nMETRICS:5/6/1",
+    "[diff_test_c1] score=(0, 0, 4, 6) AssertionError: 13 != 5\n\n=== FAIL test_scalar_or_list_input_formats (__main__.TestTaskFunc.test_scalar_or_list_input_formats) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpkb_94opd/check.py\", line 83, in test_scalar_or_list_input_formats\n    self.assertEqual(len(res), 3)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\nAssertionError: 13 != 3\n\nMETRICS:4/6/0"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/1085",
+  "libs": [
+    "collections",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Analyzes the frequency of words in a given text after lowercasing, removing punctuation, splitting into words, and plots the top 10 most common words.\nThe function should output with:\n    list: A list of tuples containing the 10 most common words and their counts.\n    Axes: The matplotlib Axes object of the bar chart.\nYou should write self-contained code starting with:\n```\nimport re\nfrom collections import Counter\nimport matplotlib.pyplot as plt\ndef task_func(text):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import re\nfrom collections import Counter\nimport matplotlib.pyplot as plt\n\ndef task_func(text):\n    \"\"\"\n    Analyzes the frequency of words in a given text after lowercasing, removing punctuation, \n    splitting into words, and plots the top 10 most common words.\n\n    Parameters:\n    text (str): The input text to analyze.\n\n    Returns:\n    tuple: \n        - list: A list of tuples containing the 10 most common words and their counts, e.g., [('word', count), ...]\n        - Axes: The matplotlib Axes object of the bar chart.\n    \"\"\"\n    # 1. Lowercase the text\n    lower_text = text.lower()\n    \n    # 2. Remove punctuation using regex (keeping only alphanumeric characters and whitespace)\n    # Alternatively, replace non-word characters (except whitespace) with empty string.\n    cleaned_text = re.sub(r'[^\\w\\s]', '', lower_text)\n    \n    # 3. Split into words\n    words = cleaned_text.split()\n    \n    # 4. Count word frequencies\n    word_counts = Counter(words)\n    \n    # 5. Get the top 10 most common words\n    top_10 = word_counts.most_common(10)\n    \n    # 6. Plot the top 10 most common words as a bar chart\n    fig, ax = plt.subplots()\n    \n    if top_10:\n        # Unpack the words and counts for plotting\n        items = list(reversed(top_10))  # Reverse so the highest count is at the top of the horizontal bar chart or left-to-right\n        plot_words = [item[0] for item in items]\n        plot_counts = [item[1] for item in items]\n        \n        ax.barh(plot_words, plot_counts)\n        ax.set_xlabel('Frequency')\n        ax.set_ylabel('Words')\n        ax.set_title('Top 10 Most Common Words')\n    else:\n        ax.set_title('Top 10 Most Common Words (No Data)')\n        \n    return top_10, ax",
+  "turns_used": 2,
+  "latency_sec": 5.04,
+  "api_calls": 2,
+  "prompt_tokens": 792,
+  "output_tokens": 1066,
+  "error_history": []
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/916",
+  "libs": [
+    "pandas",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Visualize the distribution of stock closing prices using both a box plot and a histogram within a single figure. This function is designed to help understand the spread, central tendency, and the distribution shape of stock closing prices.\nNote that: The tile of the box plot is set to 'Box Plot of Closing Prices' and the title of the histogram is set to 'Histogram of Closing Prices'.\nThe function should output with:\n    tuple: A tuple containing two matplotlib.axes._axes.Axes objects: the first for the boxplot\n    and the second for the histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndef task_func(df: pd.DataFrame) -> tuple:\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpo4q1trq1/check.py\", line 69, in test_invalid_column\n    with self.assertRaises(KeyError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: KeyError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.160s\n\nFAILED (failures=2)",
+  "final_solution": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\ndef task_func(df: pd.DataFrame) -> tuple:\n    \"\"\"\n    Visualize the distribution of stock closing prices using both a box plot and a histogram within a single figure.\n    \n    Parameters:\n    df (pd.DataFrame): DataFrame containing stock data, expected to have a 'Close' column.\n    \n    Returns:\n    tuple: A tuple containing two matplotlib.axes._axes.Axes objects: the first for the boxplot\n           and the second for the histogram.\n    \"\"\"\n    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))\n    \n    # Check if 'Close' column exists, otherwise fallback to the first numeric column or empty series\n    close_data = df['Close'] if 'Close' in df.columns else df.select_dtypes(include='number').iloc[:, 0]\n    \n    # Box plot\n    sns.boxplot(y=close_data, ax=ax1, color='skyblue', fill=True)\n    ax1.set_title('Box Plot of Closing Prices')\n    ax1.set_ylabel('Closing Price')\n    \n    # Histogram\n    sns.histplot(close_data, ax=ax2, kde=True, color='skyblue')\n    ax2.set_title('Histogram of Closing Prices')\n    ax2.set_xlabel('Closing Price')\n    ax2.set_ylabel('Frequency')\n    \n    plt.tight_layout()\n    \n    return ax1, ax2",
+  "turns_used": 3,
+  "latency_sec": 11.35,
+  "api_calls": 3,
+  "prompt_tokens": 1494,
+  "output_tokens": 1399,
+  "error_history": []
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrape data from a given URL and save the scraped data to a CSV file.\n    \n    Parameters:\n    url (str): The URL to scrape data from.\n    \n    Returns:\n    str: The path of the CSV file where the scraped data is saved (CSV_FILE_PATH).\n    \"\"\"\n    # Fetch the HTML content from the URL\n    req = urllib.request.Request(\n        url, \n        headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}\n    )\n    with urllib.request.urlopen(req) as response:\n        html_content = response.read().decode('utf-8')\n\n    # Parse the HTML using BeautifulSoup\n    soup = BeautifulSoup(html_content, 'html.parser')\n\n    # Extract all text paragraphs or relevant data (e.g., text from <p> tags)\n    # If no <p> tags are present, extract body text or headers as a fallback\n    paragraphs = soup.find_all('p')\n    if paragraphs:\n        data = [p.get_text(strip=True) for p in paragraphs if p.get_text(strip=True)]\n    else:\n        # Fallback to extracting all visible text lines if no paragraphs found\n        text = soup.get_text()\n        data = [line.strip() for line in text.splitlines() if line.strip()]\n\n    # Save the scraped data to the CSV file\n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        # Write header\n        writer.writerow(['Scraped Content'])\n        # Write each scraped item\n        for item in data:\n            writer.writerow([item])\n\n    return CSV_FILE_PATH",
+  "turns_used": 3,
+  "latency_sec": 7.67,
+  "api_calls": 3,
+  "prompt_tokens": 2195,
+  "output_tokens": 2061,
+  "error_history": [
+    "[cand_b] === test_scraping_p_tags (__main__.TestTaskFunc.test_scraping_p_tags) ===\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 1424, in patched\n    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp34a943x3/check.py\", line 98, in test_scraping_p_tags\n    self.assertIn(['First paragraph'], reader)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "1\n0\n\n- [1, 1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files as subprocesses concurrently.\n    \n    Parameters:\n    - file_list (list of str): A list of file paths/commands to be executed.\n    \n    Returns:\n    - list: The exit codes of the subprocesses corresponding to each file in file_list.\n    \"\"\"\n    if not file_list:\n        return []\n\n    exit_codes = [None] * len(file_list)\n\n    def run_process(index, file_path):\n        try:\n            # Run the file as a subprocess. Depending on the environment, \n            # files might need to be run with python or directly executed. \n            # Here we run them using standard subprocess.run, treating each element as a command or script path.\n            # Using shell=True or passing as list depends on input format, but standard list/string handling \n            # via subprocess.run is robust. If file_list contains paths, running via python or directly:\n            # Let's use subprocess.run with the file path directly (assuming executable or handled by OS),\n            # or wrapped if necessary. Standard behavior for running a file is subprocess.run([file_path]).\n            result = subprocess.run([file_path], capture_output=True)\n            exit_codes[index] = result.returncode\n        except Exception:\n            # If the process fails to start (e.g., file not found), return a non-zero exit code or handle gracefully.\n            exit_codes[index] = 1\n\n    threads = []\n    for i, file_path in enumerate(file_list):\n        t = threading.Thread(target=run_process, args=(i, file_path))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 4,
+  "latency_sec": 7.91,
+  "api_calls": 4,
+  "prompt_tokens": 3534,
+  "output_tokens": 1657,
+  "error_history": [
+    "[verify_initial] AssertionError: Lists differ: [1] != [42]\n\nFirst differing element 0:\n1\n42\n\n- [1]\n+ [42]\n\nTEST_SUMMARY: ran=4 failed=3 errors=0",
+    "[call3_test_fail] AssertionError: Lists differ: [<MagicMock name='Popen().returncode' id='4459568432'>] != [42]\n\nFirst differing element 0:\n<MagicMock name='Popen().returncode' id='4459568432'>\n42\n\n- [<MagicMock name='Popen().returncode' id='4459568432'>]\n+ [42]\n\nTEST_SUMMARY: ran=4 failed=3 errors=0",
+    "[call4_test_fail] AssertionError: Lists differ: [<MagicMock name='Popen().returncode' id='4431191344'>] != [42]\n\nFirst differing element 0:\n<MagicMock name='Popen().returncode' id='4431191344'>\n42\n\n- [<MagicMock name='Popen().returncode' id='4431191344'>]\n+ [42]\n\nTEST_SUMMARY: ran=4 failed=3 errors=0"
+  ]
+}

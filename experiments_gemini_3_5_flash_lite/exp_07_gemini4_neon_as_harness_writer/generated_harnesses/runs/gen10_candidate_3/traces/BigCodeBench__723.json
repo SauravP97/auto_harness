@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrape data from a given URL and save the scraped data to a CSV file.\n    \n    Parameters:\n        url (str): The URL of the webpage to scrape.\n        \n    Returns:\n        str: The path of the CSV file where the scraped data is saved.\n    \"\"\"\n    # Fetch the webpage content\n    req = urllib.request.Request(\n        url, \n        headers={'User-Agent': 'Mozilla/5.0'}\n    )\n    with urllib.request.urlopen(req) as response:\n        html_content = response.read().decode('utf-8')\n    \n    # Parse HTML using BeautifulSoup\n    soup = BeautifulSoup(html_content, 'html.parser')\n    \n    # Look for tables or generic list items/headings to scrape. \n    # To make it robust, we can extract all table rows, or if no tables exist, \n    # extract headings and paragraphs. Let's look for tables first.\n    tables = soup.find_all('table')\n    \n    data = []\n    if tables:\n        for table in tables:\n            rows = table.find_all('tr')\n            for row in rows:\n                cols = row.find_all(['th', 'td'])\n                cols = [ele.text.strip() for ele in cols]\n                if cols:\n                    data.append(cols)\n    else:\n        # Fallback: scrape headings and paragraphs if no tables are found\n        elements = soup.find_all(['h1', 'h2', 'h3', 'p'])\n        for el in elements:\n            text = el.text.strip()\n            if text:\n                data.append([el.name, text])\n                \n    # If still no data, get all text lines\n    if not data:\n        for text in soup.stripped_strings:\n            data.append([text])\n\n    # Save data to CSV file\n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerows(data)\n        \n    return CSV_FILE_PATH",
+  "turns_used": 4,
+  "latency_sec": 8.76,
+  "api_calls": 4,
+  "prompt_tokens": 4196,
+  "output_tokens": 2012,
+  "error_history": [
+    "[test_fail_c2] Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0f284yra/check.py\", line 127, in _run_all\n    try: _f()\n         ~~^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp0f284yra/check.py\", line 107, in test_network_error_propagates_unmasked\n    assert str(e) == 'Network down'\n           ^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\nSUMMARY ran=5 bad=1",
+    "[test_fail_c3] Missing top-level definition 'task_func'."
+  ]
+}

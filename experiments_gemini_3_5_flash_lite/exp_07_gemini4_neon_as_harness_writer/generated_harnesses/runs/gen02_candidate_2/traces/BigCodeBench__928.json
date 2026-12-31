@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/928",
+  "libs": [
+    "collections",
+    "itertools",
+    "string"
+  ],
+  "instruction_prompt": "Create a dictionary containing all possible two-letter combinations of the lowercase English alphabets. The dictionary values represent the frequency of these two-letter combinations in the given word. If a combination does not appear in the word, its value will be 0.\nThe function should output with:\n    dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.\nYou should write self-contained code starting with:\n```\nfrom collections import Counter\nimport itertools\nimport string\ndef task_func(word: str) -> dict:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "from collections import Counter\nimport itertools\nimport string\n\ndef task_func(word: str) -> dict:\n    \"\"\"\n    Create a dictionary containing all possible two-letter combinations of the \n    lowercase English alphabets. The dictionary values represent the frequency \n    of these two-letter combinations in the given word (overlapping occurrences). \n    If a combination does not appear in the word, its value will be 0.\n\n    Parameters:\n    word (str): The input string to analyze.\n\n    Returns:\n    dict: A dictionary mapping every two-letter combination of lowercase \n          English letters (676 keys) to its frequency in the word.\n    \"\"\"\n    # Generate all possible 2-letter combinations using string.ascii_lowercase\n    all_combinations = [''.join(p) for p in itertools.product(string.ascii_lowercase, repeat=2)]\n    \n    # Initialize the result dictionary with all combinations set to 0\n    result = {combo: 0 for combo in all_combinations}\n    \n    # Convert word to lowercase to handle uppercase characters gracefully\n    word = word.lower()\n    \n    # Extract overlapping two-character sliding windows from the word\n    # Non-alphabetic characters will be part of the window if present, \n    # but since they are not in `result`, they won't affect valid letter counts.\n    # However, to be strictly accurate and ignore invalid combinations or \n    # ensure we only count pure alphabetical pairs, we can check if both chars are alphabetic.\n    pairs = [word[i:i+2] for i in range(len(word) - 1)]\n    \n    # Count valid alphabetical pairs\n    valid_pairs = [pair for pair in pairs if pair[0] in string.ascii_lowercase and pair[1] in string.ascii_lowercase]\n    pair_counts = Counter(valid_pairs)\n    \n    # Update the initialized result with actual counts\n    for pair, count in pair_counts.items():\n        if pair in result:\n            result[pair] = count\n            \n    return result",
+  "turns_used": 3,
+  "latency_sec": 6.65,
+  "api_calls": 3,
+  "prompt_tokens": 1568,
+  "output_tokens": 1530,
+  "error_history": []
+}

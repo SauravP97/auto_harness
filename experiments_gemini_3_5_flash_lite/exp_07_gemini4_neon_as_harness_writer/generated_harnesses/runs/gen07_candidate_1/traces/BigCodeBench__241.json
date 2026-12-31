@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by MinMaxScaler.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the \"original\" list, normalize the array, \n    and draw the original and normalized arrays.\n\n    Parameters:\n    original (list): A list of numeric values.\n\n    Returns:\n    tuple: \n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    # Create a numeric array from the original list\n    orig_array = np.array(original, dtype=float)\n    \n    # Reshape for preprocessing if 1D (MinMaxScaler expects 2D array: n_samples, n_features)\n    # However, standard normalization on a 1D vector can also be done via reshape or preprocessing.\n    # Let's use sklearn's MinMaxScaler or scale, or simply min-max formula: (x - min) / (max - min)\n    # Or preprocessing.normalize / preprocessing.MinMaxScaler. \n    # Using MinMaxScaler for [0, 1] normalization:\n    scaler = preprocessing.MinMaxScaler()\n    if orig_array.ndim == 1:\n        norm_array = scaler.fit_transform(orig_array.reshape(-1, 1)).flatten()\n    else:\n        norm_array = scaler.fit_transform(orig_array)\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.plot(orig_array, label='Original Data')\n    ax.plot(norm_array, label='Normalized Data')\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n\n    return orig_array, norm_array, ax",
+  "turns_used": 4,
+  "latency_sec": 13.33,
+  "api_calls": 4,
+  "prompt_tokens": 4410,
+  "output_tokens": 2391,
+  "error_history": [
+    "[cand_a]   File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/matplotlib/transforms.py\", line 1147, in __init__\n    _api.check_isinstance(Transform, transform=transform)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/matplotlib/_api/__init__.py\", line 150, in check_isinstance\n    raise TypeError(\n    ...<4 lines>...\n            t",
+    "[cand_b]   File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/matplotlib/transforms.py\", line 1147, in __init__\n    _api.check_isinstance(Transform, transform=transform)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/matplotlib/_api/__init__.py\", line 150, in check_isinstance\n    raise TypeError(\n    ...<4 lines>...\n            t",
+    "[cand_c]   File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/matplotlib/transforms.py\", line 1147, in __init__\n    _api.check_isinstance(Transform, transform=transform)\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/matplotlib/_api/__init__.py\", line 150, in check_isinstance\n    raise TypeError(\n    ...<4 lines>...\n            t"
+  ]
+}

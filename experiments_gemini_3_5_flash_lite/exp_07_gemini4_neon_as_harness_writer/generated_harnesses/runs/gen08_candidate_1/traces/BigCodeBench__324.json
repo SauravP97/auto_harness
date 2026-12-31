@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "1\n0\n\n- [1, 1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files as subprocesses concurrently.\n    \n    Parameters:\n    file_list (list): A list of file paths or commands to be executed as subprocesses.\n                      Each element can be a string or a list of arguments suitable for subprocess.run.\n                      \n    Returns:\n    list: The exit codes of the subprocesses.\n    \"\"\"\n    if not file_list:\n        return []\n\n    exit_codes = [None] * len(file_list)\n\n    def run_process(index, file_item):\n        try:\n            # If the item is a string, we might want to pass it as a shell command or split it,\n            # but standard practice for file execution could vary. Here we check type.\n            if isinstance(file_item, str):\n                cmd = [file_item]\n            else:\n                cmd = file_item\n            \n            result = subprocess.run(cmd, capture_output=True)\n            exit_codes[index] = result.returncode\n        except Exception as e:\n            # If execution fails entirely (e.g., file not found), return a non-zero exit code (e.g., 1 or -1)\n            # or capture exception behavior as appropriate. Let's use 1 as a generic failure exit code.\n            exit_codes[index] = 1\n\n    threads = []\n    for i, file_item in enumerate(file_list):\n        t = threading.Thread(target=run_process, args=(i, file_item))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 2,
+  "latency_sec": 3.91,
+  "api_calls": 2,
+  "prompt_tokens": 774,
+  "output_tokens": 916,
+  "error_history": []
+}

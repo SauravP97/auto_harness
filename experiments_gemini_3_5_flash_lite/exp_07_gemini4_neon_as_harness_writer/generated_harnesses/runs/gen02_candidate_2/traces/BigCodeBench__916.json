@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/916",
+  "libs": [
+    "pandas",
+    "matplotlib",
+    "seaborn"
+  ],
+  "instruction_prompt": "Visualize the distribution of stock closing prices using both a box plot and a histogram within a single figure. This function is designed to help understand the spread, central tendency, and the distribution shape of stock closing prices.\nNote that: The tile of the box plot is set to 'Box Plot of Closing Prices' and the title of the histogram is set to 'Histogram of Closing Prices'.\nThe function should output with:\n    tuple: A tuple containing two matplotlib.axes._axes.Axes objects: the first for the boxplot\n    and the second for the histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\ndef task_func(df: pd.DataFrame) -> tuple:\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp2m562l2v/check.py\", line 84, in test_invalid_column\n    with self.assertRaises(KeyError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: KeyError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.142s\n\nFAILED (failures=1)",
+  "final_solution": "import pandas as pd\nimport matplotlib.pyplot as plt\nimport seaborn as sns\n\ndef task_func(df: pd.DataFrame) -> tuple:\n    \"\"\"\n    Visualize the distribution of stock closing prices using both a box plot and a histogram within a single figure.\n\n    Parameters:\n    df (pd.DataFrame): A pandas DataFrame containing stock data.\n\n    Returns:\n    tuple: A tuple containing two matplotlib.axes._axes.Axes objects: (ax_box, ax_hist).\n    \"\"\"\n    # Identify the target column for closing prices\n    possible_columns = ['Close', 'closing_price', 'close', 'Closing Price']\n    target_col = None\n    for col in possible_columns:\n        if col in df.columns:\n            target_col = col\n            break\n    \n    if target_col is None:\n        # Fallback to the first numeric column if none of the standard names match\n        numeric_cols = df.select_dtypes(include='number').columns\n        if len(numeric_cols) > 0:\n            target_col = numeric_cols[0]\n        else:\n            raise ValueError(\"No suitable numeric column found for closing prices.\")\n\n    # Extract and clean the series data\n    data = pd.to_numeric(df[target_col], errors='coerce').dropna()\n\n    # Create a figure with two subplots\n    fig, (ax_box, ax_hist) = plt.subplots(nrows=2, ncols=1, figsize=(8, 8), sharex=False)\n\n    # Box plot\n    sns.boxplot(x=data, ax=ax_box)\n    ax_box.set_title('Box Plot of Closing Prices')\n    ax_box.set_xlabel('')\n\n    # Histogram\n    sns.histplot(data, kde=True, ax=ax_hist)\n    ax_hist.set_title('Histogram of Closing Prices')\n    ax_hist.set_xlabel(target_col)\n\n    plt.tight_layout()\n\n    return ax_box, ax_hist",
+  "turns_used": 3,
+  "latency_sec": 11.55,
+  "api_calls": 3,
+  "prompt_tokens": 2199,
+  "output_tokens": 1710,
+  "error_history": []
+}

@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/870",
+  "libs": [
+    "pandas",
+    "numpy",
+    "itertools"
+  ],
+  "instruction_prompt": "Calculate the mean of numerical values in each position across tuples in a list. Non-numeric values are ignored, and means are computed only from available data. That means that missing data in some of the tuples is simply ignored. A DataFrame with one columns named 'Mean Value' which contains the mean values for all tuple positions. The index is according to this scheme: 'Position i' where i is the current position. If an empty list is passed, then an empty DataFrame is returned. >>> data = [('a', '1', 2.1), ('b', 21, 'c'), (12, 3, 4.3), (['d'], 4, 5.4), ('e', 5, 6.5)] >>> df = task_func() >>> print(df) Mean Value Position 0         NaN Position 1         3.0 Position 2         4.3\nThe function should output with:\n    DataFrame: A pandas DataFrame with the mean values of the numerical data at each position.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport itertools\ndef task_func(data_list=[('a', 1, 2.1), ('b', 2, 3.2), ('c', 3, 4.3), ('d', 4, 5.4), ('e', 5, 6.5)]):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport itertools\nimport unittest\n\ndef task_func(data_list=[('a', 1, 2.1), ('b', 2, 3.2), ('c', 3, 4.3), ('d', 4, 5.4), ('e', 5, 6.5)]):\n    \"\"\"\n    Calculate the mean of numerical values in each position across tuples in a list.\n    Non-numeric values are ignored, and means are computed only from available data.\n    \n    Parameters:\n    - data_list (list of tuples): Input data containing heterogeneous types.\n    \n    Returns:\n    - DataFrame: A pandas DataFrame with the mean values of the numerical data at each position.\n    \"\"\"\n    if not data_list:\n        return pd.DataFrame(columns=['Mean Value'])\n    \n    # Find the maximum length of the tuples to know how many positions to evaluate.\n    max_len = max(len(t) for t in data_list)\n    \n    means = []\n    for i in range(max_len):\n        # Extract values at position i, ensuring the tuple is long enough\n        values = []\n        for t in data_list:\n            if len(t) > i:\n                val = t[i]\n                # Check if the value is numerical (int, float) and not boolean\n                if isinstance(val, (int, float)) and not isinstance(val, bool):\n                    values.append(val)\n        \n        if values:\n            means.append(np.mean(values))\n        else:\n            means.append(np.nan)\n            \n    index_labels = [f'Position {i}' for i in range(max_len)]\n    \n    df = pd.DataFrame({'Mean Value': means}, index=index_labels)\n    return df",
+  "turns_used": 4,
+  "latency_sec": 11.26,
+  "api_calls": 4,
+  "prompt_tokens": 4949,
+  "output_tokens": 2048,
+  "error_history": [
+    "[verify] Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpjb8n2bfn/check.py\"\u001b[0m, line \u001b[35m53\u001b[0m, in \u001b[35m<module>\u001b[0m\n    class TestTaskFunc(\u001b[1;31munittest\u001b[0m.TestCase):\n                       \u001b[1;31m^^^^^^^^\u001b[0m\n\u001b[1;35mNameError\u001b[0m: \u001b[35mname 'unittest' is not defined. Did you forget to import 'unittest'?\u001b[0m",
+    "[repair_test]     self.assertTrue(np.isnan(df.loc['Position 0', 'Mean Value']))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.False_ is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (failures=3)\n\nSUMMARY: ran=5 bad=3",
+    "[repair_test] Traceback (most recent call last):\n  File \u001b[35m\"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_hhfkgjp/check.py\"\u001b[0m, line \u001b[35m51\u001b[0m, in \u001b[35m<module>\u001b[0m\n    class TestTaskFunc(\u001b[1;31munittest\u001b[0m.TestCase):\n                       \u001b[1;31m^^^^^^^^\u001b[0m\n\u001b[1;35mNameError\u001b[0m: \u001b[35mname 'unittest' is not defined. Did you forget to import 'unittest'?\u001b[0m"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp61jcl81p/check.py\", line 21, in task_func\n    if not data.empty and 'month' in data.columns:\n           ^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'empty'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): DataFrame containing 'month' and 'value' columns.\n                         The data can be for a single year, or the year can be extracted \n                         from the context or assumed from the data.\n                         \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    # Extract year from 'month' column if available or fallback\n    year = 'yyyy'\n    if not data.empty and 'month' in data.columns:\n        try:\n            year = str(pd.to_datetime(data['month']).dt.year.iloc[0])\n        except Exception:\n            pass\n\n    ax.bar(data['month'], data['value'])\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 8.36,
+  "api_calls": 3,
+  "prompt_tokens": 2334,
+  "output_tokens": 1285,
+  "error_history": [
+    "[verify_initial] - Monthly Data for yyyy\n?                  ^^^^\n+ Monthly Data for 2021\n?                  ^^^^\n\n\nPASS_TESTS: test_empty_input\nFAIL_TESTS: test_normal_input,test_return_type_and_labels,test_single_month_boundary\nERROR_TESTS: \nTEST_SUMMARY: ran=4 passed=1 failed=3 errors=0"
+  ]
+}

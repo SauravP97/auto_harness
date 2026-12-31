@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/969",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Computes the MinMax-normalized cumulative sum for each numeric column in the given DataFrame.\nThe function should raise the exception for: TypeError: If the DataFrame contains non-numeric data types. ValueError: If the DataFrame is empty or contains NaN values.\nThe function should output with:\n    pd.DataFrame: A DataFrame where each column contains the normalized cumulative sum of the\n    respective column in the input DataFrame, retaining the original column names.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nimport pandas as pd\ndef task_func(df: pd.DataFrame) -> pd.DataFrame:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import numpy as np\nfrom sklearn.preprocessing import MinMaxScaler\nimport pandas as pd\n\ndef task_func(df: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"\n    Computes the MinMax-normalized cumulative sum for each numeric column in the given DataFrame.\n\n    Parameters:\n    df (pd.DataFrame): The input pandas DataFrame containing numeric data.\n\n    Returns:\n    pd.DataFrame: A DataFrame where each column contains the normalized cumulative sum of the\n                  respective column in the input DataFrame, retaining the original column names.\n\n    Raises:\n    TypeError: If the DataFrame contains non-numeric data types.\n    ValueError: If the DataFrame is empty or contains NaN values.\n    \"\"\"\n    if df.empty:\n        raise ValueError(\"DataFrame is empty.\")\n    \n    if df.isna().any().any():\n        raise ValueError(\"DataFrame contains NaN values.\")\n        \n    for col in df.columns:\n        if not np.issubdtype(df[col].dtype, np.number):\n            raise TypeError(\"DataFrame contains non-numeric data types.\")\n\n    # Compute cumulative sum\n    cumsum_df = df.cumsum()\n\n    # Apply MinMax normalization\n    scaler = MinMaxScaler()\n    normalized_array = scaler.fit_transform(cumsum_df)\n\n    # Return as DataFrame with original column names and index\n    return pd.DataFrame(normalized_array, columns=df.columns, index=df.index)",
+  "turns_used": 4,
+  "latency_sec": 15.65,
+  "api_calls": 4,
+  "prompt_tokens": 3529,
+  "output_tokens": 1796,
+  "error_history": [
+    "[diff_test_c0] score=(0, -1, 4, 6) AttributeError: module 'pandas.testing' has no attribute 'IndexEquals'\n\n=== FAIL test_valid_numeric_dataframe (__main__.TestTaskFunc.test_valid_numeric_dataframe) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp88q7ydsl/check.py\", line 47, in test_valid_numeric_dataframe\n    self.assertTrue((result.values >= 0.0).all() and (result.values <= 1.0).a",
+    "[diff_test_c1] score=(0, -1, 4, 6) AttributeError: module 'pandas.testing' has no attribute 'IndexEquals'\n\n=== FAIL test_valid_numeric_dataframe (__main__.TestTaskFunc.test_valid_numeric_dataframe) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpentkk7rp/check.py\", line 52, in test_valid_numeric_dataframe\n    self.assertTrue((result.values >= 0.0).all() and (result.values <= 1.0).a",
+    "[call4_no_improve] score=(0, -1, 4, 6) AttributeError: module 'pandas.testing' has no attribute 'IndexEquals'\n\n=== FAIL test_valid_numeric_dataframe (__main__.TestTaskFunc.test_valid_numeric_dataframe) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpsra2ac52/check.py\", line 48, in test_valid_numeric_dataframe\n    self.assertTrue((result"
+  ]
+}

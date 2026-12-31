@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by MinMaxScaler.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    # Convert input to a numpy array\n    orig_array = np.array(original)\n    \n    # Normalize the array using MinMaxScaler (or StandardScaler)\n    scaler = preprocessing.MinMaxScaler()\n    \n    # If the input is 1D, sklearn scalers generally expect 2D arrays (samples x features).\n    # Reshape if necessary, then flatten back if it was 1D.\n    is_1d = (orig_array.ndim == 1)\n    if is_1d:\n        data_to_scale = orig_array.reshape(-1, 1)\n    else:\n        data_to_scale = orig_array\n        \n    norm_data = scaler.fit_transform(data_to_scale)\n    \n    if is_1d:\n        norm_array = norm_data.ravel()\n    else:\n        norm_array = norm_data\n\n    # Create the plot\n    fig, ax = plt.subplots()\n    ax.plot(orig_array, label='Original')\n    ax.plot(norm_array, label='Normalized')\n    ax.set_title('Original vs. Normalized Data')\n    \n    return orig_array, norm_array, ax",
+  "turns_used": 3,
+  "latency_sec": 9.53,
+  "api_calls": 3,
+  "prompt_tokens": 1585,
+  "output_tokens": 1253,
+  "error_history": []
+}

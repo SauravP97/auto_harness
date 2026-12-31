@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrape data from a given URL and save the scraped data to a CSV file.\n\n    Parameters:\n        url (str): The URL of the webpage to scrape.\n\n    Returns:\n        CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\n    \"\"\"\n    # Fetch the webpage content\n    req = urllib.request.Request(\n        url,\n        headers={'User-Agent': 'Mozilla/5.0'}\n    )\n    with urllib.request.urlopen(req) as response:\n        html_content = response.read().decode('utf-8')\n\n    # Parse HTML using BeautifulSoup\n    soup = BeautifulSoup(html_content, 'html.parser')\n\n    # Attempt to find tabular data or collect headings/paragraphs as a fallback\n    rows_data = []\n\n    # Look for tables first\n    tables = soup.find_all('table')\n    if tables:\n        for table in tables:\n            for tr in table.find_all('tr'):\n                cols = [td.get_text(strip=True) for td in tr.find_all(['th', 'td'])]\n                if cols:\n                    rows_data.append(cols)\n    \n    # If no tables found, extract general headings or text blocks\n    if not rows_data:\n        # Collect all headers and paragraphs\n        elements = soup.find_all(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p'])\n        for el in elements:\n            text = el.get_text(strip=True)\n            if text:\n                rows_data.append([el.name, text])\n\n    # If still empty, grab the page title or a default message\n    if not rows_data:\n        title = soup.title.string if soup.title and soup.title.string else 'No data'\n        rows_data.append(['Title', title.strip()])\n\n    # Save data to CSV file\n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerows(rows_data)\n\n    return CSV_FILE_PATH",
+  "turns_used": 3,
+  "latency_sec": 7.41,
+  "api_calls": 3,
+  "prompt_tokens": 3376,
+  "output_tokens": 2043,
+  "error_history": [
+    "[verify_initial]     result = task_func('http://example.com/test')\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfkc5_flg/check.py\", line 27, in task_func\n    with urllib.request.urlopen(req) as response:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^\nTypeError: 'types.SimpleNamespace' object does not support the context manager protocol\n\nPASS_TESTS: \nFAIL_TESTS: \nERROR_TESTS: test_different_url_formats,test_empty_or_minimal_html,test_normal_scraping_and_csv_creation,test_return_type_and_csv_path\nTEST_SUMMARY: ran=4 passed=0 failed=0 errors=4"
+  ]
+}

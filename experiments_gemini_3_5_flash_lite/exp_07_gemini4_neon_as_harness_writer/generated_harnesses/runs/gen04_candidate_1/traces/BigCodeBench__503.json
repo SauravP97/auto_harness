@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/503",
+  "libs": [
+    "pandas",
+    "datetime",
+    "numpy"
+  ],
+  "instruction_prompt": "Create a DataFrame of stock prices for a specified number of days in the past using random data.\nThe function should output with:\n    DataFrame: A pandas DataFrame containing random stock prices for the specified number of days.\n    Prices are floats in [0.0,1.0).\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport pandas as pd\nfrom datetime import datetime\ndef task_func(\n    days_in_past=7, stock_names=[\"AAPL\", \"GOOGL\", \"MSFT\", \"AMZN\", \"FB\"], random_seed=0\n):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp62a3zh4k/check.py\", line 106, in test_case_5\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 8 tests in 0.010s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import numpy as np\nimport pandas as pd\nfrom datetime import datetime, timedelta\n\ndef task_func(\n    days_in_past=7, stock_names=[\"AAPL\", \"GOOGL\", \"MSFT\", \"AMZN\", \"FB\"], random_seed=0\n):\n    \"\"\"\n    Create a DataFrame of stock prices for a specified number of days in the past using random data.\n    \n    Parameters:\n    - days_in_past (int): Number of past days to generate data for.\n    - stock_names (list of str): List of stock ticker symbols.\n    - random_seed (int): Seed for the random number generator for reproducibility.\n    \n    Returns:\n    - DataFrame: A pandas DataFrame containing random stock prices for the specified number of days.\n                 Prices are floats in [0.0, 1.0). The index consists of dates.\n    \"\"\"\n    if random_seed is not None:\n        np.random.seed(random_seed)\n        \n    # Generate dates from `days_in_past` days ago up to today\n    end_date = datetime.now().date()\n    start_date = end_date - timedelta(days=days_in_past - 1) if days_in_past > 0 else end_date\n    \n    # Create a date range\n    dates = pd.date_range(start=start_date, periods=days_in_past, freq='D')\n    \n    # Generate random prices between 0.0 (inclusive) and 1.0 (exclusive)\n    prices = np.random.uniform(0.0, 1.0, size=(days_in_past, len(stock_names)))\n    \n    # Create the DataFrame\n    df = pd.DataFrame(prices, index=dates, columns=stock_names)\n    \n    return df",
+  "turns_used": 2,
+  "latency_sec": 5.5,
+  "api_calls": 2,
+  "prompt_tokens": 952,
+  "output_tokens": 1140,
+  "error_history": []
+}

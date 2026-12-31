@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/928",
+  "libs": [
+    "collections",
+    "itertools",
+    "string"
+  ],
+  "instruction_prompt": "Create a dictionary containing all possible two-letter combinations of the lowercase English alphabets. The dictionary values represent the frequency of these two-letter combinations in the given word. If a combination does not appear in the word, its value will be 0.\nThe function should output with:\n    dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.\nYou should write self-contained code starting with:\n```\nfrom collections import Counter\nimport itertools\nimport string\ndef task_func(word: str) -> dict:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "from collections import Counter\nimport itertools\nimport string\n\ndef task_func(word: str) -> dict:\n    \"\"\"\n    Create a dictionary containing all possible two-letter combinations of the lowercase English alphabets. \n    The dictionary values represent the frequency of these two-letter combinations in the given word. \n    If a combination does not appear in the word, its value will be 0.\n\n    Parameters:\n    word (str): The input word to analyze.\n\n    Returns:\n    dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.\n    \"\"\"\n    # Generate all possible two-letter combinations of lowercase English alphabet\n    letters = string.ascii_lowercase\n    all_combinations = [''.join(comb) for comb in itertools.product(letters, repeat=2)]\n    \n    # Initialize the dictionary with 0 counts\n    result = {comb: 0 for comb in all_combinations}\n    \n    # Count overlapping occurrences of two-letter combinations in the word\n    # (or consecutive pairs, depending on standard sliding window of length 2)\n    # Usually, combinations in a word refer to adjacent characters or sliding windows.\n    # Let's count sliding windows of length 2:\n    if len(word) >= 2:\n        pairs = [word[i:i+2] for i in range(len(word) - 1)]\n        counts = Counter(pairs)\n        for comb in counts:\n            if comb in result:\n                result[comb] = counts[comb]\n                \n    return result",
+  "turns_used": 2,
+  "latency_sec": 4.29,
+  "api_calls": 2,
+  "prompt_tokens": 1010,
+  "output_tokens": 907,
+  "error_history": []
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrape data from a given URL and save the scraped data to a CSV file.\n    \n    Parameters:\n    url (str): The URL to scrape data from.\n    \n    Returns:\n    str: The path of the CSV file where the scraped data is saved.\n    \"\"\"\n    # Open the URL and read the HTML content\n    req = urllib.request.Request(\n        url, \n        headers={'User-Agent': 'Mozilla/5.0'}\n    )\n    with urllib.request.urlopen(req) as response:\n        html_content = response.read()\n\n    # Parse the HTML using BeautifulSoup\n    soup = BeautifulSoup(html_content, 'html.parser')\n\n    # Find tables or extract structured data. As a general scraping approach,\n    # we can look for tables first. If a table is found, extract its rows.\n    # Otherwise, extract all headings and paragraphs or list items.\n    rows_data = []\n    \n    table = soup.find('table')\n    if table:\n        for tr in table.find_all('tr'):\n            row = [td.get_text(strip=True) for td in tr.find_all(['th', 'td'])]\n            if row:\n                rows_data.append(row)\n    else:\n        # Fallback: extract main text elements like headers and paragraphs\n        for element in soup.find_all(['h1', 'h2', 'h3', 'p', 'li']):\n            text = element.get_text(strip=True)\n            if text:\n                rows_data.append([text])\n\n    # If no data found at all, ensure at least an empty or placeholder structure,\n    # or just write what we have.\n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerows(rows_data)\n\n    return CSV_FILE_PATH",
+  "turns_used": 2,
+  "latency_sec": 5.66,
+  "api_calls": 2,
+  "prompt_tokens": 925,
+  "output_tokens": 1308,
+  "error_history": []
+}

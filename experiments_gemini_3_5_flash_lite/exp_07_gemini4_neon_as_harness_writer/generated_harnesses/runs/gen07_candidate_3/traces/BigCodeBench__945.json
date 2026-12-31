@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/945",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Generates a time series of sales data starting from a specified date, then use linear regression to forecast future sales based on the provided or generated sales data.\nThe function should output with:\n    A numpy array containing the forecasted future sales for the same number of periods as the input data.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpvjzxz4y6/check.py\", line 75, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=1, errors=1)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n    \"\"\"\n    Generates a time series of sales data starting from a specified date, then uses linear regression \n    to forecast future sales based on the provided or generated sales data.\n\n    Parameters:\n    - start_date (str): The start date for generating the time series index if sales_data is not provided.\n    - periods (int): The number of periods to generate or forecast.\n    - freq (str): The frequency of the time series if sales_data is not provided.\n    - sales_data (array-like, optional): Provided sales data. If None, synthetic sales data will be generated.\n\n    Returns:\n    - numpy.ndarray: A numpy array containing the forecasted future sales for the same number of periods as the input data.\n    \"\"\"\n    # Replace deprecated frequency alias 'M' with 'ME' to ensure compatibility with modern pandas\n    if freq == 'M':\n        freq = 'ME'\n\n    # Use start_date and freq to generate a date range (ensuring parameters are used as required)\n    date_index = pd.date_range(start=start_date, periods=periods, freq=freq)\n    \n    if sales_data is None:\n        # Generate synthetic sales data if none is provided using the date index length\n        np.random.seed(42)\n        n = len(date_index)\n        x = np.arange(n)\n        sales_data = 100 + 5 * x + np.random.normal(0, 10, n)\n    \n    sales_array = np.asarray(sales_data)\n    n = len(sales_array)\n    \n    # Prepare X (time indices 0 to n-1) and y (sales values) for linear regression\n    X = np.arange(n).reshape(-1, 1)\n    y = sales_array.reshape(-1, 1)\n    \n    model = LinearRegression()\n    model.fit(X, y)\n    \n    # Forecast for the next 'periods' steps (from index n to 2n - 1)\n    X_future = np.arange(n, 2 * n).reshape(-1, 1)\n    forecast = model.predict(X_future)\n    \n    # Return as a flattened numpy array\n    return forecast.flatten()",
+  "turns_used": 4,
+  "latency_sec": 16.5,
+  "api_calls": 4,
+  "prompt_tokens": 4116,
+  "output_tokens": 2147,
+  "error_history": [
+    "[call1_contract_standalone] StaticContractError:\n- Parameter(s) declared in 'task_func' are never used in the function body: start_date, freq. Re-read the specification to ensure their role is implemented.",
+    "[verify_initial]     freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8048, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7809, in pandas._libs.tslibs.offsets.raise_invalid_freq\nValueError: Invalid frequency: M. Failed to parse with error message: ValueError(\"'M' is no longer supported for offsets. Please use 'ME' instead.\")\n\nPASS_TESTS: test_linear_regression_trend,test_minimal_periods,test_normal_execution_default_params,test_provided_sales_data\nFAIL_TES"
+  ]
+}

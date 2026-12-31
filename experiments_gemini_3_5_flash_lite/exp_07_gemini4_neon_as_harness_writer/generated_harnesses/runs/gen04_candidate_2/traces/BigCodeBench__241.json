@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1122, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 feature(s) (shape=(1, 0)) while a minimum of 1 is required by the normalize function.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the 'original' list, normalize the array, \n    and draw the original and normalized arrays.\n\n    Parameters:\n    original (list): The input data list to be normalized and plotted.\n\n    Returns:\n    tuple: \n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    orig_arr = np.array(original, dtype=float)\n    \n    # Handle 1D vs 2D reshape for sklearn preprocessing if necessary, \n    # but preprocessing.normalize works on 2D arrays (or 1D if reshaped).\n    # Let's ensure proper shape for normalization.\n    if orig_arr.ndim == 1:\n        reshaped = orig_arr.reshape(1, -1)\n        norm_arr = preprocessing.normalize(reshaped, norm='l2').ravel()\n    else:\n        norm_arr = preprocessing.normalize(orig_arr, norm='l2')\n\n    fig, ax = plt.subplots()\n    ax.plot(orig_arr.flatten(), label='Original')\n    ax.plot(norm_arr.flatten(), label='Normalized')\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n\n    return orig_arr, norm_arr, ax",
+  "turns_used": 3,
+  "latency_sec": 10.48,
+  "api_calls": 3,
+  "prompt_tokens": 2841,
+  "output_tokens": 1614,
+  "error_history": [
+    "[verify_initial]  [1]: 0.26967994498529685 (ACTUAL), -0.7071067811865475 (DESIRED)\n [2]: 0.40451991747794525 (ACTUAL), 0.0 (DESIRED)\n [3]: 0.5393598899705937 (ACTUAL), 0.7071067811865475 (DESIRED)\n [4]: 0.674199862463242 (ACTUAL), 1.414213562373095 (DESIRED)\nMax absolute difference among violations: 1.54905353\nMax relative difference among violations: 1.38138504\n ACTUAL: array([0.13484, 0.26968, 0.40452, 0.53936, 0.6742 ])\n DESIRED: array([-1.414214, -0.707107,  0.      ,  0.707107,  1.414214])\n\nTEST_SUMMARY: ran=4 failed=1 errors=0"
+  ]
+}

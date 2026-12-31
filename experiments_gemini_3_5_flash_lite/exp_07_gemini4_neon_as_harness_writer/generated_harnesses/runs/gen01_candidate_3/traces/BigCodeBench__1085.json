@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/1085",
+  "libs": [
+    "collections",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Analyzes the frequency of words in a given text after lowercasing, removing punctuation, splitting into words, and plots the top 10 most common words.\nThe function should output with:\n    list: A list of tuples containing the 10 most common words and their counts.\n    Axes: The matplotlib Axes object of the bar chart.\nYou should write self-contained code starting with:\n```\nimport re\nfrom collections import Counter\nimport matplotlib.pyplot as plt\ndef task_func(text):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import re\nfrom collections import Counter\nimport matplotlib.pyplot as plt\n\ndef task_func(text):\n    \"\"\"\n    Analyzes the frequency of words in a given text after lowercasing, \n    removing punctuation, splitting into words, and plots the top 10 most common words.\n\n    Parameters:\n    text (str): The input text to analyze.\n\n    Returns:\n    tuple: \n        - list: A list of tuples containing the 10 most common words and their counts, e.g., [('word', count), ...]\n        - matplotlib.axes.Axes: The matplotlib Axes object of the bar chart.\n    \"\"\"\n    # Lowercase the text\n    text = text.lower()\n    \n    # Remove punctuation using regular expressions (keeping only alphanumeric characters and whitespace)\n    text = re.sub(r'[^\\w\\s]', '', text)\n    \n    # Split into words\n    words = text.split()\n    \n    # Count word frequencies\n    word_counts = Counter(words)\n    \n    # Get the top 10 most common words\n    top_10 = word_counts.most_common(10)\n    \n    # Prepare data for plotting\n    if top_10:\n        plot_words, plot_counts = zip(*top_10)\n    else:\n        plot_words, plot_counts = [], []\n        \n    # Plot the top 10 most common words\n    fig, ax = plt.subplots(figsize=(8, 5))\n    ax.bar(plot_words, plot_counts, color='skyblue')\n    ax.set_xlabel('Words')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Top 10 Most Common Words')\n    plt.xticks(rotation=45, ha='right')\n    plt.tight_layout()\n    \n    return top_10, ax",
+  "turns_used": 4,
+  "latency_sec": 13.24,
+  "api_calls": 4,
+  "prompt_tokens": 3138,
+  "output_tokens": 2691,
+  "error_history": [
+    "[candA_tests] \nFAILED (failures=1)\n=== test_preprocessing_lowercasing_and_punctuation (__main__.TestTaskFunc.test_preprocessing_lowercasing_and_punctuation) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_175fzhf/check.py\", line 95, in test_preprocessing_lowercasing_and_punctuation\n    self.assertEqual(counts.get('test'), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 2\n\nTEST_SUMMARY: ran=5 failed=1 errors=0",
+    "[candB_tests] \nFAILED (failures=1)\n=== test_preprocessing_lowercasing_and_punctuation (__main__.TestTaskFunc.test_preprocessing_lowercasing_and_punctuation) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpa9re7jmc/check.py\", line 83, in test_preprocessing_lowercasing_and_punctuation\n    self.assertEqual(counts.get('test'), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 2\n\nTEST_SUMMARY: ran=5 failed=1 errors=0",
+    "[candC_tests] \nFAILED (failures=1)\n=== test_preprocessing_lowercasing_and_punctuation (__main__.TestTaskFunc.test_preprocessing_lowercasing_and_punctuation) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpvtnvdppp/check.py\", line 104, in test_preprocessing_lowercasing_and_punctuation\n    self.assertEqual(counts.get('test'), 2)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 1 != 2\n\nTEST_SUMMARY: ran=5 failed=1 errors=0"
+  ]
+}

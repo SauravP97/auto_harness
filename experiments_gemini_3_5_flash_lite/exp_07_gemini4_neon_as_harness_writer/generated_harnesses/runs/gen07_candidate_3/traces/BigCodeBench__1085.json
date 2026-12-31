@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/1085",
+  "libs": [
+    "collections",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Analyzes the frequency of words in a given text after lowercasing, removing punctuation, splitting into words, and plots the top 10 most common words.\nThe function should output with:\n    list: A list of tuples containing the 10 most common words and their counts.\n    Axes: The matplotlib Axes object of the bar chart.\nYou should write self-contained code starting with:\n```\nimport re\nfrom collections import Counter\nimport matplotlib.pyplot as plt\ndef task_func(text):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import re\nfrom collections import Counter\nimport matplotlib.pyplot as plt\nfrom matplotlib.axes import Axes\n\ndef task_func(text: str) -> tuple[list[tuple[str, int]], Axes]:\n    \"\"\"\n    Analyzes the frequency of words in a given text after lowercasing, removing punctuation, \n    splitting into words, and plots the top 10 most common words.\n\n    Parameters:\n    text (str): The input text to analyze.\n\n    Returns:\n    tuple:\n        - list: A list of tuples containing the 10 most common words and their counts (e.g., [('word', count), ...]).\n        - Axes: The matplotlib Axes object of the bar chart.\n    \"\"\"\n    # Lowercase the text\n    lower_text = text.lower()\n    \n    # Remove punctuation using regular expression (keeping only word characters and whitespace)\n    # Alternatively, replace non-word characters (excluding spaces) with empty strings, \n    # or use re.findall to extract words directly.\n    # Standard tokenization: extract all alphanumeric sequences as words.\n    words = re.findall(r'\\b\\w+\\b', lower_text)\n    \n    # Count word frequencies\n    word_counts = Counter(words)\n    \n    # Get the top 10 most common words\n    top_10 = word_counts.most_common(10)\n    \n    # Prepare data for plotting\n    if top_10:\n        plot_words, plot_counts = zip(*top_10)\n    else:\n        plot_words, plot_counts = [], []\n        \n    # Create the bar chart\n    fig, ax = plt.subplots()\n    ax.bar(plot_words, plot_counts)\n    ax.set_xlabel('Words')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Top 10 Most Common Words')\n    plt.xticks(rotation=45, ha='right')\n    \n    return top_10, ax",
+  "turns_used": 2,
+  "latency_sec": 5.21,
+  "api_calls": 2,
+  "prompt_tokens": 893,
+  "output_tokens": 955,
+  "error_history": []
+}

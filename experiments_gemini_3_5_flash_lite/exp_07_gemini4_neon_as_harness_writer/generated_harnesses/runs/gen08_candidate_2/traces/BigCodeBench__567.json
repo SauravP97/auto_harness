@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(0.4000000000000001),\n-  np.float64(0.6000000000000001),\n-  np.float64(0.8),\n-  np.float64(1.0000000000000002),\n-  np.float64(1.2000000000000002)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.024s\n\nFAILED (failures=5)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided in a string format,\n    with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\n\n    Parameters:\n    data (str): A string containing numeric values separated by commas, spaces, or newlines (or a general string parsable by pandas).\n\n    Returns:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\n    \"\"\"\n    # Parse the input string into a pandas Series / numpy array of numeric values\n    # Using StringIO or pd.read_csv/pd.Series with comma/whitespace splitting\n    # Since pd.Series accepts a list/array, we can split the string by common delimiters or whitespace.\n    # A robust way for string input of numbers:\n    if isinstance(data, str):\n        # Clean and split string by whitespace, commas, etc.\n        # Alternatively, using io.StringIO if format is CSV-like, but simple string cleaning works too:\n        cleaned = data.replace(',', ' ').split()\n        numeric_data = pd.to_numeric(cleaned, errors='coerce')\n        numeric_data = numeric_data[~np.isnan(numeric_data)]\n    else:\n        numeric_data = pd.to_numeric(pd.Series(data), errors='coerce').dropna().to_numpy()\n\n    data_array = np.array(numeric_data)\n\n    fig, ax = plt.subplots()\n\n    if len(data_array) > 0:\n        bins = np.arange(data_array.min(), data_array.max() + 2) - 0.5\n        ax.hist(data_array, bins=bins)\n    else:\n        ax.hist([])\n\n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n\n    return ax",
+  "turns_used": 3,
+  "latency_sec": 7.04,
+  "api_calls": 3,
+  "prompt_tokens": 3100,
+  "output_tokens": 1033,
+  "error_history": [
+    "[verify_initial] Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpwparkn7p/check.py\", line 85, in test_empty_or_invalid_input_exceptions\n    with self.assertRaises(Exception):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nAssertionError: Exception not raised\n\nPASS_TESTS: test_normal_input,test_return_type_and_axes,test_single_item_boundary\nFAIL_TESTS: test_empty_or_invalid_input_exceptions\nERROR_TESTS: \nTEST_SUMMARY: ran=4 passed=3 failed=1 errors=0"
+  ]
+}

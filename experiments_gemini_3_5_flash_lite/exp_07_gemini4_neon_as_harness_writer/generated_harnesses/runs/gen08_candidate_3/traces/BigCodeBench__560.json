@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpsulpo8mw/check.py\", line 18, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame or dict): Input data containing 'month' and 'value' columns/keys.\n    \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    if isinstance(data, dict):\n        df = pd.DataFrame(data)\n    else:\n        df = data.copy()\n        \n    fig, ax = plt.subplots()\n    \n    ax.bar(df['month'], df['value'])\n    \n    # Infer year if possible or use a placeholder, or check the requirements.\n    # The requirement says: title formatted as 'Monthly Data for yyyy'\n    # If the data contains date/year info, we can extract it, but standard input might just require 'yyyy'.\n    # Let's check if 'year' is present or infer it from a date column if it exists, \n    # otherwise default to a general string or extract if 'date' is present.\n    # Since the prompt specifies 'Monthly Data for yyyy', let's look for a year in the input or default.\n    year = 'yyyy'\n    if 'date' in df.columns:\n        dates = pd.to_datetime(df['date'])\n        if not dates.empty:\n            year = str(dates.dt.year.iloc[0])\n    elif 'year' in df.columns:\n        if not df['year'].empty:\n            year = str(df['year'].iloc[0])\n            \n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 6.47,
+  "api_calls": 2,
+  "prompt_tokens": 1064,
+  "output_tokens": 1311,
+  "error_history": []
+}

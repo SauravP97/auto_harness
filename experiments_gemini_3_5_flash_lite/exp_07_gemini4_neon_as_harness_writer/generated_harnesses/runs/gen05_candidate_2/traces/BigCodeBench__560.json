@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpe475upsa/check.py\", line 19, in task_func\n    if data is None or data.empty or 'month' not in data.columns or 'value' not in data.columns:\n                       ^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'empty'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.019s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): DataFrame containing 'month' and 'value' columns, and potentially a 'year' column, \n                         or index/data representing a single year.\n                         \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    # Check if data is empty or missing expected columns\n    if data is None or data.empty or 'month' not in data.columns or 'value' not in data.columns:\n        ax.set_title('Monthly Data for yyyy')\n        ax.set_xlabel('Month')\n        ax.set_ylabel('Value')\n        return ax\n\n    # Determine the year for the title\n    year = None\n    if 'year' in data.columns:\n        unique_years = data['year'].unique()\n        if len(unique_years) > 0:\n            year = unique_years[0]\n            \n    if year is None:\n        # Try to extract the year from the 'month' column if it contains datetime objects\n        try:\n            months_series = pd.to_datetime(data['month'])\n            unique_years = months_series.dt.year.unique()\n            if len(unique_years) > 0:\n                year = unique_years[0]\n        except Exception:\n            pass\n\n    if year is None:\n        year = 'yyyy'\n\n    # Plot the bar chart\n    ax.bar(data['month'], data['value'])\n    \n    # Set labels and title\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 4,
+  "latency_sec": 9.7,
+  "api_calls": 4,
+  "prompt_tokens": 3684,
+  "output_tokens": 1326,
+  "error_history": [
+    "[verify_initial]     self.assertEqual(ax.get_title(), 'Monthly Data for 2021')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Monthly Data for yyyy' != 'Monthly Data for 2021'\n- Monthly Data for yyyy\n?                  ^^^^\n+ Monthly Data for 2021\n?                  ^^^^\n\n\nTEST_SUMMARY: ran=3 failed=2 errors=0"
+  ]
+}

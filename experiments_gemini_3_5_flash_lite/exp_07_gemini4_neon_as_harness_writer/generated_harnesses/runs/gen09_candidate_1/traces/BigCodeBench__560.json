@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbs1ybdcv/check.py\", line 18, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.001s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'date' and 'value' columns.\n                         The 'date' column contains datetime objects or date strings.\n                         \n    Returns:\n    matplotlib.axes.Axes: A matplotlib.axes.Axes object representing the plot, \n                          with the title formatted as 'Monthly Data for yyyy', \n                          x label as 'Month', and y label as 'Value'.\n    \"\"\"\n    df = data.copy()\n    df['date'] = pd.to_datetime(df['date'])\n    \n    # Extract year from the first date to format the title\n    year = df['date'].dt.year.iloc[0]\n    \n    # Group by month and sum the values\n    monthly_data = df.groupby(df['date'].dt.month)['value'].sum()\n    \n    # Ensure all 12 months are present, filling missing ones with 0\n    full_months = range(1, 13)\n    monthly_data = monthly_data.reindex(full_months, fill_value=0)\n    \n    fig, ax = plt.subplots()\n    ax.bar(monthly_data.index, monthly_data.values)\n    \n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    ax.set_xticks(list(full_months))\n    ax.set_xticklabels(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'])\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 6.44,
+  "api_calls": 3,
+  "prompt_tokens": 2312,
+  "output_tokens": 941,
+  "error_history": []
+}

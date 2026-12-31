@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/870",
+  "libs": [
+    "pandas",
+    "numpy",
+    "itertools"
+  ],
+  "instruction_prompt": "Calculate the mean of numerical values in each position across tuples in a list. Non-numeric values are ignored, and means are computed only from available data. That means that missing data in some of the tuples is simply ignored. A DataFrame with one columns named 'Mean Value' which contains the mean values for all tuple positions. The index is according to this scheme: 'Position i' where i is the current position. If an empty list is passed, then an empty DataFrame is returned. >>> data = [('a', '1', 2.1), ('b', 21, 'c'), (12, 3, 4.3), (['d'], 4, 5.4), ('e', 5, 6.5)] >>> df = task_func() >>> print(df) Mean Value Position 0         NaN Position 1         3.0 Position 2         4.3\nThe function should output with:\n    DataFrame: A pandas DataFrame with the mean values of the numerical data at each position.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport itertools\ndef task_func(data_list=[('a', 1, 2.1), ('b', 2, 3.2), ('c', 3, 4.3), ('d', 4, 5.4), ('e', 5, 6.5)]):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport itertools\n\ndef task_func(data_list=[('a', 1, 2.1), ('b', 2, 3.2), ('c', 3, 4.3), ('d', 4, 5.4), ('e', 5, 6.5)]):\n    \"\"\"\n    Calculate the mean of numerical values in each position across tuples in a list.\n    Non-numeric values are ignored, and means are computed only from available data.\n    \n    Parameters:\n    data_list (list): List of tuples (or sequences) containing heterogeneous elements.\n    \n    Returns:\n    pd.DataFrame: A DataFrame with one column named 'Mean Value' and index 'Position i'.\n    \"\"\"\n    if not data_list:\n        return pd.DataFrame(columns=['Mean Value'])\n\n    # Convert all elements into numeric or NaN using pandas to_numeric\n    # We can transpose or process column by column using itertools.zip_longest\n    max_len = max(len(row) for row in data_list)\n    \n    # Pad shorter rows with NaN to align by position\n    padded_data = [list(row) + [np.nan] * (max_len - len(row)) for row in data_list]\n    \n    # Create a DataFrame from the padded data\n    df_raw = pd.DataFrame(padded_data)\n    \n    means = []\n    for col in df_raw.columns:\n        # Convert column to numeric, coercing errors to NaN (ignores non-numeric like strings, lists, etc.)\n        numeric_col = pd.to_numeric(df_raw[col], errors='coerce')\n        mean_val = numeric_col.mean()  # pandas mean automatically skips NaN\n        means.append(mean_val)\n        \n    # Create output DataFrame\n    index_labels = [f'Position {i}' for i in range(max_len)]\n    df_result = pd.DataFrame({'Mean Value': means}, index=index_labels)\n    \n    return df_result",
+  "turns_used": 4,
+  "latency_sec": 10.07,
+  "api_calls": 4,
+  "prompt_tokens": 5374,
+  "output_tokens": 2488,
+  "error_history": [
+    "[verify_initial] AssertionError: np.False_ is not true\n\n=== test_mixed_types_and_missing_handling (__main__.TestTaskFunc.test_mixed_types_and_missing_handling) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpcgy27hff/check.py\", line 80, in test_mixed_types_and_missing_handling\n    self.assertEqual(df.loc['Position 1', 'Mean Value'], 5.0)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.float64(7.5) != 5.0\n\nTEST_SUMMARY: ran=4 failed=2 errors=0"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.023s\n\nFAILED (failures=7, errors=1)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replaces spaces in given words with underscores, then plots the frequency of each unique word.\n    \n    Parameters:\n    mystrings (list of str): A list of words to process and plot.\n    text (str): Input text used for validation (raises ValueError if empty).\n    \n    Returns:\n    matplotlib.axes.Axes: The Axes object of the plot.\n    \"\"\"\n    if not text:\n        raise ValueError(\"The input text is empty.\")\n        \n    if not mystrings:\n        raise ValueError(\"The input mystrings is empty.\")\n\n    # Convert all strings to lowercase for case-insensitive processing\n    processed_words = [word.replace(' ', '_').lower() for word in mystrings]\n    \n    # Count frequencies while preserving the order of first appearance\n    counts = Counter(processed_words)\n    unique_words = []\n    frequencies = []\n    \n    for word in processed_words:\n        if word not in unique_words:\n            unique_words.append(word)\n            frequencies.append(counts[word])\n            \n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 5.86,
+  "api_calls": 3,
+  "prompt_tokens": 2417,
+  "output_tokens": 1065,
+  "error_history": [
+    "[verify_initial] AssertionError: Lists differ: ['first_word', 'second_word'] != ['FIRST_WORD', 'SECOND_WORD']\n\nFirst differing element 0:\n'first_word'\n'FIRST_WORD'\n\n- ['first_word', 'second_word']\n+ ['FIRST_WORD', 'SECOND_WORD']\n\nTEST_SUMMARY: ran=4 failed=2 errors=0"
+  ]
+}

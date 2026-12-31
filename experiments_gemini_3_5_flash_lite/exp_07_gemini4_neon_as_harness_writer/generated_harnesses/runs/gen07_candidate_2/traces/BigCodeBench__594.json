@@ -1,0 +1,23 @@
+{
+  "task_id": "BigCodeBench/594",
+  "libs": [
+    "shutil",
+    "random",
+    "os",
+    "csv",
+    "datetime"
+  ],
+  "instruction_prompt": "Generate weather data for the specified number of hours, save it in a CSV file with colomns 'Time' and 'Condition' and back up the file to a backup directory.\nThe function should output with:\n    str: The path of the generated CSV file.\nYou should write self-contained code starting with:\n```\nimport csv\nimport os\nimport shutil\nfrom datetime import datetime\nfrom random import randint\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\ndef task_func(hours, output_dir=OUTPUT_DIR):\n```",
+  "passed": false,
+  "grader_error": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'output/backup' != 'output'\n- output/backup\n+ output\n : Expected output/backup, got output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.023s\n\nFAILED (failures=2)",
+  "final_solution": "import csv\nimport os\nimport shutil\nfrom datetime import datetime, timedelta\nfrom random import randint\n\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\n\ndef task_func(hours, output_dir=OUTPUT_DIR):\n    \"\"\"\n    Generate weather data for the specified number of hours, save it in a CSV file \n    with columns 'Time' and 'Condition' and back up the file to a backup directory.\n\n    Parameters:\n    - hours (int): The number of hours of weather data to generate.\n    - output_dir (str): The directory where the CSV file and its backup will be saved.\n\n    Returns:\n    - str: The path of the generated CSV file.\n    \"\"\"\n    # Ensure output directory exists\n    os.makedirs(output_dir, exist_ok=True)\n    \n    # Create backup directory path\n    backup_dir = os.path.join(output_dir, 'backup')\n    os.makedirs(backup_dir, exist_ok=True)\n    \n    # Generate timestamp for filenames to ensure uniqueness\n    timestamp_str = datetime.now().strftime('%Y%m%d_%H%M%S')\n    filename = f'weather_data_{timestamp_str}.csv'\n    file_path = os.path.join(output_dir, filename)\n    backup_path = os.path.join(backup_dir, filename)\n    \n    # Generate weather data starting from current time\n    start_time = datetime.now()\n    rows = []\n    for i in range(hours):\n        current_time = start_time + timedelta(hours=i)\n        time_str = current_time.strftime('%Y-%m-%d %H:%M:%S')\n        condition = WEATHER_CONDITIONS[randint(0, len(WEATHER_CONDITIONS) - 1)]\n        rows.append({'Time': time_str, 'Condition': condition})\n        \n    # Write data to CSV file\n    with open(file_path, mode='w', newline='', encoding='utf-8') as csv_file:\n        fieldnames = ['Time', 'Condition']\n        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)\n        \n        writer.writeheader()\n        for row in rows:\n            writer.writerow(row)\n            \n    # Back up the file to the backup directory\n    shutil.copy(file_path, backup_path)\n    \n    return file_path",
+  "turns_used": 4,
+  "latency_sec": 10.11,
+  "api_calls": 4,
+  "prompt_tokens": 5537,
+  "output_tokens": 2643,
+  "error_history": [
+    "[verify_initial]     mock_copy.assert_called_once()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 956, in assert_called_once\n    raise AssertionError(msg)\nAssertionError: Expected 'copy' to have been called once. Called 0 times.\n\nPASS_TESTS: test_boundary_zero_hours,test_csv_columns_and_row_count,test_weather_conditions_validity\nFAIL_TESTS: test_backup_behavior\nERROR_TESTS: test_return_type_and_path\nTEST_SUMMARY: ran=5 passed=3 failed=1 errors=1",
+    "[call3_test_fail]            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\", line 1324, in _find_and_load_unlocked\nModuleNotFoundError: No module named 'task_func'\n\nPASS_TESTS: test_backup_behavior,test_boundary_zero_hours,test_csv_columns_and_row_count,test_weather_conditions_validity\nFAIL_TESTS: \nERROR_TESTS: test_return_type_and_path\nTEST_SUMMARY: ran=5 passed=4 failed=0 errors=1"
+  ]
+}

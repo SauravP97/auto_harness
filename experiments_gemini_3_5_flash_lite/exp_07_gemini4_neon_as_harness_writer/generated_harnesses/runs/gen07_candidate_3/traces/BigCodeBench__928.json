@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/928",
+  "libs": [
+    "collections",
+    "itertools",
+    "string"
+  ],
+  "instruction_prompt": "Create a dictionary containing all possible two-letter combinations of the lowercase English alphabets. The dictionary values represent the frequency of these two-letter combinations in the given word. If a combination does not appear in the word, its value will be 0.\nThe function should output with:\n    dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.\nYou should write self-contained code starting with:\n```\nfrom collections import Counter\nimport itertools\nimport string\ndef task_func(word: str) -> dict:\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "from collections import Counter\nimport itertools\nimport string\n\ndef task_func(word: str) -> dict:\n    \"\"\"\n    Create a dictionary containing all possible two-letter combinations of the lowercase English alphabets. \n    The dictionary values represent the frequency of these two-letter combinations in the given word. \n    If a combination does not appear in the word, its value will be 0.\n\n    Parameters:\n    word (str): The input word to analyze.\n\n    Returns:\n    dict: A dictionary with keys as two-letter alphabet combinations and values as their counts in the word.\n    \"\"\"\n    # Generate all possible two-letter combinations using lowercase English letters\n    all_combinations = [''.join(comb) for comb in itertools.combinations_with_replacement(string.ascii_lowercase, 2)]\n    # Wait, combinations gives strictly increasing index order (e.g., 'ab', not 'ba'). \n    # Usually \"two-letter combinations\" in text analysis implies permutations (all 2-permutations / 2-grams).\n    # Let's check itertools.permutations vs itertools.combinations.\n    # \"combinations of the lowercase English alphabets\" -> standard permutations for bigrams, \n    # or let's use permutations for all ordered pairs (aa, ab, ac... zz)? \n    # Wait, standard bigrams in a word include repeated letters like 'ee' and reversed orders like 'ba'. \n    # Let's use product for all possible 2-letter sequences from alphabet (a-z x a-z):\n    all_combinations = [''.join(p) for p in itertools.product(string.ascii_lowercase, repeat=2)]\n    \n    # Count all overlapping 2-letter substrings in the word (converted to lowercase to be safe)\n    word_lower = word.lower()\n    bigrams = [word_lower[i:i+2] for i in range(len(word_lower) - 1)]\n    bigram_counts = Counter(bigrams)\n    \n    # Build the result dictionary with 0 as default for missing combinations\n    result = {comb: bigram_counts[comb] for comb in all_combinations}\n    \n    return result",
+  "turns_used": 2,
+  "latency_sec": 4.5,
+  "api_calls": 2,
+  "prompt_tokens": 924,
+  "output_tokens": 1018,
+  "error_history": []
+}

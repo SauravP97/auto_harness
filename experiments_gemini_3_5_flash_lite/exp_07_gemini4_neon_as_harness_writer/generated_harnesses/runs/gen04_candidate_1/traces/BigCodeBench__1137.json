@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/1137",
+  "libs": [
+    "re",
+    "bs4",
+    "requests",
+    "json"
+  ],
+  "instruction_prompt": "Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\nThe function should output with:\n    list: A list of strings, each representing a found phone number.\nYou should write self-contained code starting with:\n```\nimport bs4\nimport requests\nimport re\nimport json\ndef task_func(url: str, output_path: str) -> list:\n```",
+  "passed": false,
+  "grader_error": "First extra element 0:\n'+14151234567'\n\n- []\n+ ['+14151234567', '+13171234567']\n\n----------------------------------------------------------------------\nRan 5 tests in 0.046s\n\nFAILED (failures=4)",
+  "final_solution": "import bs4\nimport requests\nimport re\nimport json\nimport os\n\ndef task_func(url: str, output_path: str) -> list:\n    \"\"\"\n    Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\n    \n    Args:\n        url (str): The URL or local file path to extract phone numbers from.\n        output_path (str): The file path where the extracted phone numbers should be saved as JSON.\n        \n    Returns:\n        list: A list of strings, each representing a found phone number.\n    \"\"\"\n    # Determine whether the input is a URL or a local file path\n    if url.startswith(('http://', 'https://', 'ftp://')):\n        response = requests.get(url)\n        response.raise_for_status()\n        html_content = response.text\n    else:\n        # Assume it's a local file if it exists, or treat as file path / text content\n        if os.path.exists(url):\n            with open(url, 'r', encoding='utf-8') as f:\n                html_content = f.read()\n        else:\n            try:\n                response = requests.get(url)\n                response.raise_for_status()\n                html_content = response.text\n            except Exception:\n                html_content = url\n\n    # Parse HTML content using BeautifulSoup to get text\n    soup = bs4.BeautifulSoup(html_content, 'html.parser')\n    text = soup.get_text()\n\n    # Comprehensive phone regex supporting various formats including 7-digit numbers like 555-0199\n    comprehensive_pattern = re.compile(\n        r'(?:\\+?\\d{1,3}[-.\\s]?)?(?:\\(?\\d{3}\\)?[-.\\s]?)?\\d{3}[-.\\s]?\\d{4}\\b|\\b\\d{3}[-.\\s]\\d{4}\\b'\n    )\n\n    matches = comprehensive_pattern.findall(text)\n    \n    # Deduplicate while preserving order\n    seen = set()\n    phone_numbers = []\n    for match in matches:\n        cleaned = match.strip()\n        if cleaned and cleaned not in seen:\n            seen.add(cleaned)\n            phone_numbers.append(cleaned)\n\n    # Save to output_path in JSON format\n    os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)\n    with open(output_path, 'w', encoding='utf-8') as f:\n        json.dump(phone_numbers, f, indent=4)\n\n    return phone_numbers",
+  "turns_used": 3,
+  "latency_sec": 9.71,
+  "api_calls": 3,
+  "prompt_tokens": 3276,
+  "output_tokens": 2752,
+  "error_history": [
+    "[verify_initial] === test_local_file_path_handling (__main__.TestTaskFunc.test_local_file_path_handling) ===\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 1424, in patched\n    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpm2r57k0_/check.py\", line 111, in test_local_file_path_handling\n    self.assertIn('555-0199', result)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\nAssertionError: '555-0199' not found in []\n\nTEST_SUMMARY: ran=4 failed=1 errors=0"
+  ]
+}

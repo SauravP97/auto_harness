@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by the scale function.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the 'original' list, normalize the array, \n    and draw the original and normalized arrays.\n\n    Parameters:\n    original (list): The input data list.\n\n    Returns:\n    tuple:\n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    orig_array = np.array(original)\n    \n    # Reshape if 1D to ensure compatibility with sklearn scaler (making it 2D column vector)\n    reshaped = orig_array.reshape(-1, 1) if orig_array.ndim == 1 else orig_array\n    norm_reshaped = preprocessing.scale(reshaped)\n    norm_array = norm_reshaped.reshape(orig_array.shape) if orig_array.ndim == 1 else norm_reshaped\n\n    fig, ax = plt.subplots()\n    ax.plot(orig_array, label='Original')\n    ax.plot(norm_array, label='Normalized')\n    ax.set_title('Original vs. Normalized Data')\n    \n    return orig_array, norm_array, ax",
+  "turns_used": 2,
+  "latency_sec": 8.54,
+  "api_calls": 2,
+  "prompt_tokens": 981,
+  "output_tokens": 1253,
+  "error_history": []
+}

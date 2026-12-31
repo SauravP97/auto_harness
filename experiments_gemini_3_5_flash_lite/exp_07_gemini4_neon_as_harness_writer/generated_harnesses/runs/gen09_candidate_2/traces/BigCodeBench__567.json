@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(80.0),\n-  np.float64(100.0),\n-  np.float64(120.0),\n-  np.float64(140.0),\n-  np.float64(160.0)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.042s\n\nFAILED (failures=5)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided in a string format.\n    \n    Parameters:\n    data (str): A string containing numeric values separated by commas, spaces, or other delimiters.\n    \n    Returns:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\n    \"\"\"\n    # Parse the string data into numeric values\n    # We can use pd.to_numeric with str.split or read_csv-like approach.\n    # A robust way is to split by whitespace/comma using regex.\n    if isinstance(data, str):\n        # Extract all numeric tokens (including negative numbers and decimals)\n        import re\n        tokens = re.findall(r\"[-+]?\\d*\\.\\d+|\\d+\", data)\n        numeric_data = np.array([float(token) for token in tokens])\n    else:\n        numeric_data = np.array(data, dtype=float)\n\n    fig, ax = plt.subplots()\n    \n    if numeric_data.size > 0:\n        bins = np.arange(numeric_data.min(), numeric_data.max() + 2) - 0.5\n        ax.hist(numeric_data, bins=bins)\n    \n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 5.71,
+  "api_calls": 2,
+  "prompt_tokens": 1186,
+  "output_tokens": 894,
+  "error_history": []
+}

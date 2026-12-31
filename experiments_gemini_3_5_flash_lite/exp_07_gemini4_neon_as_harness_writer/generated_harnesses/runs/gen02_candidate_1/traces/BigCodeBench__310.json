@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": false,
+  "grader_error": "?     ^\n\n+ [50.19, 172.337, 78.324]\n?     ^^       ++      ++\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=1)",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight.\n    It also calculates and appends the average age, height, and weight at the end of the file.\n\n    Parameters:\n    filename (str): The path/name of the CSV file to be created.\n\n    Returns:\n    str: The path of the created CSV file.\n    \"\"\"\n    # Sample lists for generating random names\n    first_names = ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda', 'William', 'Elizabeth',\n                   'David', 'Barbara', 'Richard', 'Susan', 'Joseph', 'Jessica', 'Thomas', 'Sarah', 'Charles', 'Karen']\n    last_names = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Miller', 'Davis', 'Garcia', 'Rodriguez', 'Wilson',\n                  'Martinez', 'Anderson', 'Taylor', 'Thomas', 'Hernandez', 'Moore', 'Martin', 'Jackson', 'Thompson', 'White']\n\n    # Generate data for 100 people\n    data = []\n    ages = []\n    heights = []\n    weights = []\n\n    for _ in range(PEOPLE_COUNT):\n        name = f\"{random.choice(first_names)} {random.choice(last_names)}\"\n        age = random.randint(18, 80)\n        height = round(random.uniform(150.0, 200.0), 1)  # in cm\n        weight = round(random.uniform(50.0, 100.0), 1)   # in kg\n\n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n        data.append([name, age, height, weight])\n\n    # Calculate averages\n    avg_age = round(mean(ages), 1)\n    avg_height = round(mean(heights), 1)\n    avg_weight = round(mean(weights), 1)\n\n    # Write to CSV file\n    with open(filename, mode='w', newline='', encoding='utf-8') as file:\n        writer = csv.writer(file)\n        \n        # Write header\n        writer.writerow(COLUMNS)\n        \n        # Write people rows\n        writer.writerows(data)\n        \n        # Write averages row directly without an intervening empty row\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n\n    return os.path.abspath(filename)",
+  "turns_used": 4,
+  "latency_sec": 9.16,
+  "api_calls": 4,
+  "prompt_tokens": 4614,
+  "output_tokens": 2913,
+  "error_history": [
+    "[verify_initial] \n\n=== test_averages_calculation (__main__.TestTaskFunc.test_averages_calculation) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmptzxk0d_m/check.py\", line 115, in test_averages_calculation\n    ages = [float(row[1]) for row in data_rows]\n                  ~~~^^^\nIndexError: list index out of range\n\nTEST_SUMMARY: ran=4 failed=2 errors=1",
+    "[call3_test_fail] Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpkglfuejm/check.py\", line 83, in test_return_type_and_path\n    self.assertEqual(result, filename)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\nAssertionError: '/private/var/folders/q7/3g65n_191jxgh71z8[39 chars].csv' != 'test_people.csv'\n- /private/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpev78ptrs/test_people.csv\n+ test_people.csv\n\n\nTEST_SUMMARY: ran=4 failed=2 errors=0"
+  ]
+}

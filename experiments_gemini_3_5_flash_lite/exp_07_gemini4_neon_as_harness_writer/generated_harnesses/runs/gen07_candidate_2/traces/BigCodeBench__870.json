@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/870",
+  "libs": [
+    "pandas",
+    "numpy",
+    "itertools"
+  ],
+  "instruction_prompt": "Calculate the mean of numerical values in each position across tuples in a list. Non-numeric values are ignored, and means are computed only from available data. That means that missing data in some of the tuples is simply ignored. A DataFrame with one columns named 'Mean Value' which contains the mean values for all tuple positions. The index is according to this scheme: 'Position i' where i is the current position. If an empty list is passed, then an empty DataFrame is returned. >>> data = [('a', '1', 2.1), ('b', 21, 'c'), (12, 3, 4.3), (['d'], 4, 5.4), ('e', 5, 6.5)] >>> df = task_func() >>> print(df) Mean Value Position 0         NaN Position 1         3.0 Position 2         4.3\nThe function should output with:\n    DataFrame: A pandas DataFrame with the mean values of the numerical data at each position.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport itertools\ndef task_func(data_list=[('a', 1, 2.1), ('b', 2, 3.2), ('c', 3, 4.3), ('d', 4, 5.4), ('e', 5, 6.5)]):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport itertools\n\ndef task_func(data_list=[('a', 1, 2.1), ('b', 2, 3.2), ('c', 3, 4.3), ('d', 4, 5.4), ('e', 5, 6.5)]):\n    \"\"\"\n    Calculate the mean of numerical values in each position across tuples in a list.\n    Non-numeric values are ignored, and means are computed only from available data.\n    \n    Parameters:\n    - data_list: list of tuples containing mixed data types.\n    \n    Returns:\n    - DataFrame: A pandas DataFrame with the mean values of the numerical data at each position,\n                 with columns=['Mean Value'] and index=['Position 0', 'Position 1', ...].\n                 Returns an empty DataFrame if data_list is empty.\n    \"\"\"\n    if not data_list:\n        return pd.DataFrame(columns=['Mean Value'])\n    \n    # Determine the maximum length among all tuples in the list\n    max_len = max(len(t) for t in data_list)\n    \n    # Collect numerical values for each position\n    position_values = [[] for _ in range(max_len)]\n    \n    for t in data_list:\n        for idx, val in enumerate(t):\n            # Check if val is a number (int, float, etc., but exclude bools if needed, though standard numeric check is fine)\n            if isinstance(val, (int, float, np.number)) and not isinstance(val, bool):\n                position_values[idx].append(float(val))\n    \n    means = []\n    for values in position_values:\n        if values:\n            means.append(np.mean(values))\n        else:\n            means.append(np.nan)\n            \n    index_labels = [f'Position {i}' for i in range(max_len)]\n    \n    df = pd.DataFrame({'Mean Value': means}, index=index_labels)\n    return df",
+  "turns_used": 3,
+  "latency_sec": 8.1,
+  "api_calls": 3,
+  "prompt_tokens": 4432,
+  "output_tokens": 2217,
+  "error_history": [
+    "[verify_initial] Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpphklj9ud/check.py\", line 75, in test_mixed_types_and_missing_numerics\n    self.assertAlmostEqual(df.loc['Position 1', 'Mean Value'], 6.8)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.float64(8.25) != 6.8 within 7 places (np.float64(1.4500000000000002) difference)\n\nPASS_TESTS: test_all_non_numeric,test_default_argument,test_empty_input,test_varying_tuple_lengths\nFAIL_TESTS: test_mixed_types_and_missing_numerics\nERROR_TESTS: \nTEST_SUMMARY: ran=5 passed=4 failed"
+  ]
+}

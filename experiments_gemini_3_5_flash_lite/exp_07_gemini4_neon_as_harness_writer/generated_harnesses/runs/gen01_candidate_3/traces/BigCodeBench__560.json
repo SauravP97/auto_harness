@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpa4ol60yr/check.py\", line 16, in task_func\n    df = pd.DataFrame(data)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 635, in __init__\n    raise ValueError(\"DataFrame constructor not properly called!\")\nValueError: DataFrame constructor not properly called!\n\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nFAILED (errors=3)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n\n    Parameters:\n    data (dict or list of dicts/tuples or pd.DataFrame): Data containing 'month' and 'value'.\n\n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    # Convert input data to a pandas DataFrame if it isn't one already\n    df = pd.DataFrame(data)\n    \n    # Ensure columns are correctly named or mapped, assuming 'month' and 'value' exist\n    if 'month' not in df.columns or 'value' not in df.columns:\n        raise ValueError(\"Input data must contain 'month' and 'value' columns/keys.\")\n\n    # Determine the year from the 'month' column entries if possible\n    year = datetime.now().year\n    if not df.empty and 'month' in df.columns:\n        try:\n            sample_month = str(df['month'].iloc[0])\n            # Try parsing the year from standard formats like 'YYYY-MM'\n            parsed_date = pd.to_datetime(sample_month)\n            year = parsed_date.year\n        except Exception:\n            pass\n\n    # Create the plot\n    fig, ax = plt.subplots()\n    if not df.empty:\n        ax.bar(df['month'], df['value'], color='skyblue')\n\n    # Set titles and labels as specified\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n\n    return ax",
+  "turns_used": 4,
+  "latency_sec": 13.97,
+  "api_calls": 4,
+  "prompt_tokens": 3222,
+  "output_tokens": 2383,
+  "error_history": [
+    "[candA_tests]     self.assertEqual(ax.get_title(), 'Monthly Data for 2023')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Monthly Data for 2026' != 'Monthly Data for 2023'\n- Monthly Data for 2026\n?                     ^\n+ Monthly Data for 2023\n?                     ^\n\n\nTEST_SUMMARY: ran=5 failed=2 errors=0",
+    "[candB_tests] \nFAILED (failures=1)\n=== test_invalid_data_raises_exception (__main__.TestTaskFunc.test_invalid_data_raises_exception) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp872nf5e6/check.py\", line 118, in test_invalid_data_raises_exception\n    with self.assertRaises(Exception):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nAssertionError: Exception not raised\n\nTEST_SUMMARY: ran=5 failed=1 errors=0"
+  ]
+}

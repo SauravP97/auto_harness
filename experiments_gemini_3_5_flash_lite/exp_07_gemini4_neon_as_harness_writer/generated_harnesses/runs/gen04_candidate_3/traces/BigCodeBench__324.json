@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "    result = subprocess.run([file_path], capture_output=True)\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py\", line 556, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n    ^^^^^^^^^^^^^^\nValueError: not enough values to unpack (expected 2, got 0)\n\n----------------------------------------------------------------------\nRan 5 tests in 0.005s\n\nFAILED (errors=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files as subprocesses at the same time.\n    \n    Parameters:\n    file_list (list): List of file paths or commands to execute.\n    \n    Returns:\n    list: The exit codes of the subprocesses in the order of input files.\n    \"\"\"\n    exit_codes = [None] * len(file_list)\n    exceptions = [None] * len(file_list)\n\n    def run_process(index, file_path):\n        try:\n            result = subprocess.run([file_path], capture_output=True)\n            exit_codes[index] = result.returncode\n        except Exception as e:\n            exceptions[index] = e\n\n    threads = []\n    for i, f in enumerate(file_list):\n        t = threading.Thread(target=run_process, args=(i, f))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    for exc in exceptions:\n        if exc is not None:\n            raise exc\n\n    return exit_codes",
+  "turns_used": 4,
+  "latency_sec": 8.44,
+  "api_calls": 4,
+  "prompt_tokens": 3676,
+  "output_tokens": 1685,
+  "error_history": [
+    "[verify_initial] === test_subprocess_exception_handling (__main__.TestTaskFunc.test_subprocess_exception_handling) ===\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 1424, in patched\n    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpm3tlxke4/check.py\", line 85, in test_subprocess_exception_handling\n    with self.assertRaises(FileNotFoundError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\nAssertionError: FileNotFoundError not raised\n\nTEST_SUMMA",
+    "[call3_test_fail]   File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_3p7ppqp/check.py\", line 39, in task_func\n    raise exc\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_3p7ppqp/check.py\", line 23, in run_process\n    result = subprocess.run([file_path], capture_output=True)\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py\", line 556, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n    ^^^^^^^^^^^^^^\nValueError: not enough values to unpack (expected 2, got 0)\n\nTEST_SUMMARY: ran=4 failed=0 errors"
+  ]
+}

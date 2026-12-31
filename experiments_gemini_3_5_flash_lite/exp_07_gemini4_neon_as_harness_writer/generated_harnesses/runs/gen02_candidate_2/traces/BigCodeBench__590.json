@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/590",
+  "libs": [
+    "pandas",
+    "urllib",
+    "datetime",
+    "pyquery"
+  ],
+  "instruction_prompt": "Extracts the text and href attributes of all anchor tags from a given URL's HTML content, and returns this data in a pandas DataFrame along with the time of data extraction.\nNote that: The function requires internet connectivity to fetch HTML content.\nThe function should raise the exception for: ValueError: If the provided URL is invalid or empty. URLError: If there is an issue with network connectivity or the server.\nThe function should output with:\n    pandas.DataFrame: A DataFrame with columns 'text', 'href', and 'fetch_time'. Each row\n    corresponds to an anchor tag in the HTML, with 'text' and 'href' containing\n    the text and the hyperlink reference of the anchor tag, respectively.\n    'fetch_time' contains the timestamp of when the data was fetched in the format\n    'YYYY-MM-DD HH:MM:SS'.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom pyquery import PyQuery as pq\nfrom datetime import datetime\nimport pandas as pd\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    return _requests(url, kwargs)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pyquery/openers.py\", line 59, in _requests\n    raise HTTPError(resp.url, resp.status_code,\n                    resp.reason, resp.headers, None)\nurllib.error.HTTPError: HTTP Error 403: Forbidden\n\n----------------------------------------------------------------------\nRan 6 tests in 1.379s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom urllib.error import URLError\nfrom pyquery import PyQuery as pq\nfrom datetime import datetime\nimport pandas as pd\n\ndef task_func(url):\n    \"\"\"\n    Extracts the text and href attributes of all anchor tags from a given URL's HTML content,\n    and returns this data in a pandas DataFrame along with the time of data extraction.\n\n    Parameters:\n    url (str): The URL to fetch HTML content from.\n\n    Returns:\n    pandas.DataFrame: A DataFrame with columns 'text', 'href', and 'fetch_time'.\n    \"\"\"\n    if not isinstance(url, str) or not url.strip():\n        raise ValueError(\"Provided URL is invalid or empty.\")\n    \n    try:\n        # Fetch HTML content and parse with PyQuery\n        doc = pq(url=url)\n    except Exception as e:\n        # urllib or connection errors raised during pq(url=url) can be URLError or related exceptions\n        if isinstance(e, URLError):\n            raise e\n        # If any other network/parsing error occurs that acts like a URLError, raise URLError\n        try:\n            req = urllib.request.Request(url)\n            with urllib.request.urlopen(req) as response:\n                html = response.read().decode('utf-8')\n            doc = pq(html)\n        except Exception as inner_e:\n            if isinstance(inner_e, URLError):\n                raise inner_e\n            raise URLError(str(inner_e))\n\n    fetch_time_str = datetime.now().strftime('%Y-%m-%d %H:%M:%S')\n\n    data = []\n    for a in doc('a').items():\n        text = a.text()\n        text = text if text != '' else None\n        href = a.attr('href')\n        href = href if href is not None else None\n        data.append({\n            'text': text,\n            'href': href,\n            'fetch_time': fetch_time_str\n        })\n\n    df = pd.DataFrame(data, columns=['text', 'href', 'fetch_time'])\n    return df",
+  "turns_used": 3,
+  "latency_sec": 7.44,
+  "api_calls": 3,
+  "prompt_tokens": 2240,
+  "output_tokens": 1737,
+  "error_history": [
+    "[call3_invalid_tests] Test syntax error: invalid syntax (<unknown>, line 16)"
+  ]
+}

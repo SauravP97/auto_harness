@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.033s\n\nFAILED (failures=7)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    if not text or not str(text).strip():\n        raise ValueError(\"Input text cannot be empty.\")\n    \n    if isinstance(mystrings, str):\n        mystrings = [mystrings]\n    \n    processed_words = [str(s).replace(' ', '_').lower() for s in mystrings]\n    \n    text_lower = str(text).lower()\n    \n    unique_words = []\n    seen = set()\n    for w in processed_words:\n        if w not in seen:\n            seen.add(w)\n            unique_words.append(w)\n            \n    frequencies = []\n    for w in unique_words:\n        orig = w.replace('_', ' ')\n        pattern = r'\\b' + re.escape(orig) + r'\\b'\n        matches = re.findall(pattern, text_lower)\n        frequencies.append(len(matches))\n    \n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    ax.set_xlabel('Words')\n    ax.set_ylabel('Frequency')\n    plt.xticks(rotation=45, ha='right')\n    \n    return ax",
+  "turns_used": 4,
+  "latency_sec": 9.31,
+  "api_calls": 4,
+  "prompt_tokens": 4899,
+  "output_tokens": 1977,
+  "error_history": [
+    "[verify_initial] AssertionError: Lists differ: [np.int64(1), np.int64(1)] != [2, 1]\n\nFirst differing element 0:\nnp.int64(1)\n2\n\n- [np.int64(1), np.int64(1)]\n+ [2, 1]\n\nTEST_SUMMARY: ran=5 failed=4 errors=0",
+    "[call3_test_fail] AssertionError: Lists differ: ['\u22120.06', '\u22120.04', '\u22120.02', '0.00', '0.02', '0.04', '0.06'] != []\n\nFirst list contains 7 additional elements.\nFirst extra element 0:\n'\u22120.06'\n\n- ['\u22120.06', '\u22120.04', '\u22120.02', '0.00', '0.02', '0.04', '0.06']\n+ []\n\nTEST_SUMMARY: ran=5 failed=1 errors=0"
+  ]
+}

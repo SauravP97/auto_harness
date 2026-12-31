@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "1\n0\n\n- [1, 1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.006s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files as subprocesses concurrently (at the same time).\n    \n    Parameters:\n    - file_list (list of str): A list of file paths/commands to be executed as subprocesses.\n    \n    Returns:\n    - list: The exit codes of the subprocesses corresponding to the order of file_list.\n    \"\"\"\n    exit_codes = [None] * len(file_list)\n    threads = []\n\n    def run_process(index, file_path):\n        try:\n            # Using system shell or direct execution depending on the input.\n            # Assuming file_path can be executed or run via python/shell. \n            # Standard approach for arbitrary file execution strings in subprocess:\n            # We can use shell=True or split if it's a command, but usually file lists\n            # might be python scripts, executables, or command strings. \n            # To be flexible, if it's just a filename, run it via python or directly.\n            # Let's use subprocess.run with shell=True to handle both scripts and commands flexibly,\n            # or try direct execution. Wait, the prompt says \"Run files from list of files as subprocesses\".\n            # Often this means running each file using python or directly. Let's check standard patterns.\n            # If the user passes python files or executables, subprocess.run(file_path, shell=True) is robust.\n            result = subprocess.run(file_path, shell=True)\n            exit_codes[index] = result.returncode\n        except Exception as e:\n            # In case execution fails entirely to start\n            exit_codes[index] = 1\n\n    for i, file_path in enumerate(file_list):\n        t = threading.Thread(target=run_process, args=(i, file_path))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 2,
+  "latency_sec": 4.59,
+  "api_calls": 2,
+  "prompt_tokens": 821,
+  "output_tokens": 961,
+  "error_history": []
+}

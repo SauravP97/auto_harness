@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/594",
+  "libs": [
+    "shutil",
+    "random",
+    "os",
+    "csv",
+    "datetime"
+  ],
+  "instruction_prompt": "Generate weather data for the specified number of hours, save it in a CSV file with colomns 'Time' and 'Condition' and back up the file to a backup directory.\nThe function should output with:\n    str: The path of the generated CSV file.\nYou should write self-contained code starting with:\n```\nimport csv\nimport os\nimport shutil\nfrom datetime import datetime\nfrom random import randint\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\ndef task_func(hours, output_dir=OUTPUT_DIR):\n```",
+  "passed": false,
+  "grader_error": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'output/backup' != 'output'\n- output/backup\n+ output\n : Expected output/backup, got output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.031s\n\nFAILED (failures=2, errors=2)",
+  "final_solution": "import csv\nimport os\nimport shutil\nfrom datetime import datetime, timedelta\nfrom random import randint\n\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\n\ndef task_func(hours, output_dir=OUTPUT_DIR):\n    \"\"\"\n    Generate weather data for the specified number of hours, save it in a CSV file \n    with columns 'Time' and 'Condition' and back up the file to a backup directory.\n\n    Parameters:\n    - hours (int): The number of hours of weather data to generate.\n    - output_dir (str): The directory where the CSV file and its backup will be saved.\n\n    Returns:\n    - str: The path of the generated CSV file.\n\n    Examples:\n    >>> import os\n    >>> path = task_func(3, output_dir='./test_output')\n    >>> os.path.exists(path)\n    True\n    >>> os.path.exists(os.path.join('./test_output', 'backup'))\n    True\n    >>> shutil.rmtree('./test_output')\n    \"\"\"\n    if not isinstance(hours, int) or hours < 0:\n        raise ValueError(\"Hours must be a non-negative integer.\")\n\n    # Ensure output directory exists\n    os.makedirs(output_dir, exist_ok=True)\n    \n    # Generate filename based on current timestamp\n    timestamp_str = datetime.now().strftime('%Y%m%d_%H%M%S')\n    filename = f'weather_data_{timestamp_str}.csv'\n    file_path = os.path.join(output_dir, filename)\n\n    # Generate weather data and write to CSV\n    start_time = datetime.now()\n    with open(file_path, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerow(['Time', 'Condition'])\n        \n        for i in range(hours):\n            current_time = start_time + timedelta(hours=i)\n            time_str = current_time.strftime('%Y-%m-%d %H:%M:%S')\n            condition = WEATHER_CONDITIONS[randint(0, len(WEATHER_CONDITIONS) - 1)]\n            writer.writerow([time_str, condition])\n\n    # Create backup directory and copy the file\n    backup_dir = os.path.join(output_dir, 'backup')\n    os.makedirs(backup_dir, exist_ok=True)\n    backup_path = os.path.join(backup_dir, filename)\n    shutil.copy2(file_path, backup_path)\n\n    return file_path",
+  "turns_used": 4,
+  "latency_sec": 7.69,
+  "api_calls": 4,
+  "prompt_tokens": 3625,
+  "output_tokens": 2105,
+  "error_history": [
+    "[test_fail]     mod = importlib.import_module(modname)\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/importlib/__init__.py\", line 88, in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<frozen importlib._bootstrap>\", line 1387, in _gcd_import\n  File \"<frozen importlib._bootstrap>\", line 1360, in _find_and_load\n  File \"<frozen importlib._bootstrap>\","
+  ]
+}

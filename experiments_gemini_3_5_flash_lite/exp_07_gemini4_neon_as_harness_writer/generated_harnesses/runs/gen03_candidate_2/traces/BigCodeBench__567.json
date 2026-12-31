@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(6.800000000000001),\n-  np.float64(7.0),\n-  np.float64(7.2),\n-  np.float64(7.4),\n-  np.float64(7.6000000000000005)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided \n    in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and \n    'Histogram of Values' as the title.\n\n    Parameters:\n    data (str): A string containing numeric values separated by whitespace, commas, or newlines.\n\n    Returns:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\n\n    Notes:\n    The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\n\n    Examples:\n    >>> import matplotlib.pyplot as plt\n    >>> ax = task_func(\"1 2 2 3 3 3 4 4 5\")\n    >>> type(ax)\n    <class 'matplotlib.axes._axes.Axes'>\n    >>> ax.get_title()\n    'Histogram of Values'\n    >>> ax.get_xlabel()\n    'Value'\n    >>> ax.get_ylabel()\n    'Frequency'\n    >>> plt.close()\n    \"\"\"\n    # Parse the string data into a numpy array of numeric values\n    # Handles strings separated by spaces, commas, or newlines\n    if not isinstance(data, str):\n        raise TypeError(\"Input data must be a string.\")\n    \n    # Replace commas with spaces to unify separators\n    cleaned_data = data.replace(',', ' ')\n    values = [float(x) for x in cleaned_data.split()]\n    \n    if len(values) == 0:\n        raise ValueError(\"Data string contains no numeric values.\")\n    \n    arr_data = np.array(values)\n    \n    # Calculate bins as specified\n    bins = np.arange(arr_data.min(), arr_data.max() + 2) - 0.5\n    \n    # Create the plot\n    fig, ax = plt.subplots()\n    ax.hist(arr_data, bins=bins)\n    \n    # Set labels and title\n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 7.05,
+  "api_calls": 3,
+  "prompt_tokens": 1811,
+  "output_tokens": 1025,
+  "error_history": []
+}

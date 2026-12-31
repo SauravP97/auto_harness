@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/723",
+  "libs": [
+    "csv",
+    "urllib",
+    "bs4",
+    "os"
+  ],
+  "instruction_prompt": "Scrape data from a given URL and save the scraped data to a CSV file.\nThe function should output with:\n    CSV_FILE_PATH (str): The path of the CSV file where the scraped data is saved.\nYou should write self-contained code starting with:\n```\nimport urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\ndef task_func(url):\n```",
+  "passed": false,
+  "grader_error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (errors=3)",
+  "final_solution": "import urllib.request\nfrom bs4 import BeautifulSoup\nimport csv\nimport os\n\n# Constants\nCSV_FILE_PATH = 'scraped_data.csv'\n\ndef task_func(url):\n    \"\"\"\n    Scrape data from a given URL and save the scraped data to a CSV file.\n\n    Parameters:\n    url (str): The URL to scrape data from.\n\n    Returns:\n    str: The path of the CSV file where the scraped data is saved.\n    \"\"\"\n    req = urllib.request.Request(\n        url,\n        headers={'User-Agent': 'Mozilla/5.0'}\n    )\n    \n    with urllib.request.urlopen(req) as response:\n        html_content = response.read().decode('utf-8')\n        \n    soup = BeautifulSoup(html_content, 'html.parser')\n    \n    # Find the first table on the page\n    table = soup.find('table')\n    \n    rows_data = []\n    if table:\n        for row in table.find_all('tr'):\n            cols = row.find_all(['th', 'td'])\n            cols_text = [ele.get_text(strip=True) for ele in cols]\n            if cols_text:\n                rows_data.append(cols_text)\n                \n    with open(CSV_FILE_PATH, mode='w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        writer.writerows(rows_data)\n        \n    return CSV_FILE_PATH",
+  "turns_used": 3,
+  "latency_sec": 7.83,
+  "api_calls": 3,
+  "prompt_tokens": 1066,
+  "output_tokens": 1940,
+  "error_history": [
+    "[candA_tests] === test_normal_input_scraping (__main__.TestTaskFunc.test_normal_input_scraping) ===\nTraceback (most recent call last):\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 1424, in patched\n    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpnllpkxgx/check.py\", line 85, in test_normal_input_scraping\n    self.assertIn('Item 1', content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/1085",
+  "libs": [
+    "collections",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Analyzes the frequency of words in a given text after lowercasing, removing punctuation, splitting into words, and plots the top 10 most common words.\nThe function should output with:\n    list: A list of tuples containing the 10 most common words and their counts.\n    Axes: The matplotlib Axes object of the bar chart.\nYou should write self-contained code starting with:\n```\nimport re\nfrom collections import Counter\nimport matplotlib.pyplot as plt\ndef task_func(text):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import re\nfrom collections import Counter\nimport matplotlib.pyplot as plt\n\ndef task_func(text):\n    \"\"\"\n    Analyzes the frequency of words in a given text after lowercasing, removing punctuation, \n    splitting into words, and plots the top 10 most common words.\n\n    Parameters:\n    text (str): The input text to analyze.\n\n    Returns:\n    tuple: A tuple containing:\n        - list: A list of tuples containing the 10 most common words and their counts, e.g., [('word', count), ...]\n        - Axes: The matplotlib Axes object of the bar chart.\n    \"\"\"\n    # Lowercase the text\n    lower_text = text.lower()\n    \n    # Remove punctuation using regex (replace non-alphanumeric/non-space characters with empty string)\n    # Keeping word characters (\\w) and whitespace (\\s). Alternatively, replace punctuation with spaces.\n    # A standard way to remove punctuation while keeping word tokens intact:\n    cleaned_text = re.sub(r'[^\\w\\s]', '', lower_text)\n    \n    # Split into words\n    words = cleaned_text.split()\n    \n    # Count word frequencies\n    word_counts = Counter(words)\n    \n    # Get the 10 most common words\n    top_10 = word_counts.most_common(10)\n    \n    # Plot the top 10 most common words\n    fig, ax = plt.subplots()\n    if top_10:\n        top_words, counts = zip(*top_10)\n        ax.bar(top_words, counts)\n        ax.set_xlabel('Words')\n        ax.set_ylabel('Frequency')\n        ax.set_title('Top 10 Most Common Words')\n        plt.xticks(rotation=45, ha='right')\n    \n    return top_10, ax",
+  "turns_used": 3,
+  "latency_sec": 6.71,
+  "api_calls": 3,
+  "prompt_tokens": 2438,
+  "output_tokens": 1551,
+  "error_history": [
+    "[verify_initial] AssertionError: 'word1' != 'word15'\n- word1\n+ word15\n?      +\n\n\nPASS_TESTS: test_empty_and_whitespace_input,test_normal_input_and_return_types,test_punctuation_and_casing\nFAIL_TESTS: test_top_10_limit\nERROR_TESTS: \nTEST_SUMMARY: ran=4 passed=3 failed=1 errors=0"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    self.assertEqual(ax.get_title(), 'Histogram of Values')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '' != 'Histogram of Values'\n+ Histogram of Values\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=5)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values \n    provided in a string format.\n    \n    Parameters:\n    data (str): A string containing numeric values (e.g., space- or comma-separated).\n    \n    Returns:\n    matplotlib.axes._axes.Axes: The Axes object of the created histogram.\n    \"\"\"\n    # Parse the string of numbers into a numpy array\n    # Using pandas read_csv or similar split to handle various whitespace/comma formats safely\n    if isinstance(data, str):\n        # Clean up and split by whitespace or commas\n        values = pd.to_numeric(pd.Series(data.replace(',', ' ').split()), errors='coerce').dropna().values\n    else:\n        values = np.array(data, dtype=float)\n        \n    if len(values) == 0:\n        fig, ax = plt.subplots()\n        return ax\n\n    data_min = np.min(values)\n    data_max = np.max(values)\n    \n    bins = np.arange(data_min, data_max + 2) - 0.5\n    \n    fig, ax = plt.subplots()\n    ax.hist(values, bins=bins)\n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 7.1,
+  "api_calls": 2,
+  "prompt_tokens": 1202,
+  "output_tokens": 1146,
+  "error_history": []
+}

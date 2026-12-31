@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp3rhq7j0y/check.py\", line 128, in test_case_9\n    self.assertIn(\"#$%!\", [label.get_text() for label in ax.get_xticklabels()])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '#$%!' not found in ['test_123', 'is', 'fun']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.088s\n\nFAILED (failures=7)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores in the text, then plots the frequency \n    of each unique word.\n\n    Parameters:\n    - mystrings (list of str): Words/phrases to replace spaces with underscores in the text.\n    - text (str): The input text in which to perform replacements and compute word frequencies.\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n\n    Raises:\n    - ValueError: If the input text is empty (or whitespace-only).\n    \"\"\"\n    if not text or not text.strip():\n        raise ValueError(\"The input text is empty.\")\n\n    # Case-insensitive processing\n    processed_text = text.lower()\n    \n    # Sort mystrings by length descending to replace longer phrases first if they overlap\n    sorted_mystrings = sorted(mystrings, key=len, reverse=True)\n    \n    for s in sorted_mystrings:\n        if not s:\n            continue\n        s_lower = s.lower()\n        replacement = s_lower.replace(' ', '_')\n        # Replace occurrences case-insensitively\n        pattern = re.escape(s_lower)\n        processed_text = re.sub(pattern, replacement, processed_text)\n\n    # Tokenize words using alphanumeric characters and underscores\n    words = re.findall(r'\\b[\\w_]+\\b', processed_text)\n\n    if not words:\n        raise ValueError(\"No valid words found in the text.\")\n\n    # Get unique words in the order they appear and their frequencies\n    # Using Counter to get frequencies, but preserving order of appearance\n    seen = set()\n    unique_words = []\n    for w in words:\n        if w not in seen:\n            seen.add(w)\n            unique_words.append(w)\n\n    counts = Counter(words)\n    frequencies = [counts[w] for w in unique_words]\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    ax.set_xlabel('Words')\n    ax.set_ylabel('Frequency')\n    plt.xticks(rotation=45, ha='right')\n    fig.tight_layout()\n\n    return ax",
+  "turns_used": 2,
+  "latency_sec": 3.46,
+  "api_calls": 2,
+  "prompt_tokens": 1753,
+  "output_tokens": 597,
+  "error_history": []
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by the normalize function.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. \n    The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\n\n    Parameters:\n    - original (list or array-like): The original data to be processed and plotted.\n\n    Returns:\n    - tuple:\n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    # Create a numeric numpy array from the original input\n    orig_array = np.array(original, dtype=float)\n    \n    # Reshape if necessary or handle 1D/2D arrays for preprocessing. \n    # StandardScaler / normalization usually expects 2D, but let's handle 1D or general inputs.\n    # If original is 1D, sklearn preprocessing functions typically expect (n_samples, n_samples) or similar.\n    # Let's reshape to 2D for sklearn preprocessing if it's 1D, then flatten or keep as appropriate,\n    # or use preprocessing.normalize which works on 2D arrays.\n    \n    if orig_array.ndim == 1:\n        # Reshape to 2D column vector for sklearn preprocessing\n        data_2d = orig_array.reshape(-1, 1)\n        normalized_2d = preprocessing.normalize(data_2d, axis=0)\n        norm_array = normalized_2d.flatten()\n    else:\n        norm_array = preprocessing.normalize(orig_array)\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.plot(orig_array, label='Original')\n    ax.plot(norm_array, label='Normalized')\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n\n    return orig_array, norm_array, ax",
+  "turns_used": 3,
+  "latency_sec": 8.85,
+  "api_calls": 3,
+  "prompt_tokens": 2519,
+  "output_tokens": 1059,
+  "error_history": [
+    "[verify_initial] \nFAILED (failures=1)\n=== test_normal_input (__main__.TestTaskFunc.test_normal_input) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5uzfadaz/check.py\", line 64, in test_normal_input\n    self.assertAlmostEqual(np.mean(norm_arr), 0.0)\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: np.float64(0.40451991747794525) != 0.0 within 7 places (np.float64(0.40451991747794525) difference)\n\nTEST_SUMMARY: ran=3 failed=1 errors=0"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp_zys49oo/check.py\", line 25, in task_func\n    if 'year' in data.columns and not data['year'].empty:\n                 ^^^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'columns'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): A DataFrame containing at least 'month' and 'value' columns, \n                         and implicitly representing data for a single year.\n                         \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    # Infer the year from the DataFrame if possible, or use a default/placeholder if needed.\n    # The prompt specifies the title format: 'Monthly Data for yyyy'.\n    # If the year cannot be determined, we can look for a 'year' column or default to a generic year, \n    # but let's check if there's a year available. If not, default to 'yyyy' or extract from a date if present.\n    # Since the prompt says \"for a single year\", let's look for a 'year' column or try to extract it.\n    # If a 'year' column exists, use its unique value. Otherwise, default to 'yyyy'.\n    year = 'yyyy'\n    if 'year' in data.columns and not data['year'].empty:\n        year = str(data['year'].iloc[0])\n    elif 'date' in data.columns and not data['date'].empty:\n        try:\n            year = str(pd.to_datetime(data['date']).dt.year.iloc[0])\n        except Exception:\n            pass\n\n    ax.bar(data['month'], data['value'])\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 5.34,
+  "api_calls": 2,
+  "prompt_tokens": 841,
+  "output_tokens": 1005,
+  "error_history": []
+}

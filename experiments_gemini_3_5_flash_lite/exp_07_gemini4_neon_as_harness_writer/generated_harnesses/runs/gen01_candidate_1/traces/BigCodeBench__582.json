@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/582",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "scipy"
+  ],
+  "instruction_prompt": "Create a list of normally distributed random numbers and plot their histogram and probability density function (PDF).\nThe function should output with:\n    matplotlib.figure.Figure: A figure object containing the histogram and PDF plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nfrom scipy import stats\nimport matplotlib.pyplot as plt\ndef task_func(size=1000):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpo79wg4tz/check.py\", line 70, in test_histogram_pdf_overlay\n    self.assertEqual(len(ax.patches), expected_bins, \"Number of histogram bins does not match expected\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 30 != 28 : Number of histogram bins does not match expected\n\n----------------------------------------------------------------------\nRan 5 tests in 0.140s\n\nFAILED (failures=1)",
+  "final_solution": "import numpy as np\nfrom scipy import stats\nimport matplotlib.pyplot as plt\n\ndef task_func(size=1000):\n    \"\"\"\n    Create a list of normally distributed random numbers and plot their histogram and probability density function (PDF).\n    \n    Parameters:\n    - size (int): Number of random samples to generate. Default is 1000.\n    \n    Returns:\n    - matplotlib.figure.Figure: A figure object containing the histogram and PDF plot.\n    \"\"\"\n    # Generate normally distributed random numbers (mean=0, std=1)\n    data = np.random.randn(size)\n    \n    # Create the figure and axis\n    fig, ax = plt.subplots(figsize=(8, 6))\n    \n    # Plot normalized histogram\n    count, bins, ignored = ax.hist(data, bins=30, density=True, alpha=0.6, color='g', edgecolor='black')\n    \n    # Plot the corresponding PDF\n    xmin, xmax = ax.get_xlim()\n    x = np.linspace(xmin, xmax, 100)\n    p = stats.norm.pdf(x, 0, 1)\n    ax.plot(x, p, 'k', linewidth=2, label='Fit PDF')\n    \n    # Set labels and title\n    ax.set_title(f'Histogram and PDF of {size} Normally Distributed Random Numbers')\n    ax.set_xlabel('Value')\n    ax.set_ylabel('Density')\n    ax.legend()\n    \n    # Tight layout for a clean appearance\n    fig.tight_layout()\n    \n    return fig",
+  "turns_used": 2,
+  "latency_sec": 6.21,
+  "api_calls": 2,
+  "prompt_tokens": 679,
+  "output_tokens": 614,
+  "error_history": []
+}

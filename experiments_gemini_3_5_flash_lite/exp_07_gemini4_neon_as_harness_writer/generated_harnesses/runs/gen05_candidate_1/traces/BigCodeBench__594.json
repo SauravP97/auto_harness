@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/594",
+  "libs": [
+    "shutil",
+    "random",
+    "os",
+    "csv",
+    "datetime"
+  ],
+  "instruction_prompt": "Generate weather data for the specified number of hours, save it in a CSV file with colomns 'Time' and 'Condition' and back up the file to a backup directory.\nThe function should output with:\n    str: The path of the generated CSV file.\nYou should write self-contained code starting with:\n```\nimport csv\nimport os\nimport shutil\nfrom datetime import datetime\nfrom random import randint\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\ndef task_func(hours, output_dir=OUTPUT_DIR):\n```",
+  "passed": false,
+  "grader_error": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'output/backup' != '.'\n- output/backup\n+ .\n : Expected output/backup, got .\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=2, errors=1)",
+  "final_solution": "import csv\nimport os\nimport shutil\nfrom datetime import datetime, timedelta\nfrom random import randint\n\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\n\ndef task_func(hours, output_dir=OUTPUT_DIR):\n    \"\"\"\n    Generate weather data for the specified number of hours, save it in a CSV file \n    with columns 'Time' and 'Condition' in the output directory, and back up the file \n    to a backup directory (output_dir + '_backup').\n\n    Parameters:\n    - hours (int): Number of hours to generate weather data for.\n    - output_dir (str): Directory where the CSV file should be saved.\n\n    Returns:\n    - str: The path of the generated CSV file.\n    \"\"\"\n    # Ensure output directory and backup directory exist\n    backup_dir = output_dir.rstrip(os.sep) + '_backup'\n    os.makedirs(output_dir, exist_ok=True)\n    os.makedirs(backup_dir, exist_ok=True)\n\n    # Generate filename based on current timestamp\n    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')\n    file_name = f'weather_data_{timestamp}.csv'\n    file_path = os.path.join(output_dir, file_name)\n\n    # Generate weather data\n    start_time = datetime.now()\n    rows = []\n    for i in range(hours):\n        current_time = start_time + timedelta(hours=i)\n        time_str = current_time.strftime('%Y-%m-%d %H:%M:%S')\n        condition = WEATHER_CONDITIONS[randint(0, len(WEATHER_CONDITIONS) - 1)]\n        rows.append({'Time': time_str, 'Condition': condition})\n\n    # Write to CSV file\n    with open(file_path, mode='w', newline='', encoding='utf-8') as csv_file:\n        fieldnames = ['Time', 'Condition']\n        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)\n        writer.writeheader()\n        for row in rows:\n            writer.writerow(row)\n\n    # Back up the file to the backup directory\n    backup_file_path = os.path.join(backup_dir, file_name)\n    shutil.copy2(file_path, backup_file_path)\n\n    return file_path",
+  "turns_used": 3,
+  "latency_sec": 6.98,
+  "api_calls": 3,
+  "prompt_tokens": 2978,
+  "output_tokens": 2009,
+  "error_history": [
+    "[verify_initial] \nFAILED (failures=1)\n=== test_backup_directory_creation (__main__.TestTaskFunc.test_backup_directory_creation) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpplze_emu/check.py\", line 111, in test_backup_directory_creation\n    self.assertTrue(os.path.exists(backup_dir))\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\nTEST_SUMMARY: ran=5 failed=1 errors=0"
+  ]
+}

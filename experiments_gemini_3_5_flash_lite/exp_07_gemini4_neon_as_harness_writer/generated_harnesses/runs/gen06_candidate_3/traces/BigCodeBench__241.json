@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by the normalize function.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (errors=5)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. \n    The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\n\n    Parameters:\n    - original (list or array-like): The original data to be processed.\n\n    Returns:\n    - tuple:\n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    # Create a numeric array from the original list\n    orig_array = np.array(original, dtype=float)\n    \n    # Reshape if 1D to ensure sklearn normalization works correctly (expects 2D array)\n    if orig_array.ndim == 1:\n        data_to_normalize = orig_array.reshape(-1, 1)\n    else:\n        data_to_normalize = orig_array\n\n    # Normalize the array\n    normalized_2d = preprocessing.normalize(data_to_normalize, norm='l2')\n    \n    # Reshape back to original dimensions if needed\n    if orig_array.ndim == 1:\n        norm_array = normalized_2d.flatten()\n    else:\n        norm_array = normalized_2d\n\n    # Plotting\n    fig, ax = plt.subplots()\n    \n    if orig_array.ndim == 1:\n        ax.plot(orig_array, label='Original')\n        ax.plot(norm_array, label='Normalized')\n    else:\n        ax.plot(orig_array, label='Original')\n        ax.plot(norm_array, label='Normalized')\n\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n\n    return orig_array, norm_array, ax",
+  "turns_used": 3,
+  "latency_sec": 9.65,
+  "api_calls": 3,
+  "prompt_tokens": 2636,
+  "output_tokens": 1573,
+  "error_history": [
+    "[verify_initial]  [2]: 1.0 (ACTUAL), 0.8944271909999159 (DESIRED)\nMax absolute difference among violations: 0.5527864\nMax relative difference among violations: 1.23606798\n ACTUAL: array([0., 1., 1.])\n DESIRED: array([0.      , 0.447214, 0.894427])\n\nPASS_TESTS: test_boundary_minimal_input,test_normal_input_and_types,test_plot_title\nFAIL_TESTS: test_normalization_computation\nERROR_TESTS: \nTEST_SUMMARY: ran=4 passed=3 failed=1 errors=0"
+  ]
+}

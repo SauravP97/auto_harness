@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.029s\n\nFAILED (failures=6)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores, then plots the frequency of each unique word.\n\n    Parameters:\n    - mystrings (list of str): A list of strings (words) where spaces should be replaced by underscores.\n    - text (str): The input text used for frequency calculation.\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n\n    Raises:\n    - ValueError: If the input text is empty.\n    \"\"\"\n    if not text or not text.strip():\n        raise ValueError(\"Input text is empty.\")\n\n    # Process mystrings: replace spaces with underscores\n    processed_mystrings = [s.replace(' ', '_') for s in mystrings]\n\n    text_lower = text.lower()\n    \n    # Get unique processed mystrings in the order they appear\n    seen = set()\n    unique_processed_mystrings = []\n    for s in processed_mystrings:\n        s_lower = s.lower()\n        if s_lower not in seen:\n            seen.add(s_lower)\n            unique_processed_mystrings.append(s)\n\n    # Count frequencies of each unique processed string in the text (case-insensitively).\n    # Since mystrings/processed_mystrings can be multi-word phrases, we search for the original \n    # phrase (with spaces) case-insensitively in the text.\n    frequencies = []\n    for s in unique_processed_mystrings:\n        # Original form of s before space replacement (or replace underscores back to spaces/whitespace)\n        orig_phrase = s.replace('_', ' ')\n        # Count occurrences as a substring or word phrase case-insensitively\n        # Using regex to find occurrences or simple counting if non-overlapping/standard.\n        # Given standard substring counting case-insensitively:\n        pattern = re.escape(orig_phrase.lower())\n        matches = re.findall(pattern, text_lower)\n        frequencies.append(len(matches))\n\n    fig, ax = plt.subplots()\n    ax.bar(unique_processed_mystrings, frequencies)\n    \n    return ax",
+  "turns_used": 4,
+  "latency_sec": 18.77,
+  "api_calls": 4,
+  "prompt_tokens": 3606,
+  "output_tokens": 5526,
+  "error_history": [
+    "[blind_test_c0] score=(0, 1, 0, -3, 1) ?   ^     ^                        ^    ^\n\n+ ['hello_world', 'hello_python', 'data_science']\n?   ^     ^                        ^    ^\n\n\nPASS_TESTS: test_empty_text_raises_value_error\nFAIL_TESTS: test_case_insensitivity_frequency_counting,test_empty_mystrings_handling,test_normal_behavior_and_return_type\nERROR_TESTS: \nTEST_SUMMARY: ran=4 passed=1 failed=3 errors=0",
+    "[blind_test_c1] score=(0, 1, -1, -2, 2) np.int64(2)\n3\n\n- [np.int64(2), np.int64(1)]\n+ [3, 1]\n\nPASS_TESTS: test_empty_text_raises_value_error,test_normal_behavior_and_return_type\nFAIL_TESTS: test_case_insensitivity_frequency_counting\nERROR_TESTS: test_empty_mystrings_handling\nTEST_SUMMARY: ran=4 passed=2 failed=1 errors=1"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpo91idnpe/check.py\", line 26, in task_func\n    df = data.copy()\n         ^^^^^^^^^\nAttributeError: 'str' object has no attribute 'copy'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): DataFrame containing 'month' and 'value' columns, or a DataFrame with monthly data.\n                         Wait, the prompt says: \"with 'month' on the x-axis and 'value' on the y-axis.\"\n                         Also, title formatted as 'Monthly Data for yyyy'.\n                         Let's assume the input DataFrame has columns 'month' and 'value', \n                         and we extract the year from the input or context if available, \n                         or if 'month' contains datetime or string/integer representations.\n                         To be robust, let's inspect the data format. Usually, 'month' might be a datetime \n                         or strings/integers, and we can determine the year. If 'month' is datetime-like, \n                         we can extract the year. Let's handle various common structures.\n                         \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    # Make a copy to avoid modifying original dataframe\n    df = data.copy()\n    \n    # Ensure columns exist\n    if 'month' not in df.columns or 'value' not in df.columns:\n        raise ValueError(\"DataFrame must contain 'month' and 'value' columns.\")\n        \n    # Determine the year for the title\n    year = \"yyyy\"\n    # Try to extract year if 'month' contains datetime objects or strings convertible to dates\n    try:\n        if pd.api.types.is_datetime64_any_dtype(df['month']):\n            year = str(df['month'].dt.year.iloc[0])\n        else:\n            # Try parsing the first element\n            parsed_date = pd.to_datetime(df['month'].iloc[0])\n            year = str(parsed_date.year)\n    except Exception:\n        pass\n\n    # Plot bar chart\n    ax.bar(df['month'].astype(str), df['value'])\n    \n    # Set labels and title\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    ax.set_title(f'Monthly Data for {year}')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 6.29,
+  "api_calls": 2,
+  "prompt_tokens": 689,
+  "output_tokens": 1062,
+  "error_history": []
+}

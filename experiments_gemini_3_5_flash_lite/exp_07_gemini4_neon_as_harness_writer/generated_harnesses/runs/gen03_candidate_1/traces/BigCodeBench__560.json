@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpdsl5fjw9/check.py\", line 16, in task_func\n    data = pd.DataFrame(data)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 635, in __init__\n    raise ValueError(\"DataFrame constructor not properly called!\")\nValueError: DataFrame constructor not properly called!\n\n----------------------------------------------------------------------\nRan 5 tests in 0.002s\n\nFAILED (errors=3)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame or list or dict): Input data containing date/month and value information.\n    \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    if not isinstance(data, pd.DataFrame):\n        data = pd.DataFrame(data)\n        \n    # Attempt to find date/month and value columns flexibly\n    date_col = None\n    value_col = None\n    \n    for col in data.columns:\n        col_lower = str(col).lower()\n        if 'date' in col_lower or 'month' in col_lower or 'time' in col_lower:\n            date_col = col\n        elif 'val' in col_lower or 'count' in col_lower or 'amount' in col_lower:\n            value_col = col\n            \n    if date_col is None and len(data.columns) >= 1:\n        date_col = data.columns[0]\n    if value_col is None and len(data.columns) >= 2:\n        value_col = data.columns[1]\n        \n    # Convert date/month to datetime objects to extract year and month\n    try:\n        dates = pd.to_datetime(data[date_col])\n    except Exception:\n        dates = pd.to_datetime(data[date_col], errors='coerce')\n        \n    year = dates.dt.year.dropna().iloc[0] if not dates.dropna().empty else datetime.now().year\n    \n    # Aggregate values by month\n    temp_df = pd.DataFrame({\n        'month': dates.dt.month,\n        'value': pd.to_numeric(data[value_col], errors='coerce')\n    })\n    \n    monthly_data = temp_df.groupby('month')['value'].sum().reindex(range(1, 13), fill_value=0)\n    \n    fig, ax = plt.subplots()\n    ax.bar(monthly_data.index, monthly_data.values)\n    \n    ax.set_title(f'Monthly Data for {int(year)}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    ax.set_xticks(range(1, 13))\n    ax.set_xticklabels(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'])\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 6.61,
+  "api_calls": 2,
+  "prompt_tokens": 1311,
+  "output_tokens": 1630,
+  "error_history": []
+}

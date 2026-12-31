@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(6.800000000000001),\n-  np.float64(7.0),\n-  np.float64(7.2),\n-  np.float64(7.4),\n-  np.float64(7.6000000000000005)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.013s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided in a string format.\n    \n    Parameters:\n    data (str or pd.Series): A string containing numeric values (e.g. whitespace or comma separated) or a Series of strings.\n    \n    Returns:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\n    \"\"\"\n    if isinstance(data, pd.Series):\n        if data.empty:\n            raise ValueError(\"Data series is empty\")\n        # If it's a series of strings, combine or process accordingly, or join into a single string\n        data_str = \" \".join(data.astype(str))\n    elif isinstance(data, str):\n        data_str = data\n    else:\n        data_str = str(data)\n\n    parsed_data = pd.to_numeric(pd.Series(data_str.replace(',', ' ').split()), errors='raise').values\n    \n    if parsed_data.size == 0:\n        raise ValueError(\"No numeric data parsed\")\n        \n    fig, ax = plt.subplots()\n    \n    # Calculate bins as specified\n    bins = np.arange(parsed_data.min(), parsed_data.max() + 2) - 0.5\n    \n    # Draw histogram\n    ax.hist(parsed_data, bins=bins)\n    \n    # Set labels and title\n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 9.78,
+  "api_calls": 3,
+  "prompt_tokens": 2728,
+  "output_tokens": 1503,
+  "error_history": [
+    "[verify_initial]     ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpo2vh80r6/check.py\", line 19, in task_func\n    parsed_data = pd.to_numeric(pd.Series(data.replace(',', ' ').split()), errors='raise').values\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/generic.py\", line 6434, in __getattr__\n    return object.__getattribute__(self, name)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAttributeError: 'Series' object has no attribute "
+  ]
+}

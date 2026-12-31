@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/1137",
+  "libs": [
+    "re",
+    "bs4",
+    "requests",
+    "json"
+  ],
+  "instruction_prompt": "Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\nThe function should output with:\n    list: A list of strings, each representing a found phone number.\nYou should write self-contained code starting with:\n```\nimport bs4\nimport requests\nimport re\nimport json\ndef task_func(url: str, output_path: str) -> list:\n```",
+  "passed": false,
+  "grader_error": "\n- ['1415123456', '1317123456']\n+ ['+14151234567', '+13171234567']\n?   +          +    +          +\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.047s\n\nFAILED (failures=4)",
+  "final_solution": "import bs4\nimport requests\nimport re\nimport json\nfrom urllib.parse import urlparse\nfrom urllib.request import url2pathname\n\ndef task_func(url: str, output_path: str) -> list:\n    \"\"\"\n    Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\n\n    Args:\n        url (str): A web URL or local file path to extract phone numbers from.\n        output_path (str): The file path where the extracted phone numbers should be saved in JSON format.\n\n    Returns:\n        list: A list of strings, each representing a found phone number.\n    \"\"\"\n    if url.startswith(('http://', 'https://')):\n        response = requests.get(url)\n        response.raise_for_status()\n        html_content = response.text\n    else:\n        file_path = url\n        if url.startswith('file://'):\n            parsed = urlparse(url)\n            file_path = url2pathname(parsed.path)\n        with open(file_path, 'r', encoding='utf-8') as f:\n            html_content = f.read()\n\n    soup = bs4.BeautifulSoup(html_content, 'html.parser')\n    text = soup.get_text()\n\n    # Regex for catching common phone number formats\n    phone_regex = re.compile(r'\\(?\\d{3}\\)?[-.\\s]?\\d{3}[-.\\s]?\\d{4}')\n    matches = phone_regex.findall(text)\n    \n    # Clean up and deduplicate while preserving order if desired, or just list\n    phone_numbers = [m.strip() for m in matches]\n\n    with open(output_path, 'w', encoding='utf-8') as f:\n        json.dump(phone_numbers, f, indent=4)\n\n    return phone_numbers",
+  "turns_used": 3,
+  "latency_sec": 8.16,
+  "api_calls": 3,
+  "prompt_tokens": 2762,
+  "output_tokens": 2052,
+  "error_history": [
+    "[verify_initial] === test_local_file_input (__main__.TestTaskFunc.test_local_file_input) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp7zvjid9y/check.py\", line 77, in test_local_file_input\n    result = task_func(file_url, output_file)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp7zvjid9y/check.py\", line 25, in task_func\n    with open(url, 'r', encoding='utf-8') as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'file:///var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpc6fae636/page.html'\n\n"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/955",
+  "libs": [
+    "collections",
+    "numpy",
+    "matplotlib",
+    "re"
+  ],
+  "instruction_prompt": "Replace spaces in given words with underscores, then plots the frequency of each unique word.\nNote that: Notes: All operations are case-insensitive. The frequency plot displays each unique word on the x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\nThe function should raise the exception for: ValueError: If the input text is empty.\nThe function should output with:\n    matplotlib.axes.Axes: The Axes object of the plot.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\ndef task_func(mystrings, text):\n```",
+  "passed": false,
+  "grader_error": "        \"not_in_text\", [label.get_text() for label in ax.get_xticklabels()]\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\nAssertionError: 'not_in_text' unexpectedly found in ['not_in_text']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.032s\n\nFAILED (failures=8)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nimport re\nfrom collections import Counter\n\ndef task_func(mystrings, text):\n    \"\"\"\n    Replace spaces in given words with underscores, then plots the frequency of each unique word.\n    All operations are case-insensitive. The frequency plot displays each unique word on the \n    x-axis in the order they appear after modification with its corresponding frequency on the y-axis.\n\n    Parameters:\n    - mystrings (list of str): A list of words/strings to process (spaces replaced with underscores).\n    - text (str): The input text to be checked for emptiness.\n\n    Returns:\n    - matplotlib.axes.Axes: The Axes object of the plot.\n\n    Raises:\n    - ValueError: If the input text is empty.\n    \"\"\"\n    if not text or (isinstance(text, str) and text.strip() == \"\"):\n        raise ValueError(\"The input text is empty.\")\n\n    # Process mystrings: case-insensitive, replace spaces with underscores\n    processed_words = [s.replace(' ', '_').lower() for s in mystrings]\n\n    # Count frequencies preserving order of appearance\n    counts = Counter(processed_words)\n    \n    # Unique words in the order they first appear\n    unique_words = []\n    for word in processed_words:\n        if word not in unique_words:\n            unique_words.append(word)\n\n    frequencies = [counts[word] for word in unique_words]\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.bar(unique_words, frequencies)\n    ax.set_xlabel(\"Words\")\n    ax.set_ylabel(\"Frequency\")\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 6.63,
+  "api_calls": 3,
+  "prompt_tokens": 2751,
+  "output_tokens": 1339,
+  "error_history": [
+    "[verify_initial] np.int64(1)\n2.0\n\n- [np.int64(1), np.int64(1)]\n+ [2.0, 2.0]\n\nPASS_TESTS: test_empty_text_raises_value_error,test_order_and_unique_words_retention,test_whitespace_only_text_raises_value_error\nFAIL_TESTS: test_normal_input_and_return_type\nERROR_TESTS: \nTEST_SUMMARY: ran=4 passed=3 failed=1 errors=0"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": false,
+  "grader_error": "48.3\n48.27\n\n- [48.3, 173.4, 76.3]\n+ [48.27, 173.37199999999999, 76.262]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.011s\n\nFAILED (failures=1)",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight.\n    It also calculates and appends the average age, height, and weight at the end of the file.\n\n    Parameters:\n    filename (str): The path/name of the CSV file to be created.\n\n    Returns:\n    str: The path of the created CSV file.\n    \"\"\"\n    # Initialize random number generator for reproducibility/variability\n    rng = random.Random(42)\n\n    first_names = ['Alice', 'Bob', 'Charlie', 'Diana', 'Ethan', 'Fiona', 'George', 'Hannah', 'Ian', 'Julia']\n    last_names = ['Smith', 'Johnson', 'Brown', 'Taylor', 'Miller', 'Davis', 'Wilson', 'Anderson', 'Thomas', 'Jackson']\n\n    people_data = []\n    ages = []\n    heights = []\n    weights = []\n\n    for _ in range(PEOPLE_COUNT):\n        name = f\"{rng.choice(first_names)} {rng.choice(last_names)}\"\n        age = rng.randint(18, 80)\n        height = round(rng.uniform(150.0, 200.0), 1)\n        weight = round(rng.uniform(50.0, 100.0), 1)\n\n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n        people_data.append([name, age, height, weight])\n\n    avg_age = round(mean(ages), 1)\n    avg_height = round(mean(heights), 1)\n    avg_weight = round(mean(weights), 1)\n\n    with open(filename, mode='w', newline='', encoding='utf-8') as f:\n        writer = csv.writer(f)\n        # Write header\n        writer.writerow(COLUMNS)\n        # Write person rows\n        writer.writerows(people_data)\n        # Write empty row for spacing (optional, but standard for summary separation if needed, or directly write average)\n        # Let's append the average row with 'Average' under Name\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n\n    return filename",
+  "turns_used": 2,
+  "latency_sec": 4.92,
+  "api_calls": 2,
+  "prompt_tokens": 1233,
+  "output_tokens": 1289,
+  "error_history": []
+}

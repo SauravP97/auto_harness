@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().returncode' id='4471170656'>,\n-  <MagicMock name='Popen().returncode' id='4471170656'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files as subprocesses concurrently.\n    \n    Parameters:\n    file_list (list): A list of file paths (or commands/scripts) to be executed as subprocesses.\n    \n    Returns:\n    list: The exit codes of the subprocesses.\n    \"\"\"\n    def run_process(file_path, results, index):\n        try:\n            # Using python to run the file, assuming they are python scripts, \n            # or directly executing the file path if it's an executable command.\n            # Using sys.executable or direct execution depending on standard practices.\n            # Here we assume running via 'python' if it ends with .py, otherwise direct execution.\n            if file_path.endswith('.py'):\n                process = subprocess.Popen(['python', file_path])\n            else:\n                process = subprocess.Popen([file_path])\n            \n            process.wait()\n            results[index] = process.returncode\n        except Exception:\n            # If execution fails entirely (e.g., file not found), return a non-zero exit code\n            results[index] = 1\n\n    results = [None] * len(file_list)\n    threads = []\n\n    for i, file_path in enumerate(file_list):\n        thread = threading.Thread(target=run_process, args=(file_path, results, i))\n        threads.append(thread)\n        thread.start()\n\n    for thread in threads:\n        thread.join()\n\n    return results",
+  "turns_used": 4,
+  "latency_sec": 6.43,
+  "api_calls": 4,
+  "prompt_tokens": 2552,
+  "output_tokens": 1012,
+  "error_history": [
+    "[verify_initial] AssertionError: Lists differ: [2, 2, 2] != [0, 1, -15]\n\nFirst differing element 0:\n2\n0\n\n- [2, 2, 2]\n+ [0, 1, -15]\n\nTEST_SUMMARY: ran=4 failed=3 errors=0"
+  ]
+}

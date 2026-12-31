@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/503",
+  "libs": [
+    "pandas",
+    "datetime",
+    "numpy"
+  ],
+  "instruction_prompt": "Create a DataFrame of stock prices for a specified number of days in the past using random data.\nThe function should output with:\n    DataFrame: A pandas DataFrame containing random stock prices for the specified number of days.\n    Prices are floats in [0.0,1.0).\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport pandas as pd\nfrom datetime import datetime\ndef task_func(\n    days_in_past=7, stock_names=[\"AAPL\", \"GOOGL\", \"MSFT\", \"AMZN\", \"FB\"], random_seed=0\n):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbgszhy3_/check.py\", line 113, in test_case_5\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 8 tests in 0.008s\n\nFAILED (failures=3, errors=2)",
+  "final_solution": "import numpy as np\nimport pandas as pd\nfrom datetime import datetime\n\ndef task_func(\n    days_in_past=7, stock_names=[\"AAPL\", \"GOOGL\", \"MSFT\", \"AMZN\", \"FB\"], random_seed=0\n):\n    \"\"\"\n    Create a DataFrame of stock prices for a specified number of days in the past using random data.\n    Prices are floats in [0.0, 1.0).\n    The index consists of dates in descending order (from today going back 'days_in_past' days).\n    \n    Parameters:\n    - days_in_past (int): Number of past days to generate data for.\n    - stock_names (list): List of stock ticker names.\n    - random_seed (int): Seed for the random number generator.\n    \n    Returns:\n    - DataFrame: A pandas DataFrame containing random stock prices.\n    \"\"\"\n    if random_seed is not None:\n        np.random.seed(random_seed)\n        \n    # Generate dates going back from today\n    today = datetime.today().date()\n    dates = pd.date_range(end=today, periods=days_in_past, freq='D')\n    # Sort descending as typically expected for \"days in the past\" starting from most recent or going back\n    # Usually, a date range generated with 'end' and 'periods' goes chronologically. \n    # Let's reverse it to have most recent/today first, or keep standard chronological? \n    # Let's follow standard datetime index: typically ascending or descending. \n    # Let's sort descending so the most recent day is at the top, or keep standard pd.date_range (ascending).\n    # Actually, standard date_range is ascending. Let's use ascending or descending? \n    # \"for a specified number of days in the past\" - let's make it descending or ascending. \n    # To be safe, standard pd.date_range(end=today, periods=days_in_past) produces ascending dates. \n    # Let's reverse to have the most recent date first, or just use pd.date_range directly.\n    # Let's use descending order (today down to past) as it intuitively represents \"days in the past\" from now.\n    dates = dates[::-1]\n\n    # Generate random floats in [0.0, 1.0)\n    prices = np.random.rand(days_in_past, len(stock_names))\n\n    df = pd.DataFrame(prices, index=dates, columns=stock_names)\n    return df",
+  "turns_used": 3,
+  "latency_sec": 8.02,
+  "api_calls": 3,
+  "prompt_tokens": 2074,
+  "output_tokens": 1647,
+  "error_history": []
+}

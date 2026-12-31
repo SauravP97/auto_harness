@@ -1,0 +1,22 @@
+{
+  "task_id": "BigCodeBench/594",
+  "libs": [
+    "shutil",
+    "random",
+    "os",
+    "csv",
+    "datetime"
+  ],
+  "instruction_prompt": "Generate weather data for the specified number of hours, save it in a CSV file with colomns 'Time' and 'Condition' and back up the file to a backup directory.\nThe function should output with:\n    str: The path of the generated CSV file.\nYou should write self-contained code starting with:\n```\nimport csv\nimport os\nimport shutil\nfrom datetime import datetime\nfrom random import randint\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\ndef task_func(hours, output_dir=OUTPUT_DIR):\n```",
+  "passed": false,
+  "grader_error": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'output/backup' != 'output'\n- output/backup\n+ output\n : Expected output/backup, got output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=2)",
+  "final_solution": "import csv\nimport os\nimport shutil\nfrom datetime import datetime\nfrom random import randint\n\n# Constants\nWEATHER_CONDITIONS = ['Sunny', 'Cloudy', 'Rainy', 'Snowy', 'Stormy']\nOUTPUT_DIR = './output'\n\ndef task_func(hours, output_dir=OUTPUT_DIR):\n    \"\"\"\n    Generate weather data for the specified number of hours, save it in a CSV file \n    with columns 'Time' and 'Condition' and back up the file to a backup directory.\n\n    Parameters:\n    - hours (int): Number of hours to generate weather data for.\n    - output_dir (str or os.PathLike): The directory where the CSV file will be saved.\n\n    Returns:\n    - str: The path of the generated CSV file.\n    \"\"\"\n    # Ensure hours is an integer\n    hours = int(hours)\n    \n    # Create output and backup directories if they do not exist\n    os.makedirs(output_dir, exist_ok=True)\n    backup_dir = os.path.join(output_dir, 'backup')\n    os.makedirs(backup_dir, exist_ok=True)\n    \n    # Generate a timestamped filename\n    timestamp_str = datetime.now().strftime('%Y%m%d_%H%M%S_%f')\n    filename = f\"weather_data_{timestamp_str}.csv\"\n    \n    file_path = os.path.join(output_dir, filename)\n    backup_path = os.path.join(backup_dir, filename)\n    \n    # Write the CSV file\n    with open(file_path, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        # Write header\n        writer.writerow(['Time', 'Condition'])\n        \n        # Write hourly data\n        for i in range(hours):\n            # Format time representation as Hour 0, Hour 1, etc., or standard format\n            time_label = f\"Hour {i}\"\n            condition = WEATHER_CONDITIONS[randint(0, len(WEATHER_CONDITIONS) - 1)]\n            writer.writerow([time_label, condition])\n            \n    # Back up the generated file to the backup directory\n    shutil.copy(file_path, backup_path)\n    \n    return file_path",
+  "turns_used": 4,
+  "latency_sec": 9.08,
+  "api_calls": 4,
+  "prompt_tokens": 3647,
+  "output_tokens": 2258,
+  "error_history": [
+    "[verify_initial] === test_backup_directory_creation (__main__.TestTaskFunc.test_backup_directory_creation) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpklk1jjqx/check.py\", line 97, in test_backup_directory_creation\n    mock_copy.assert_called()\n    ~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 946, in assert_called\n    raise AssertionError(msg)\nAssertionError: Expected 'copy' to have been called.\n\nTEST_SUMMARY: ran=4 failed=1 errors=0"
+  ]
+}

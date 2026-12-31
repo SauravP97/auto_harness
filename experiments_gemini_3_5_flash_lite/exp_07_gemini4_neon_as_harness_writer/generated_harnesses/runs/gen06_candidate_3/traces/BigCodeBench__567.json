@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(6.800000000000001),\n-  np.float64(7.0),\n-  np.float64(7.2),\n-  np.float64(7.4),\n-  np.float64(7.6000000000000005)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided in a string format.\n    \n    Parameters:\n    data (str): A string containing numeric values separated by commas, spaces, or newlines.\n    \n    Returns:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\n    \"\"\"\n    # Parse the string data into a numpy array of numeric values\n    # Handles strings separated by commas, spaces, or newlines\n    if isinstance(data, str):\n        # Replace commas and newlines with spaces, then split\n        cleaned_data = data.replace(',', ' ').replace('\\n', ' ')\n        values = [float(x) for x in cleaned_data.split() if x.strip()]\n    else:\n        values = list(data)\n        \n    arr = np.array(values, dtype=float)\n    \n    # Create the figure and axes\n    fig, ax = plt.subplots()\n    \n    # Calculate bins as specified: np.arange(data.min(), data.max()+2) - 0.5\n    if len(arr) > 0:\n        bins = np.arange(arr.min(), arr.max() + 2) - 0.5\n    else:\n        bins = 10\n\n    # Draw the histogram\n    ax.hist(arr, bins=bins)\n    \n    # Set labels and title\n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 6.12,
+  "api_calls": 2,
+  "prompt_tokens": 1009,
+  "output_tokens": 1044,
+  "error_history": []
+}

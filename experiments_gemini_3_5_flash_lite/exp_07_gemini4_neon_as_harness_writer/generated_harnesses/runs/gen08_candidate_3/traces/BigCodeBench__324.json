@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/324",
+  "libs": [
+    "subprocess",
+    "threading",
+    "time"
+  ],
+  "instruction_prompt": "Run files from list of files as subprocesses at the same time.\nThe function should output with:\n    list: The exit codes of the subprocesses.\nYou should write self-contained code starting with:\n```\nimport subprocess\nimport time\nimport threading\ndef task_func(file_list):\n```",
+  "passed": false,
+  "grader_error": "1\n0\n\n- [1, 1]\n+ [0, 0]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)",
+  "final_solution": "import subprocess\nimport time\nimport threading\n\ndef task_func(file_list):\n    \"\"\"\n    Run files from a list of files as subprocesses concurrently.\n    \n    Parameters:\n    file_list (list): A list of file paths or commands to be executed as subprocesses.\n    \n    Returns:\n    list: The exit codes of the subprocesses.\n    \"\"\"\n    exit_codes = [None] * len(file_list)\n\n    def run_process(index, file_path):\n        try:\n            # Using python to execute the file, or running it directly if it's executable.\n            # Depending on the convention, running as a script via python interpreter or directly:\n            # Here we assume standard subprocess execution. If file_list contains paths, \n            # executing them as `python file_path` or directly. Let's use direct execution \n            # or interpreter fallback. A safe default for general script files is `python file_path`.\n            # However, subprocess.run accepts the command. Let's try running it directly, \n            # or via sys.executable if it's a python script. Without explicit constraint,\n            # subprocess.run(file_path, ...) is standard. Let's use `[file_path]` or shell=True if needed.\n            # To be robust, let's run `subprocess.run` with the file path.\n            result = subprocess.run(file_path, capture_output=True, text=True)\n            exit_codes[index] = result.returncode\n        except Exception:\n            # If execution fails entirely (e.g., file not found or permission error),\n            # return a non-zero exit code, typically 1.\n            exit_codes[index] = 1\n\n    threads = []\n    for i, file_path in enumerate(file_list):\n        t = threading.Thread(target=run_process, args=(i, file_path))\n        threads.append(t)\n        t.start()\n\n    for t in threads:\n        t.join()\n\n    return exit_codes",
+  "turns_used": 3,
+  "latency_sec": 7.15,
+  "api_calls": 3,
+  "prompt_tokens": 3040,
+  "output_tokens": 1538,
+  "error_history": [
+    "[verify_initial]   File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 977, in assert_called_with\n    raise AssertionError(_error_message()) from cause\nAssertionError: expected call not found.\nExpected: run(['test_script.py'])\n  Actual: run('test_script.py', capture_output=True, text=True)\n\nPASS_TESTS: test_concurrent_threading_invocations,test_different_exit_codes,test_empty_file_list,test_normal_execution_and_return_types\nFAIL_TESTS: test_subprocess_command_arguments\nERROR_TESTS: \nTEST_SUMMARY: ran=5 passed=4 failed=1 errors=0",
+    "[call3_test_fail]   File \"/opt/homebrew/Cellar/python@3.13/3.13.1/Frameworks/Python.framework/Versions/3.13/lib/python3.13/unittest/mock.py\", line 977, in assert_called_with\n    raise AssertionError(_error_message()) from cause\nAssertionError: expected call not found.\nExpected: run(['test_script.py'])\n  Actual: run('test_script.py', capture_output=True, text=True)\n\nPASS_TESTS: test_concurrent_threading_invocations,test_different_exit_codes,test_empty_file_list,test_normal_execution_and_return_types\nFAIL_TESTS: test_subprocess_command_arguments\nERROR_TESTS: \nTEST_SUMMARY: ran=5 passed=4 failed=1 errors=0"
+  ]
+}

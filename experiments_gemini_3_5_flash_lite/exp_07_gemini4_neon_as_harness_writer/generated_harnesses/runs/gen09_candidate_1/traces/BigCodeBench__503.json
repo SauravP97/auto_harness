@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/503",
+  "libs": [
+    "pandas",
+    "datetime",
+    "numpy"
+  ],
+  "instruction_prompt": "Create a DataFrame of stock prices for a specified number of days in the past using random data.\nThe function should output with:\n    DataFrame: A pandas DataFrame containing random stock prices for the specified number of days.\n    Prices are floats in [0.0,1.0).\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport pandas as pd\nfrom datetime import datetime\ndef task_func(\n    days_in_past=7, stock_names=[\"AAPL\", \"GOOGL\", \"MSFT\", \"AMZN\", \"FB\"], random_seed=0\n):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9md46mlr/check.py\", line 112, in test_case_5\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 8 tests in 0.009s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import numpy as np\nimport pandas as pd\nfrom datetime import datetime\n\ndef task_func(\n    days_in_past=7, stock_names=[\"AAPL\", \"GOOGL\", \"MSFT\", \"AMZN\", \"FB\"], random_seed=0\n):\n    \"\"\"\n    Create a DataFrame of stock prices for a specified number of days in the past using random data.\n\n    Parameters:\n    - days_in_past (int): Number of past days to generate stock prices for. Default is 7.\n    - stock_names (list): List of stock ticker symbols. Default is [\"AAPL\", \"GOOGL\", \"MSFT\", \"AMZN\", \"FB\"].\n    - random_seed (int): Seed for the random number generator for reproducibility. Default is 0.\n\n    Returns:\n    - pd.DataFrame: A pandas DataFrame containing random stock prices for the specified number of days.\n                    Prices are floats in [0.0, 1.0). The index represents dates, and columns represent stock names.\n    \n    Examples:\n    >>> df = task_func(days_in_past=3, stock_names=[\"AAPL\", \"GOOGL\"], random_seed=42)\n    >>> isinstance(df, pd.DataFrame)\n    True\n    >>> df.shape\n    (3, 2)\n    >>> list(df.columns)\n    ['AAPL', 'GOOGL']\n    \"\"\"\n    # Set the random seed for reproducibility\n    np.random.seed(random_seed)\n    \n    # Generate dates for the specified number of days in the past up to today\n    end_date = pd.Timestamp.today().normalize()\n    date_index = pd.date_range(end=end_date, periods=days_in_past, freq='D')\n    \n    # Generate random stock prices as floats in [0.0, 1.0)\n    prices = np.random.uniform(0.0, 1.0, size=(days_in_past, len(stock_names)))\n    \n    # Create the DataFrame\n    df = pd.DataFrame(prices, index=date_index, columns=stock_names)\n    \n    return df",
+  "turns_used": 2,
+  "latency_sec": 4.92,
+  "api_calls": 2,
+  "prompt_tokens": 1323,
+  "output_tokens": 989,
+  "error_history": []
+}

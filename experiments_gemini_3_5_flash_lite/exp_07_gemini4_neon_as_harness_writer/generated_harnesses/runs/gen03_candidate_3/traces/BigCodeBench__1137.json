@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/1137",
+  "libs": [
+    "re",
+    "bs4",
+    "requests",
+    "json"
+  ],
+  "instruction_prompt": "Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\nThe function should output with:\n    list: A list of strings, each representing a found phone number.\nYou should write self-contained code starting with:\n```\nimport bs4\nimport requests\nimport re\nimport json\ndef task_func(url: str, output_path: str) -> list:\n```",
+  "passed": false,
+  "grader_error": "    result = task_func(url, output_path)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbbtg3kyb/check.py\", line 23, in task_func\n    with open(url, 'r', encoding='utf-8') as f:\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'file:///var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmptnvdclw4/test_page_5.html'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.042s\n\nFAILED (errors=5)",
+  "final_solution": "import bs4\nimport requests\nimport re\nimport json\n\ndef task_func(url: str, output_path: str) -> list:\n    \"\"\"\n    Extracts phone numbers from a given URL or local file and saves them to a specified file in JSON format.\n\n    Args:\n        url (str): The URL or local file path to extract phone numbers from.\n        output_path (str): The path to save the extracted phone numbers as a JSON file.\n\n    Returns:\n        list: A list of strings, each representing a found phone number.\n    \"\"\"\n    # Fetch content based on whether it's a URL or a local file\n    if url.startswith(('http://', 'https://')):\n        response = requests.get(url)\n        response.raise_for_status()\n        html_content = response.text\n    else:\n        with open(url, 'r', encoding='utf-8') as f:\n            html_content = f.read()\n\n    # Parse HTML using BeautifulSoup to get text content\n    soup = bs4.BeautifulSoup(html_content, 'html.parser')\n    text_content = soup.get_text()\n\n    # Regex pattern to match various phone number formats\n    # Matches patterns like +1-800-555-1234, (123) 456-7890, 123-456-7890, 123.456.7890, etc.\n    phone_pattern = re.compile(\n        r'(?:\\+?\\d{1,3}[-.\\s]?)?'\n        r'(?:\\(?\\d{3}\\)?[-.\\s]?)'\n        r'\\d{3}[-.\\s]?'\n        r'\\d{4}\\b'\n    )\n\n    # Find all matches and remove potential duplicates while preserving order\n    raw_matches = phone_pattern.findall(text_content)\n    phone_numbers = []\n    seen = set()\n    for match in raw_matches:\n        # Strip trailing/leading spaces or punctuation if needed\n        cleaned = match.strip()\n        if cleaned and cleaned not in seen:\n            seen.add(cleaned)\n            phone_numbers.append(cleaned)\n\n    # Save the extracted phone numbers to the specified JSON file\n    with open(output_path, 'w', encoding='utf-8') as f:\n        json.dump(phone_numbers, f, ensure_ascii=False, indent=4)\n\n    return phone_numbers",
+  "turns_used": 2,
+  "latency_sec": 5.44,
+  "api_calls": 2,
+  "prompt_tokens": 812,
+  "output_tokens": 1466,
+  "error_history": []
+}

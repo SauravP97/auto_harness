@@ -1,0 +1,20 @@
+{
+  "task_id": "BigCodeBench/945",
+  "libs": [
+    "pandas",
+    "numpy",
+    "sklearn"
+  ],
+  "instruction_prompt": "Generates a time series of sales data starting from a specified date, then use linear regression to forecast future sales based on the provided or generated sales data.\nThe function should output with:\n    A numpy array containing the forecasted future sales for the same number of periods as the input data.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n```",
+  "passed": false,
+  "grader_error": "    freq = to_offset(freq)\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7903, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 8048, in pandas._libs.tslibs.offsets.to_offset\n  File \"pandas/_libs/tslibs/offsets.pyx\", line 7809, in pandas._libs.tslibs.offsets.raise_invalid_freq\nValueError: Invalid frequency: Q. Failed to parse with error message: ValueError(\"'Q' is no longer supported for offsets. Please use 'QE' instead.\")\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (errors=3)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nfrom sklearn.linear_model import LinearRegression\n\ndef task_func(start_date='2016-01-01', periods=13, freq='WOM-2FRI', sales_data=None):\n    \"\"\"\n    Generates a time series of sales data starting from a specified date, then use linear regression \n    to forecast future sales based on the provided or generated sales data.\n\n    Parameters:\n    - start_date (str): The start date for the time series index. Default is '2016-01-01'.\n    - periods (int): The number of periods to generate if sales_data is not provided, \n      and also determines the number of future periods to forecast. Default is 13.\n    - freq (str): The frequency of the time series index. Default is 'WOM-2FRI'.\n    - sales_data (array-like, optional): Provided sales data. If None, synthetic sales data \n      will be generated based on the periods. Default is None.\n\n    Returns:\n    - numpy.ndarray: A numpy array containing the forecasted future sales for the same number of periods.\n    \"\"\"\n    if sales_data is not None:\n        sales_data = np.array(sales_data)\n        if len(sales_data) != periods:\n            raise ValueError(\"The length of sales_data must match the periods parameter.\")\n    else:\n        # Generate some synthetic sales data if none is provided\n        np.random.seed(42)\n        sales_data = np.linspace(100, 200, periods) + np.random.normal(0, 10, periods)\n\n    # Create time series index\n    date_index = pd.date_range(start=start_date, periods=periods, freq=freq)\n    \n    # Prepare data for linear regression\n    # Independent variable: time index represented as integer ordinal or simply 0 to n-1\n    X = np.arange(periods).reshape(-1, 1)\n    y = sales_data\n\n    # Fit linear regression model\n    model = LinearRegression()\n    model.fit(X, y)\n\n    # Forecast future sales for the next 'periods' steps\n    X_future = np.arange(periods, 2 * periods).reshape(-1, 1)\n    forecast = model.predict(X_future)\n\n    return forecast",
+  "turns_used": 4,
+  "latency_sec": 17.97,
+  "api_calls": 4,
+  "prompt_tokens": 3240,
+  "output_tokens": 2086,
+  "error_history": [
+    "[s2_fail] \nFAILED (failures=1)\n=== test_sales_data_length_mismatch_raises_exception (__main__.TestTaskFuncComplementary.test_sales_data_length_mismatch_raises_exception) ===\nTraceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp5_ay56yb/check.py\", line 56, in test_sales_data_length_mismatch_raises_exception\n    with self.assertRaises((ValueError, AssertionError)):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (<class 'ValueError'>, <class"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(6.800000000000001),\n-  np.float64(7.0),\n-  np.float64(7.2),\n-  np.float64(7.4),\n-  np.float64(7.6000000000000005)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.010s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided in a string format,\n    with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\n\n    Parameters:\n    data (str): A string containing numeric values (e.g., comma-separated, space-separated, or newline-separated).\n\n    Returns:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\n    \"\"\"\n    # Parse the string data into numeric values\n    # We can use pandas read_csv or general string splitting. \n    # To handle various delimiters (spaces, commas, newlines), we use pandas.read_csv with StringIO or string parsing.\n    from io import StringIO\n    \n    # Replace common separators with commas to parse flexibly\n    cleaned_data = data.replace('\\n', ',').replace(' ', ',')\n    # Filter out empty entries resulting from multiple spaces/commas\n    parts = [p.strip() for p in cleaned_data.split(',') if p.strip() != '']\n    numeric_data = [float(p) for p in parts]\n    \n    data_array = np.array(numeric_data)\n    \n    # Calculate bins as specified: np.arange(data.min(), data.max()+2) - 0.5\n    bins = np.arange(data_array.min(), data_array.max() + 2) - 0.5\n    \n    fig, ax = plt.subplots()\n    ax.hist(data_array, bins=bins)\n    \n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 5.74,
+  "api_calls": 2,
+  "prompt_tokens": 1120,
+  "output_tokens": 927,
+  "error_history": []
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/560",
+  "libs": [
+    "pandas",
+    "datetime",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\nThe function should output with:\n    Axes object: A matplotlib.axes.Axes object representing the plot, with the title formatted as 'Monthly Data for yyyy', x label as 'Month', and y label as 'Value'.\nYou should write self-contained code starting with:\n```\nfrom datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "    ax = task_func(data)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpqmgtuf73/check.py\", line 22, in task_func\n    if not data.empty:\n           ^^^^^^^^^^\nAttributeError: 'str' object has no attribute 'empty'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.018s\n\nFAILED (errors=5)",
+  "final_solution": "from datetime import datetime\nimport matplotlib.pyplot as plt\nimport pandas as pd\n\ndef task_func(data):\n    \"\"\"\n    Plots a bar chart of monthly data values for a single year, with 'month' on the x-axis and 'value' on the y-axis.\n    \n    Parameters:\n    data (pd.DataFrame): A DataFrame containing 'month' and 'value' columns.\n    \n    Returns:\n    matplotlib.axes.Axes: The Axes object representing the plot.\n    \"\"\"\n    fig, ax = plt.subplots()\n    \n    # Extract the year if available or assume standard naming based on instructions\n    # The requirement asks for title 'Monthly Data for yyyy'. If a 'year' column or index exists, or we extract it.\n    # If not specified, we can check if there's a year component or default to a generic year/data year.\n    # However, let's see if the dataframe has a 'year' column or if it can be inferred, or default to current/first year.\n    year = \"yyyy\"\n    if not data.empty:\n        if 'year' in data.columns:\n            year = str(data['year'].iloc[0])\n        elif 'date' in data.columns:\n            # Try to infer year from a date column if present\n            try:\n                year = str(pd.to_datetime(data['date']).dt.year.iloc[0])\n            except Exception:\n                pass\n\n    ax.bar(data['month'], data['value'])\n    ax.set_title(f'Monthly Data for {year}')\n    ax.set_xlabel('Month')\n    ax.set_ylabel('Value')\n    \n    return ax",
+  "turns_used": 2,
+  "latency_sec": 5.83,
+  "api_calls": 2,
+  "prompt_tokens": 888,
+  "output_tokens": 963,
+  "error_history": []
+}

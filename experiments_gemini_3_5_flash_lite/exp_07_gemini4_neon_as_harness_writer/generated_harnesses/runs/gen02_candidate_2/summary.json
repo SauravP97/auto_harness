@@ -1,0 +1,114 @@
+{
+  "class_name": "SpecDecomposeVerifyHarness",
+  "target_model": "gemini-3.5-flash-lite",
+  "passed": 16,
+  "total": 40,
+  "score": 0.26666666666666666,
+  "avg_api_calls": 3.4,
+  "avg_output_tokens": 2016.2,
+  "avg_latency_sec": 9.96,
+  "failed_tasks": [
+    {
+      "task_id": "BigCodeBench/582",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpoql0_kcv/check.py\", line 71, in test_histogram_pdf_overlay\n    self.assertEqual(len(ax.patches), expected_bins, \"Number of histogram bins does not match expected\")\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 30 != 28 : Number of histogram bins does not match expected\n\n-----------------------------------------------------------"
+    },
+    {
+      "task_id": "BigCodeBench/1124",
+      "error": "    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Unable to fetch the content of the URL: https://www.notitle.com' != 'No title tag found in the webpage.'\n- Unable to fetch the content of the URL: https://www.notitle.com\n+ No title tag found in the webpage.\n\n\n----------------------------------------------------------------------\nRan 6 tests in 0.002s\n\nFAILED (failures=1, errors=2)"
+    },
+    {
+      "task_id": "BigCodeBench/1077",
+      "error": "    self.assertAlmostEqual(task_func(time_strings, \"Asia/Tokyo\"), 91.5)\n                           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpoyeny_3b/check.py\", line 34, in task_func\n    dt = datetime.fromisoformat(t)\nValueError: Invalid isoformat string: '01/04/21 12:00:00.000'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.041s\n\nFAILED (errors=5)"
+    },
+    {
+      "task_id": "BigCodeBench/15",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpww6u_w6b/check.py\", line 170, in test_command_failure_with_specific_exit_code\n    self.assertIn(\"Error executing command\", content)\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Error executing command' not found in 'Command failed with exit code 1.\\nSTDOUT:\\n\\nSTDERR:\\n'\n\n----------------------------------------------------------------------\nRan 6 tests in 0.106s\n\nFAILED (fail"
+    },
+    {
+      "task_id": "BigCodeBench/955",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpbladt4ds/check.py\", line 142, in test_case_9\n    self.assertIn(\"test_123\", [label.get_text() for label in ax.get_xticklabels()])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'test_123' not found in ['test', '123', '#$%!', 'is', 'fun.']\n\n----------------------------------------------------------------------\nRan 10 tests in 0.037s\n\nFAILED (failures=8"
+    },
+    {
+      "task_id": "BigCodeBench/945",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmptfzgnixy/check.py\", line 83, in test_forecasted_values_increasing\n    self.assertFalse(all(forecasted_sales[i] <= forecasted_sales[i + 1] for i in range(len(forecasted_sales) - 1)))\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: True is not false\n\n----------------------------------------------------------------------\nR"
+    },
+    {
+      "task_id": "BigCodeBench/618",
+      "error": "?     ^\n\n+ (5, 3)\n?     ^\n\n\n----------------------------------------------------------------------\nRan 5 tests in 0.271s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/324",
+      "error": "0\n\n+ [0, 0]\n- [<MagicMock name='Popen().returncode' id='4432422496'>,\n-  <MagicMock name='Popen().returncode' id='4432422496'>]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.004s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/590",
+      "error": "    return _requests(url, kwargs)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pyquery/openers.py\", line 59, in _requests\n    raise HTTPError(resp.url, resp.status_code,\n                    resp.reason, resp.headers, None)\nurllib.error.HTTPError: HTTP Error 403: Forbidden\n\n----------------------------------------------------------------------\nRan 6 tests in 1.379s\n\nFAILED (errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/458",
+      "error": "AssertionError: DataFrame are different\n\nDataFrame shape mismatch\n[left]:  (0, 0)\n[right]: (1, 3)\n\n----------------------------------------------------------------------\nRan 5 tests in 0.007s\n\nFAILED (failures=3)"
+    },
+    {
+      "task_id": "BigCodeBench/532",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpfsgx7hj_/check.py\", line 101, in test_case_6\n    with self.assertRaises(TypeError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nAssertionError: TypeError not raised\n\n----------------------------------------------------------------------\nRan 6 tests in 0.062s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/916",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp2m562l2v/check.py\", line 84, in test_invalid_column\n    with self.assertRaises(KeyError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^\nAssertionError: KeyError not raised\n\n----------------------------------------------------------------------\nRan 5 tests in 0.142s\n\nFAILED (failures=1)"
+    },
+    {
+      "task_id": "BigCodeBench/723",
+      "error": "    )\n    ^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/bs4/dammit.py\", line 731, in find_declared_encoding\n    declared_encoding_match = xml_re.search(markup, endpos=xml_endpos)\nTypeError: expected string or bytes-like object, got 'MagicMock'\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/560",
+      "error": "  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmppwyqu0r3/check.py\", line 16, in task_func\n    data = pd.DataFrame(data)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/pandas/core/frame.py\", line 635, in __init__\n    raise ValueError(\"DataFrame constructor not properly called!\")\nValueError: DataFrame constructor not properly called!\n\n----------------------------------------------------------------------\nRan 5 tests in 0.00"
+    },
+    {
+      "task_id": "BigCodeBench/37",
+      "error": "-  np.float64(0.11877394636015325),\n-  np.float64(0.11302681992337167),\n-  np.float64(0.10344827586206899),\n-  np.float64(0.05300127713920817),\n-  np.float64(0.0)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.249s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/1015",
+      "error": "    return func(*newargs, **newkeywargs)\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp27l15853/check.py\", line 87, in test_local_file_url\n    self.assertEqual(result, 1)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^\nAssertionError: 0 != 1\n\n----------------------------------------------------------------------\nRan 5 tests in 0.016s\n\nFAILED (failures=1, errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/108",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmplhiz16a6/check.py\", line 79, in test_return_type\n    self.fail(f\"Unexpected ValueError raised: {e}\")\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Unexpected ValueError raised: Failed to decompose time series. Ensure valid 'freq' and sufficient data points. Details: You must specify a period or x must be a pandas object with a PeriodIndex or a DatetimeIndex with a freq not set to "
+    },
+    {
+      "task_id": "BigCodeBench/241",
+      "error": "  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n    raise ValueError(\n    ...<3 lines>...\n    )\nValueError: Found array with 0 sample(s) (shape=(0, 1)) while a minimum of 1 is required by MinMaxScaler.\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (errors=5)"
+    },
+    {
+      "task_id": "BigCodeBench/567",
+      "error": "-  np.float64(6.800000000000001),\n-  np.float64(7.0),\n-  np.float64(7.2),\n-  np.float64(7.4),\n-  np.float64(7.6000000000000005)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (failures=1, errors=4)"
+    },
+    {
+      "task_id": "BigCodeBench/1137",
+      "error": "First extra element 0:\n'+14151234567'\n\n- []\n+ ['+14151234567', '+13171234567']\n\n----------------------------------------------------------------------\nRan 5 tests in 0.015s\n\nFAILED (failures=4)"
+    },
+    {
+      "task_id": "BigCodeBench/503",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmppul578re/check.py\", line 98, in test_case_5\n    with self.assertRaises(ValueError):\n         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^\nAssertionError: ValueError not raised\n\n----------------------------------------------------------------------\nRan 8 tests in 0.003s\n\nFAILED (failures=2, errors=3)"
+    },
+    {
+      "task_id": "BigCodeBench/594",
+      "error": "                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'output/backup' != 'output'\n- output/backup\n+ output\n : Expected output/backup, got output\n\n----------------------------------------------------------------------\nRan 5 tests in 0.021s\n\nFAILED (failures=2)"
+    },
+    {
+      "task_id": "BigCodeBench/82",
+      "error": "    return self._get_source_fast(environment, template)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/flask/templating.py\", line 100, in _get_source_fast\n    raise TemplateNotFound(template)\njinja2.exceptions.TemplateNotFound: protected.html\n\n----------------------------------------------------------------------\nRan 6 tests in 0.653s\n\nFAILED (errors=1)"
+    },
+    {
+      "task_id": "BigCodeBench/341",
+      "error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmp9k2n1h7z/check.py\", line 70, in test_categorical_data\n    self.assertTrue(len(fig.axes[1].collections) > 0)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.081s\n\nFAILED (failures=1)"
+    }
+  ],
+  "timestamp_utc": "2026-12-31T04:05:55.922599+00:00",
+  "dev_score": 0.4,
+  "validation_score": 0.2,
+  "generation": 2,
+  "candidate_name": "gen02_candidate_2",
+  "parent_name": "gen00_seed"
+}

@@ -1,0 +1,21 @@
+{
+  "task_id": "BigCodeBench/241",
+  "libs": [
+    "numpy",
+    "matplotlib",
+    "sklearn"
+  ],
+  "instruction_prompt": "Create a numeric array from the \"original\" list, normalize the array, and draw the original and normalized arrays. The function will plot the original and normalized arrays with a title of 'Original vs. Normalized Data'.\nThe function should output with:\n    np.array: A numpy array for the original data.\n    np.array: Normalized array.\n    matplotlib.axes.Axes: Axes object with the plotted data.\nYou should write self-contained code starting with:\n```\nimport numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\ndef task_func(original):\n```",
+  "passed": false,
+  "grader_error": "Traceback (most recent call last):\n  File \"/var/folders/q7/3g65n_191jxgh71z8qlfr9th00v5bg/T/tmpooe19sa3/check.py\", line 119, in test_case_5\n    self.assertTrue('Original' in [line.get_label() for line in ax.lines])\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 5 tests in 0.012s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn import preprocessing\n\ndef task_func(original):\n    \"\"\"\n    Create a numeric array from the \"original\" list, normalize the array, and draw the \n    original and normalized arrays. The function plots the original and normalized arrays \n    with a title of 'Original vs. Normalized Data'.\n\n    Parameters:\n    original (list): A list of numeric data to be converted and normalized.\n\n    Returns:\n    tuple:\n        - np.array: A numpy array for the original data.\n        - np.array: Normalized array.\n        - matplotlib.axes.Axes: Axes object with the plotted data.\n    \"\"\"\n    # Create numeric array from original list\n    orig_array = np.array(original, dtype=float)\n    \n    # Handle empty array case or single element safely\n    if orig_array.size == 0:\n        norm_array = np.array([], dtype=float)\n    elif len(orig_array) == 1:\n        # If there's only one element, min-max scaling typically leaves it as 0.0 or handles it\n        scaler = preprocessing.MinMaxScaler()\n        norm_array = scaler.fit_transform(orig_array.reshape(-1, 1)).ravel()\n    else:\n        scaler = preprocessing.MinMaxScaler()\n        if orig_array.ndim == 1:\n            norm_array = scaler.fit_transform(orig_array.reshape(-1, 1)).ravel()\n        else:\n            norm_array = scaler.fit_transform(orig_array)\n\n    # Plotting\n    fig, ax = plt.subplots()\n    ax.plot(orig_array, label='Original Data')\n    ax.plot(norm_array, label='Normalized Data')\n    ax.set_title('Original vs. Normalized Data')\n    ax.legend()\n\n    return orig_array, norm_array, ax",
+  "turns_used": 4,
+  "latency_sec": 17.53,
+  "api_calls": 4,
+  "prompt_tokens": 3559,
+  "output_tokens": 2503,
+  "error_history": [
+    "[diff_test_c0] score=(0, -1, 5, 6)     )\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 3041, in validate_data\n    out = check_array(X, input_name=\"X\", **check_params)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n   ",
+    "[diff_test_c1] score=(0, -1, 5, 6)     )\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 3041, in validate_data\n    out = check_array(X, input_name=\"X\", **check_params)\n  File \"/Users/sauravprateek/Documents/Post Training - Knowledge Base/saurav-env/lib/python3.13/site-packages/sklearn/utils/validation.py\", line 1113, in check_array\n   "
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "task_id": "BigCodeBench/567",
+  "libs": [
+    "pandas",
+    "numpy",
+    "matplotlib"
+  ],
+  "instruction_prompt": "This function draws a histogram to visualize the frequency distribution of numeric values provided in a string format, with 'Value' on the x-axis, 'Frequency' on the y-axis and 'Histogram of Values' as the title.\nNote that: Notes: The histogram uses bins calculated as `np.arange(data.min(), data.max()+2) - 0.5`.\nThe function should output with:\n    ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\nYou should write self-contained code starting with:\n```\nimport pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\ndef task_func(data):\n```",
+  "passed": false,
+  "grader_error": "-  np.float64(6.800000000000001),\n-  np.float64(7.0),\n-  np.float64(7.2),\n-  np.float64(7.4),\n-  np.float64(7.6000000000000005)]\n\n----------------------------------------------------------------------\nRan 5 tests in 0.014s\n\nFAILED (failures=1, errors=4)",
+  "final_solution": "import pandas as pd\nimport numpy as np\nimport matplotlib.pyplot as plt\n\ndef task_func(data):\n    \"\"\"\n    Draws a histogram to visualize the frequency distribution of numeric values provided in a string format.\n\n    Parameters:\n    - data (str): A string containing numeric values (e.g., comma-separated or whitespace-separated, \n                  or parseable by pandas.read_csv/StringIO).\n\n    Returns:\n    - ax (matplotlib.axes._axes.Axes): The Axes object of the created histogram.\n    \n    Notes:\n    - The histogram uses bins calculated as `np.arange(data_arr.min(), data_arr.max() + 2) - 0.5`.\n    - X-axis label: 'Value'\n    - Y-axis label: 'Frequency'\n    - Title: 'Histogram of Values'\n    \"\"\"\n    from io import StringIO\n    \n    # Parse the data string into numeric values\n    # We use pd.read_csv with delim_whitespace=True or let it handle common separators,\n    # or use io.StringIO to parse numbers.\n    # A robust way for string data (which could be lines, comma-separated, space-separated, etc.):\n    # Let's clean up the string and load it into a pandas Series or numpy array.\n    try:\n        # Try reading as CSV/whitespace separated values\n        df = pd.read_csv(StringIO(data), header=None, sep=r'[\\s,\\n]+', engine='python')\n        # Flatten to a 1D numeric array, dropping any NaN values\n        arr = df.values.ravel()\n        arr = pd.to_numeric(pd.Series(arr), errors='coerce').dropna().to_numpy()\n    except Exception:\n        # Fallback split by whitespace/commas\n        tokens = data.replace(',', ' ').split()\n        arr = np.array([float(x) for x in tokens if x.strip()])\n\n    if arr.size == 0:\n        raise ValueError(\"No valid numeric data found in the input string.\")\n\n    # Calculate bins as specified\n    bins = np.arange(arr.min(), arr.max() + 2) - 0.5\n\n    fig, ax = plt.subplots()\n    ax.hist(arr, bins=bins)\n    \n    ax.set_xlabel('Value')\n    ax.set_ylabel('Frequency')\n    ax.set_title('Histogram of Values')\n    \n    return ax",
+  "turns_used": 3,
+  "latency_sec": 9.53,
+  "api_calls": 3,
+  "prompt_tokens": 2355,
+  "output_tokens": 1661,
+  "error_history": []
+}

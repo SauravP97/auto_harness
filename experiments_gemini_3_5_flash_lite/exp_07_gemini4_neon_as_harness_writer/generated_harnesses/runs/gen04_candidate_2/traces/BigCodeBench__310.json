@@ -1,0 +1,19 @@
+{
+  "task_id": "BigCodeBench/310",
+  "libs": [
+    "statistics",
+    "csv",
+    "random",
+    "os"
+  ],
+  "instruction_prompt": "Generates a CSV file containing simulated data for 100 people, including name, age, height, and weight. It also calculates and appends the average age, height, and weight at the end of the file.\nThe function should output with:\n    str: The path of the created CSV file.\nYou should write self-contained code starting with:\n```\nimport os\nimport csv\nimport random\nfrom statistics import mean\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\ndef task_func(filename):\n```",
+  "passed": true,
+  "grader_error": "",
+  "final_solution": "import os\nimport csv\nimport random\nfrom statistics import mean\n\n# Constants\nCOLUMNS = ['Name', 'Age', 'Height', 'Weight']\nPEOPLE_COUNT = 100\n\ndef task_func(filename):\n    \"\"\"\n    Generates a CSV file containing simulated data for 100 people, including name, \n    age, height, and weight. It also calculates and appends the average age, height, \n    and weight at the end of the file.\n\n    Parameters:\n    filename (str): The path where the CSV file should be saved.\n\n    Returns:\n    str: The path of the created CSV file.\n    \"\"\"\n    first_names = ['Alice', 'Bob', 'Charlie', 'Diana', 'Ethan', 'Fiona', 'George', 'Hannah', 'Ian', 'Julia']\n    last_names = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Miller', 'Davis', 'Garcia', 'Rodriguez', 'Wilson']\n    \n    data = []\n    ages = []\n    heights = []\n    weights = []\n    \n    for _ in range(PEOPLE_COUNT):\n        name = f\"{random.choice(first_names)} {random.choice(last_names)}\"\n        age = random.randint(18, 80)\n        height = round(random.uniform(1.5, 2.0), 2)\n        weight = round(random.uniform(50.0, 100.0), 2)\n        \n        ages.append(age)\n        heights.append(height)\n        weights.append(weight)\n        \n        data.append([name, age, height, weight])\n        \n    avg_age = mean(ages)\n    avg_height = mean(heights)\n    avg_weight = mean(weights)\n    \n    with open(filename, mode='w', newline='', encoding='utf-8') as csv_file:\n        writer = csv.writer(csv_file)\n        writer.writerow(COLUMNS)\n        writer.writerows(data)\n        writer.writerow(['Average', avg_age, avg_height, avg_weight])\n        \n    return filename",
+  "turns_used": 2,
+  "latency_sec": 5.4,
+  "api_calls": 2,
+  "prompt_tokens": 1084,
+  "output_tokens": 1541,
+  "error_history": []
+}
